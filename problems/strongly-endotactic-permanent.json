@@ -1,0 +1,24 @@
+{
+  "id": "strongly-endotactic-permanent",
+  "name": "Strongly endotactic networks are permanent",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Gopalkrishnan–Miller–Shiu 2014, Theorem 1.1. No Lean proof yet.",
+  "summary": "Every strongly endotactic mass-action system is permanent.",
+  "informal_statement": "If the network is strongly endotactic and $k_r > 0$, then for every positive stoichiometric compatibility class there is $\\varepsilon > 0$ such that every positive solution in that class eventually satisfies $\\varepsilon \\le x_s(t) \\le 1/\\varepsilon$.",
+  "lean_name": "Crn.Problems.StronglyEndotacticPermanent",
+  "lean_file": "Crn/Problems/StronglyEndotacticPermanent.lean",
+  "challenge_module": "Challenges.StronglyEndotacticPermanent",
+  "source": {
+    "citation": "M. Gopalkrishnan, E. Miller and A. Shiu, \"A geometric approach to the global attractor conjecture\", SIAM J. Appl. Dyn. Syst. 13 (2014), doi:10.1137/130928170; arXiv:1305.5303. Theorem 1.1.",
+    "url": "https://arxiv.org/abs/1305.5303"
+  },
+  "citation_check": "Theorem 1.1, Definitions 3.14 and 4.1 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Endotactic.lean; see the sanity checks in Crn/SanityEndotactic.lean.",
+    "GMS prove permanence for differential inclusions (rate constants in compact intervals); constant rate constants are the special case of one-point intervals. GMS's permanence is read here in the uniform form of CNP (one compact set per class). See REVIEW.md."
+  ]
+}

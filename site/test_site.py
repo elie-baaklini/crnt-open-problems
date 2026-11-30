@@ -69,8 +69,9 @@ def main() -> int:
                       f"{p['id']}: brief does not quote {p['challenge_path']} verbatim")
                 check(build.read(p["lean_file"]).strip() in text,
                       f"{p['id']}: brief does not quote {p['lean_file']} verbatim")
-                check(build.read("Crn/ReactionNetworks.lean").strip() in text,
-                      f"{p['id']}: brief does not quote the definitions verbatim")
+                for f in build.DEF_FILES + build.SANITY_FILES:
+                    check(build.read(f).strip() in text,
+                          f"{p['id']}: brief does not quote {f} verbatim")
                 check("$" not in text.split("Your task")[0],
                       f"{p['id']}: unconverted $ in the brief's informal statement")
             if page.is_file():

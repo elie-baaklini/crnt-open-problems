@@ -1,0 +1,24 @@
+{
+  "id": "extended-persistence-conjecture",
+  "name": "Extended Persistence Conjecture",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Proved for two species (Craciun–Nazarov–Pantea 2013) and for strongly endotactic networks (Gopalkrishnan–Miller–Shiu 2014). Implies the Persistence Conjecture, since weakly reversible networks are endotactic.",
+  "summary": "Every endotactic mass-action system is persistent, even when the rate constants vary in time within fixed positive bounds.",
+  "informal_statement": "Let the network be endotactic, and let the rate constants $\\kappa_r(t)$ vary in time with $\\eta < \\kappa_r(t) < 1/\\eta$ for some $0 < \\eta < 1$. Then every solution of $\\dot x = \\sum_r \\kappa_r(t) x^{y_r}(y'_r - y_r)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ satisfies $\\liminf_{t\\to\\infty} x_s(t) > 0$ for every species $s$.",
+  "lean_name": "Crn.Problems.ExtendedPersistenceConjecture",
+  "lean_file": "Crn/Problems/ExtendedPersistenceConjecture.lean",
+  "challenge_module": "Challenges.ExtendedPersistenceConjecture",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Section 4, Extended Persistence Conjecture.",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "conjecture, Definition 2.6 and Definition 4.3 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Endotactic.lean; see the sanity checks in Crn/SanityEndotactic.lean.",
+    "κ-variable rate functions are required to be differentiable everywhere, a special case of CNP's piecewise differentiable ones, so this statement is implied by CNP's and may be weaker. See REVIEW.md."
+  ]
+}

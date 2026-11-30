@@ -9,3 +9,5 @@ import Crn.SanityStructure
 import Crn.SanityDynamics
 import Crn.SanityStochastic
 import Crn.SanityFamilies
+import Crn.Endotactic
+import Crn.SanityEndotactic

@@ -1,0 +1,24 @@
+{
+  "id": "dual-phosphorylation-no-oscillations",
+  "name": "Does the dual futile cycle oscillate? (no)",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Conradi–Feliu–Mincheva (2020) and Feliu–Kaihnsa (2024) describe it as open; Feliu–Kaihnsa give evidence against oscillations. A 2026 preprint (Vassena, arXiv:2608.27081, not peer-reviewed) argues that no Hopf bifurcation occurs at a positive steady state under mass action, which does not rule out periodic orbits.",
+  "summary": "The sequential distributive double phosphorylation network has no non-constant periodic solution for any rate constants.",
+  "informal_statement": "For no choice of positive rate constants does the dual futile cycle (2-site sequential distributive phosphorylation network) with mass-action kinetics have a non-constant periodic solution in the positive orthant. This is the negation of `dual-phosphorylation-oscillations`.",
+  "lean_name": "Crn.Problems.DualPhosphorylationNoOscillations",
+  "lean_file": "Crn/Problems/DualPhosphorylationNoOscillations.lean",
+  "challenge_module": "Challenges.DualPhosphorylationNoOscillations",
+  "source": {
+    "citation": "C. Conradi, E. Feliu and M. Mincheva, \"On the existence of Hopf bifurcations in the sequential and distributive double phosphorylation cycle\", Math. Biosci. Eng. 17 (2020), doi:10.3934/mbe.2020027, arXiv:1905.08129; E. Feliu and N. Kaihnsa, arXiv:2405.16179; N. Vassena, arXiv:2608.27081 (preprint, 2026).",
+    "url": "https://arxiv.org/abs/1905.08129"
+  },
+  "citation_check": "open status read in the arXiv text of Conradi–Feliu–Mincheva and Feliu–Kaihnsa; Vassena's Theorem 5.8 and abstract read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Posed as a pair with `dual-phosphorylation-oscillations`: a proof of either settles the question."
+  ]
+}

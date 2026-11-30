@@ -207,6 +207,19 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 """
 
 
+# Definition files, in dependency order, and their sanity-check files. The first holds the
+# modelling choices. Agent briefs quote all of them.
+DEF_FILES = ["Crn/ReactionNetworks.lean", "Crn/Structure.lean", "Crn/Dynamics.lean",
+             "Crn/Stochastic.lean", "Crn/Families.lean", "Crn/Endotactic.lean"]
+SANITY_FILES = ["Crn/Sanity.lean", "Crn/SanityStructure.lean", "Crn/SanityDynamics.lean",
+                "Crn/SanityStochastic.lean", "Crn/SanityFamilies.lean", "Crn/SanityEndotactic.lean"]
+
+
+def joined(paths: list[str]) -> str:
+    """The files concatenated, each under a `-- file: <path>` line."""
+    return "\n\n".join(f"-- file: {path}\n{read(path).strip()}" for path in paths)
+
+
 def repo_link(cfg: dict, path: str) -> str:
     return f"{cfg['repo_url']}/blob/{cfg['repo_branch']}/{path}"
 
@@ -296,7 +309,7 @@ def problem_page(cfg: dict, p: dict, solved: dict) -> str:
         if sols else "<p>None yet.</p>")
     files = [("Statement", p["lean_file"]), ("Challenge", p["challenge_path"]),
              ("Metadata", f"problems/{p['id']}.json"),
-             ("Definitions", "Crn/ReactionNetworks.lean")]
+             *[("Definitions", f) for f in DEF_FILES]]
     files_html = "".join(f'<li>{k}: <a href="{html.escape(repo_link(cfg, v))}"><code>{v}</code></a></li>'
                          for k, v in files)
     body = f"""<nav class="crumbs"><a href="{rel}index.html">Problems</a> / <span>{html.escape(p['name'])}</span></nav>
@@ -495,8 +508,8 @@ def build(out: Path) -> list[str]:
     cfg = load_config()
     problems = load_problems()
     solved = solutions()
-    defs_src = read("Crn/ReactionNetworks.lean")
-    sanity_src = read("Crn/Sanity.lean")
+    defs_src = joined(DEF_FILES)
+    sanity_src = joined(SANITY_FILES)
 
     # every Lean definition must have an explanation on the definitions page
     explained = {d["lean"] for d in json.loads(

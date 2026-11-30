@@ -1,0 +1,24 @@
+{
+  "id": "n-site-upper-bound",
+  "name": "At most 2n − 1 steady states in the n-site phosphorylation network",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Wang–Sontag 2008, Theorem 3. No Lean proof yet.",
+  "summary": "The sequential distributive n-site phosphorylation network has at most 2n − 1 positive steady states in each compatibility class.",
+  "informal_statement": "For $n \\ge 1$, all positive rate constants and every positive stoichiometric compatibility class, the sequential distributive $n$-site phosphorylation network ($S_i + E \\rightleftharpoons ES_i \\to S_{i+1} + E$, $S_{i+1} + F \\rightleftharpoons FS_i \\to S_i + F$) has finitely many, and at most $2n - 1$, positive steady states in that class.",
+  "lean_name": "Crn.Problems.MultisiteUpperBound",
+  "lean_file": "Crn/Problems/MultisiteUpperBound.lean",
+  "challenge_module": "Challenges.MultisiteUpperBound",
+  "source": {
+    "citation": "L. Wang and E. D. Sontag, J. Math. Biol. 57 (2008); arXiv:0704.0036, \"A remark on the number of steady states in a multiple futile cycle\". Theorem 3.",
+    "url": "https://arxiv.org/abs/0704.0036"
+  },
+  "citation_check": "Theorem 3 read in the arXiv text; journal volume from the citing literature, not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Wang–Sontag count steady states in Σ(κ, C) with positive total amounts C = (E_tot, F_tot, S_tot); each such C is the class of a positive point, which is how the class is given here."
+  ]
+}

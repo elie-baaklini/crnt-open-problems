@@ -39,11 +39,12 @@ The statement ($lean_file)
 ---------------------------------------------------------------------------
 $problem_source
 
-Every definition it uses (Crn/ReactionNetworks.lean)
+Every definition it may use (Crn/ReactionNetworks.lean, Crn/Structure.lean,
+Crn/Dynamics.lean, Crn/Stochastic.lean, Crn/Families.lean, Crn/Endotactic.lean)
 ---------------------------------------------------------------------------
 $definitions_source
 
-Worked examples: proved facts about the definitions (Crn/Sanity.lean)
+Worked examples: proved facts about the definitions (Crn/Sanity*.lean)
 ---------------------------------------------------------------------------
 These compile with no sorry. Use them to see how the definitions behave in Lean.
 

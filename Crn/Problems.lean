@@ -55,3 +55,16 @@ import Crn.Problems.ShinarFeinbergACR
 import Crn.Problems.SiphonPersistence
 import Crn.Problems.TwoReactionMultistationarity
 import Crn.Problems.WeaklyReversibleIffStronglyConnected
+import Crn.Problems.DualFutileCycleBistability
+import Crn.Problems.DualPhosphorylationNoOscillations
+import Crn.Problems.DualPhosphorylationOscillations
+import Crn.Problems.ExtendedPermanenceConjecture
+import Crn.Problems.ExtendedPersistenceConjecture
+import Crn.Problems.GlobalAttractorStronglyEndotactic
+import Crn.Problems.MultisiteBoundAttainedSmall
+import Crn.Problems.MultisiteLowerBound
+import Crn.Problems.MultisiteUpperBound
+import Crn.Problems.StronglyEndotacticPermanent
+import Crn.Problems.TwoSpeciesEndotacticPermanent
+import Crn.Problems.TwoSpeciesEndotacticPersistent
+import Crn.Problems.WeaklyReversibleImpliesEndotactic
