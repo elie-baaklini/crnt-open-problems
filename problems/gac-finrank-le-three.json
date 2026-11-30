@@ -1,0 +1,20 @@
+{
+  "id": "gac-finrank-le-three",
+  "name": "Global Attractor Conjecture, stoichiometric dimension ≤ 3",
+  "status": "known",
+  "status_detail": "Proved in the literature for dimension ≤ 3. No Lean proof yet.",
+  "lean_name": "Crn.Problems.GlobalAttractorConjectureFinrankLeThree",
+  "lean_file": "Crn/Problems/GlobalAttractorConjectureFinrankLeThree.lean",
+  "challenge_module": "Challenges.GlobalAttractorConjectureFinrankLeThree",
+  "source": {
+    "citation": "D. F. Anderson and A. Shiu, \"The dynamics of weakly reversible population processes near facets\", SIAM J. Appl. Math. 70 (2010), 1840–1858 (dimension 2); C. Pantea, \"On the persistence and global stability of mass-action systems\", SIAM J. Math. Anal. 44 (2012), 1636–1673 (dimension 3).",
+    "url": null
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Citations not yet checked by an expert: confirm the attribution of the dimension-2 and dimension-3 cases (Craciun–Nazarov–Pantea 2013 is also often cited). See REVIEW.md.",
+    "Same conclusion as global-attractor-conjecture, with the extra hypothesis finrank(stoichSubspace) ≤ 3."
+  ]
+}

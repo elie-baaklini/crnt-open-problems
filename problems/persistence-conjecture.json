@@ -1,0 +1,22 @@
+{
+  "id": "persistence-conjecture",
+  "name": "Persistence Conjecture",
+  "status": "open",
+  "status_detail": "Open in general.",
+  "lean_name": "Crn.Problems.PersistenceConjecture",
+  "lean_file": "Crn/Problems/PersistenceConjecture.lean",
+  "challenge_module": "Challenges.PersistenceConjecture",
+  "source": {
+    "citation": "M. Feinberg, \"Chemical reaction network structure and the stability of complex isothermal reactors—I. The deficiency zero and deficiency one theorems\", Chemical Engineering Science 42 (1987), 2229–2268.",
+    "url": "https://doi.org/10.1016/0009-2509(87)80099-4"
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Citation not yet checked by an expert: confirm the original source of the conjecture.",
+    "Only covers solutions defined on all of [0, ∞) (see REVIEW.md §1).",
+    "No boundedness assumption on trajectories; some sources state the conjecture for bounded trajectories (REVIEW.md §2).",
+    "Persistence is written as: for every species s there is ε > 0 with x t s ≥ ε for all large t (i.e. liminf > 0)."
+  ]
+}

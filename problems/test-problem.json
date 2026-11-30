@@ -1,0 +1,18 @@
+{
+  "id": "test-problem",
+  "name": "Test problem (checker self-test, not a real problem)",
+  "status": "known",
+  "status_detail": "Trivial on purpose: commutativity of addition on ℕ. Used to test the checker.",
+  "lean_name": "Crn.Problems.TestProblem",
+  "lean_file": "Crn/Problems/TestProblem.lean",
+  "challenge_module": "Challenges.TestProblem",
+  "source": {
+    "citation": "None (test fixture).",
+    "url": null
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Not shown on the site. Used by tests/run_checker_tests.sh."
+  ]
+}

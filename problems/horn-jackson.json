@@ -1,0 +1,20 @@
+{
+  "id": "horn-jackson",
+  "name": "Horn–Jackson theorem",
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "lean_name": "Crn.Problems.HornJackson",
+  "lean_file": "Crn/Problems/HornJackson.lean",
+  "challenge_module": "Challenges.HornJackson",
+  "source": {
+    "citation": "F. Horn and R. Jackson, \"General mass action kinetics\", Archive for Rational Mechanics and Analysis 47 (1972), 81–116.",
+    "url": "https://doi.org/10.1007/BF00251225"
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "States: for positive rates and a complex-balanced system, each positive stoichiometric compatibility class contains exactly one positive equilibrium.",
+    "Uniqueness is among positive c with c - x₀ in the stoichiometric subspace and massAction k c = 0."
+  ]
+}

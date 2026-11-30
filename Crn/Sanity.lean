@@ -11,7 +11,7 @@ These are small, fully proved facts (no `sorry`) that the definitions should sat
 3. `reversibleAB` (A ⇌ B) is weakly reversible.
 4. Its stoichiometric subspace has dimension 1.
 5. With all rates `1`, `c = ![1, 1]` is a positive complex-balanced equilibrium,
-   so the hypotheses of `global_attractor_conjecture` can be satisfied. We go further and
+   so the hypotheses of `Crn.Problems.GlobalAttractorConjecture` can be satisfied. We go further and
    show that *all* its hypotheses hold at once, for the constant trajectory `x t = c`.
 6. Negative check: the one-way network A → B is *not* weakly reversible.
 -/
@@ -112,7 +112,7 @@ theorem reversibleAB_isSolution_const :
   rw [reversibleAB_massAction_cAB]
   exact hasDerivWithinAt_const _ _ _
 
-/-- Non-vacuity of `global_attractor_conjecture`: every one of its hypotheses holds
+/-- Non-vacuity of `Crn.Problems.GlobalAttractorConjecture`: every one of its hypotheses holds
 simultaneously for `N = reversibleAB`, `k = 1`, and the constant trajectory `x t = cAB`. -/
 theorem global_attractor_conjecture_hypotheses_satisfiable :
     ∃ (k : Fin 2 → ℝ) (x : ℝ → Fin 2 → ℝ),

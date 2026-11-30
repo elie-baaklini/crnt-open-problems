@@ -29,3 +29,38 @@ The only output beyond the 5 intended `sorry` warnings was linter noise, removed
   `module` system. Converting would change declaration visibility rules; not needed.
 - `weak.linter.style.header = false`: Mathlib's copyright-header style check, which is
   Mathlib-specific.
+
+## Phase 3: one `def … : Prop` per problem
+
+The five `theorem … := by sorry` statements were moved out of `Crn/ReactionNetworks.lean`
+into `Crn/Problems/<Name>.lean`, each as a `def <Name> : Prop`. The file keeps the
+definitions, the `reversibleAB` example and the modelling-choices header; the problem
+table moved to `problems/*.json` and `README.md`.
+
+| Original theorem | New Prop |
+|---|---|
+| `CRN.horn_jackson` | `Crn.Problems.HornJackson` |
+| `CRN.gac_finrank_le_three` | `Crn.Problems.GlobalAttractorConjectureFinrankLeThree` |
+| `CRN.global_attractor_conjecture` | `Crn.Problems.GlobalAttractorConjecture` |
+| `CRN.persistence_conjecture` | `Crn.Problems.PersistenceConjecture` |
+| `CRN.boundedness_conjecture` | `Crn.Problems.BoundednessConjecture` |
+
+How the text changed, and why the meaning did not:
+
+- The theorem's arguments became `∀` binders. `S` and `R` stay universe-polymorphic
+  (`Type u`, `Type v`, as `Type*` was), and `[Fintype S] [Fintype R]` are kept.
+- Named hypotheses such as `(hk : ∀ r, 0 < k r)` became plain implications
+  (`(∀ r, 0 < k r) → …`). Lean's unused-variable linter flags names that a `def` body never
+  uses, and in a `Prop` the name carries no meaning.
+- Machine-checked: `audit/OriginalStatements.lean` copies the five original statements
+  verbatim (with the Phase 1 removal of `[DecidableEq S]`) and proves each one is
+  equivalent to its new Prop by `Iff.rfl`, i.e. they are *definitionally the same
+  proposition*. Run it with `lake env lean audit/OriginalStatements.lean`. Against the
+  original draft including `[DecidableEq S]`, the equivalence also holds (proved
+  separately with `classical`).
+
+`Crn/Sanity.lean`: two doc comments now refer to `Crn.Problems.GlobalAttractorConjecture`
+instead of the old theorem name. No proof changed.
+
+`Crn.Problems.TestProblem` (`∀ a b : ℕ, a + b = b + a`) was added for testing the checker.
+It is not a real problem.

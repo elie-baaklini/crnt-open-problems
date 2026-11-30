@@ -20,3 +20,13 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Crn"
+
+# One challenge file per problem: the theorem a solution must prove, left as `sorry`.
+# Not a default target, so `lake build` stays sorry-free.
+[[lean_lib]]
+name = "Challenges"
+globs = ["Challenges.+"]
+
+# The solution checker copies the file under test to `Submission.lean` and builds it here.
+[[lean_lib]]
+name = "Submission"

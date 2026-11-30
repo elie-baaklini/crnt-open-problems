@@ -1,23 +1,11 @@
 import Mathlib
 
 /-!
-# Chemical reaction network theory: first problem set
+# Chemical reaction network theory: definitions
 
-Draft definitions for mass-action reaction networks, plus five problem statements
-(two known theorems, three open or not yet verified), each left as `sorry`.
-
-STATUS: draft, not yet compiled against Mathlib. Expect small fixes.
-
-## Problems
-
-| Name                          | Status                                                  |
-|-------------------------------|---------------------------------------------------------|
-| `horn_jackson`                | Known (Horn & Jackson 1972), no Lean proof yet           |
-| `gac_finrank_le_three`        | Known (Anderson & Shiu 2010; Pantea 2012), no Lean proof |
-| `global_attractor_conjecture` | Proposed proof: Craciun, arXiv:1501.02860 (rev. 2026),   |
-|                               | not yet formally verified                                |
-| `persistence_conjecture`      | Open (Feinberg)                                          |
-| `boundedness_conjecture`      | Open                                                     |
+Definitions for mass-action reaction networks. The problem statements built on them live in
+`Crn/Problems/`, one file per problem, each as a `def … : Prop`. Their metadata (status,
+sources, reviewer notes) lives in `problems/*.json`.
 
 ## Modeling choices for an expert to check
 
@@ -103,56 +91,5 @@ open ReactionNetwork
 def reversibleAB : ReactionNetwork (Fin 2) (Fin 2) where
   src := ![Pi.single 0 1, Pi.single 1 1]
   tgt := ![Pi.single 1 1, Pi.single 0 1]
-
-/-! ## Known theorems (warm-ups, no Lean proof yet) -/
-
-/-- **Horn–Jackson (1972).** A complex-balanced mass-action system has exactly one
-positive equilibrium in each positive stoichiometric compatibility class. -/
-theorem horn_jackson (N : ReactionNetwork S R) (k : R → ℝ) (hk : ∀ r, 0 < k r)
-    (hcb : N.IsComplexBalancedSystem k) (x₀ : S → ℝ) (hx₀ : IsPos x₀) :
-    ∃! c : S → ℝ, IsPos c ∧ c - x₀ ∈ N.stoichSubspace ∧ N.massAction k c = 0 := by
-  sorry
-
-/-- **Global Attractor Conjecture, dimension ≤ 3.** Known: Anderson & Shiu (2010)
-for dimension 2, Pantea (2012) for dimension 3. -/
-theorem gac_finrank_le_three (N : ReactionNetwork S R) (k : R → ℝ) (hk : ∀ r, 0 < k r)
-    (hcb : N.IsComplexBalancedSystem k)
-    (hdim : Module.finrank ℝ N.stoichSubspace ≤ 3)
-    (x : ℝ → S → ℝ) (hx : N.IsSolution k x) (hx₀ : IsPos (x 0)) :
-    ∃ c : S → ℝ, IsPos c ∧ c - x 0 ∈ N.stoichSubspace ∧ N.massAction k c = 0 ∧
-      Tendsto x atTop (𝓝 c) := by
-  sorry
-
-/-! ## Open or unverified -/
-
-/-- **Global Attractor Conjecture** (Horn 1974). For a complex-balanced mass-action
-system, every positive trajectory converges to the positive equilibrium in its
-stoichiometric compatibility class.
-
-Craciun proposed a full proof (arXiv:1501.02860, revised 2026). A Lean proof would
-settle whether it is correct. -/
-theorem global_attractor_conjecture (N : ReactionNetwork S R) (k : R → ℝ)
-    (hk : ∀ r, 0 < k r) (hcb : N.IsComplexBalancedSystem k)
-    (x : ℝ → S → ℝ) (hx : N.IsSolution k x) (hx₀ : IsPos (x 0)) :
-    ∃ c : S → ℝ, IsPos c ∧ c - x 0 ∈ N.stoichSubspace ∧ N.massAction k c = 0 ∧
-      Tendsto x atTop (𝓝 c) := by
-  sorry
-
-/-- **Persistence Conjecture** (Feinberg). In a weakly reversible mass-action system,
-no species dies out along a positive trajectory. Implies the Global Attractor
-Conjecture. -/
-theorem persistence_conjecture (N : ReactionNetwork S R) (k : R → ℝ)
-    (hk : ∀ r, 0 < k r) (hwr : N.IsWeaklyReversible)
-    (x : ℝ → S → ℝ) (hx : N.IsSolution k x) (hx₀ : IsPos (x 0)) :
-    ∀ s, ∃ ε > 0, ∀ᶠ t in atTop, ε ≤ x t s := by
-  sorry
-
-/-- **Boundedness Conjecture.** Trajectories of weakly reversible mass-action systems
-are bounded. -/
-theorem boundedness_conjecture (N : ReactionNetwork S R) (k : R → ℝ)
-    (hk : ∀ r, 0 < k r) (hwr : N.IsWeaklyReversible)
-    (x : ℝ → S → ℝ) (hx : N.IsSolution k x) (hx₀ : IsPos (x 0)) :
-    ∃ M, ∀ t, 0 ≤ t → ‖x t‖ ≤ M := by
-  sorry
 
 end CRN

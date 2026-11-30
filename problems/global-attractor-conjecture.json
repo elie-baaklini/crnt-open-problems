@@ -1,0 +1,20 @@
+{
+  "id": "global-attractor-conjecture",
+  "name": "Global Attractor Conjecture",
+  "status": "proposed proof",
+  "status_detail": "Open in the formal sense: Craciun has proposed a full proof (arXiv:1501.02860, revised 2026 per the draft), not yet formally verified.",
+  "lean_name": "Crn.Problems.GlobalAttractorConjecture",
+  "lean_file": "Crn/Problems/GlobalAttractorConjecture.lean",
+  "challenge_module": "Challenges.GlobalAttractorConjecture",
+  "source": {
+    "citation": "F. Horn, \"The dynamics of open reaction systems\", in Mathematical Aspects of Chemical and Biochemical Problems and Quantum Chemistry, SIAM-AMS Proceedings 8 (1974), 125–137. Proposed proof: G. Craciun, \"Toric differential inclusions and a proof of the global attractor conjecture\", arXiv:1501.02860.",
+    "url": "https://arxiv.org/abs/1501.02860"
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Crn/Sanity.lean shows all hypotheses are jointly satisfiable (A ⇌ B, rates 1, constant trajectory), so the statement is not vacuous.",
+    "The complex-balanced hypothesis asks for one positive complex-balanced equilibrium; by Horn's theorem this is the usual notion of a complex-balanced system."
+  ]
+}

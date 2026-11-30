@@ -1,0 +1,97 @@
+# Checks proposed solutions in pull requests.
+#
+# A solution PR adds files under Solutions/<problem-id>/ and nothing else. Each one is
+# checked with scripts/check_solution.py. Security model: everything the verdict depends
+# on (problem statements, challenges, lakefile, manifest, the checker itself) is taken
+# from the BASE branch, never from the PR. Only the solution files come from the PR.
+# The solution is built by `lake comparator` inside a bwrap sandbox with no network.
+name: Check solutions
+
+on:
+  pull_request:
+    paths:
+      - "Solutions/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-solutions-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out base branch (trusted)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - name: Check out pull request (untrusted)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: List changed files
+        id: changes
+        working-directory: pr
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --diff-filter=ACMRT "$BASE"...HEAD > ../changed.txt
+          echo "Changed files:"; cat ../changed.txt
+          outside=$(grep -v '^Solutions/' ../changed.txt || true)
+          if [ -n "$outside" ]; then
+            echo "::error::A solution PR may only add or change files under Solutions/."
+            echo "These files are outside it (open a separate PR for them):"
+            echo "$outside"
+            exit 1
+          fi
+          bad=$(grep -vE '^Solutions/[a-z0-9-]+/[A-Za-z0-9_.-]+\.lean$' ../changed.txt || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Solutions must be single files at Solutions/<problem-id>/<name>.lean"
+            echo "$bad"
+            exit 1
+          fi
+
+      - name: Install bubblewrap (sandbox for lake comparator)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          # Ubuntu 24.04 blocks unprivileged user namespaces by default; bwrap needs them.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Mathlib build cache
+        working-directory: trusted
+        run: lake exe cache get
+
+      - name: Check each solution
+        working-directory: trusted
+        run: |
+          status=0
+          while read -r f; do
+            [ -z "$f" ] && continue
+            problem=$(echo "$f" | cut -d/ -f2)
+            echo "::group::$f ($problem)"
+            if python3 scripts/check_solution.py "$problem" "../pr/$f"; then
+              echo "### ✅ $f: accepted for \`$problem\`" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "### ❌ $f: not accepted for \`$problem\`" >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+            echo "::endgroup::"
+          done < ../changed.txt
+          exit $status

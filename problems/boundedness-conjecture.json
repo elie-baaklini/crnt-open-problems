@@ -1,0 +1,20 @@
+{
+  "id": "boundedness-conjecture",
+  "name": "Boundedness Conjecture",
+  "status": "open",
+  "status_detail": "Open in general.",
+  "lean_name": "Crn.Problems.BoundednessConjecture",
+  "lean_file": "Crn/Problems/BoundednessConjecture.lean",
+  "challenge_module": "Challenges.BoundednessConjecture",
+  "source": {
+    "citation": "Needs an expert to supply the original source. Related: D. F. Anderson, \"Boundedness of trajectories for weakly reversible, single linkage class reaction systems\", J. Math. Chem. 49 (2011), 2275–2290 (proves the single-linkage-class case).",
+    "url": null
+  },
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Only covers solutions defined on all of [0, ∞), so it does not rule out finite-time blow-up (REVIEW.md §1). This is weaker than the usual reading of the conjecture.",
+    "‖x t‖ is Mathlib's sup norm on S → ℝ."
+  ]
+}

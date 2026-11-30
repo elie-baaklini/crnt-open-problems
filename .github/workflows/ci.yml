@@ -1,0 +1,58 @@
+# Builds the library and runs the checker's self-tests.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    paths-ignore:
+      - "Solutions/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install bubblewrap (sandbox for lake comparator)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build definitions, problems and sanity checks (must have no warnings)
+        run: |
+          lake build 2>&1 | tee build.log
+          if grep -E '^(warning|error)' build.log; then
+            echo "::error::lake build produced warnings; the library must be sorry-free."
+            exit 1
+          fi
+
+      - name: Build challenges (only the intended sorrys)
+        run: |
+          lake build Challenges 2>&1 | tee challenges.log
+          if grep -E '^(warning|error)' challenges.log | grep -v 'declaration uses `sorry`'; then
+            exit 1
+          fi
+
+      - name: Check problem Props match the original draft statements
+        run: lake env lean audit/OriginalStatements.lean
+
+      - name: Checker self-tests
+        run: python3 tests/run_checker_tests.py
