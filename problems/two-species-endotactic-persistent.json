@@ -1,0 +1,24 @@
+{
+  "id": "two-species-endotactic-persistent",
+  "name": "Two-species endotactic systems are persistent and bounded",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Craciun–Nazarov–Pantea 2013, Theorem 6.2. No Lean proof yet.",
+  "summary": "Two-species endotactic mass-action systems, with rate constants varying in time within fixed bounds, are persistent and have bounded trajectories.",
+  "informal_statement": "Let the network have exactly two species and be endotactic, and let $\\eta < \\kappa_r(t) < 1/\\eta$. Then every solution with positive initial condition is bounded and satisfies $\\liminf_{t\\to\\infty} x_s(t) > 0$ for both species.",
+  "lean_name": "Crn.Problems.TwoSpeciesEndotacticPersistent",
+  "lean_file": "Crn/Problems/TwoSpeciesEndotacticPersistent.lean",
+  "challenge_module": "Challenges.TwoSpeciesEndotacticPersistent",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Theorem 6.2.",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "Theorem 6.2 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Endotactic.lean; see the sanity checks in Crn/SanityEndotactic.lean.",
+    "κ-variable rate functions are required to be differentiable everywhere, a special case of CNP's piecewise differentiable ones, so this statement is implied by CNP's and may be weaker. See REVIEW.md."
+  ]
+}

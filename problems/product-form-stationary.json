@@ -1,0 +1,25 @@
+{
+  "id": "product-form-stationary",
+  "name": "Product-form stationary distributions for complex-balanced systems",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Anderson–Craciun–Kurtz: if the deterministic system is complex-balanced at c, a product of Poissons with means c solves the stationary master equation.",
+  "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. Then $\\pi(n) = \\prod_s c_s^{n_s}/n_s!$ satisfies the stationary master equation of the stochastic mass-action system at every state $n \\in \\mathbb{Z}^S_{\\ge 0}$: $\\sum_r \\pi(n - y'_r + y_r)\\,\\lambda_r(n - y'_r + y_r) = \\pi(n) \\sum_r \\lambda_r(n)$, with $\\lambda_r(n) = k_r \\prod_s n_s!/(n_s - y_{r,s})!$.",
+  "lean_name": "Crn.Problems.ProductFormStationary",
+  "lean_file": "Crn/Problems/ProductFormStationary.lean",
+  "challenge_module": "Challenges.ProductFormStationary",
+  "source": {
+    "citation": "D. F. Anderson, G. Craciun and T. G. Kurtz, \"Product-form stationary distributions for deficiency zero chemical reaction networks\", Bull. Math. Biol. 72 (2010), 1947–1970; arXiv:0803.3042. Theorem 4.1.",
+    "url": "https://arxiv.org/abs/0803.3042"
+  },
+  "citation_check": "Theorem 4.1, eq. (3.4)–(3.5) and the proof's 'for all x' read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Stochastic.lean; see the sanity checks in Crn/SanityStochastic.lean.",
+    "π is left unnormalized (ACK multiply by e^{-c_s}); the master equation is linear in π, so the factor does not matter.",
+    "Pure algebra: no Markov chain is involved."
+  ]
+}

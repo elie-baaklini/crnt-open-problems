@@ -1,0 +1,23 @@
+{
+  "id": "hj-log-parametrization",
+  "name": "Positive equilibria of a complex-balanced system are log-linear",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "ln x − ln c is orthogonal to the stoichiometric subspace exactly at the positive equilibria.",
+  "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. A positive $x$ satisfies $f(x) = 0$ if and only if $\\ln x - \\ln c \\in \\mathcal{S}^\\perp$.",
+  "lean_name": "Crn.Problems.HornJacksonLogParametrization",
+  "lean_file": "Crn/Problems/HornJacksonLogParametrization.lean",
+  "challenge_module": "Challenges.HornJacksonLogParametrization",
+  "source": {
+    "citation": "F. Horn and R. Jackson, \"General mass action kinetics\", Archive for Rational Mechanics and Analysis 47 (1972), 81–116. Stated as Theorem 2.3 in P. Y. Yu and G. Craciun, \"Mathematical Analysis of Chemical Reaction Systems\", arXiv:1805.10371 (2018).",
+    "url": "https://doi.org/10.1007/BF00251225"
+  },
+  "citation_check": "statement read in Yu–Craciun Thm 2.3(2) (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Orthogonality is written with the standard dot product on ℝ^S, as ∑ₛ (ln xₛ − ln cₛ) vₛ = 0 for all v in the stoichiometric subspace."
+  ]
+}

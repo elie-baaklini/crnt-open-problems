@@ -1,0 +1,23 @@
+{
+  "id": "cb-implies-weakly-reversible",
+  "name": "Complex balance forces weak reversibility",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A network with a positive complex-balanced equilibrium (for positive rates) is weakly reversible.",
+  "informal_statement": "If $k_r > 0$ for every reaction and the system has a positive complex-balanced equilibrium, then the network is weakly reversible.",
+  "lean_name": "Crn.Problems.ComplexBalancedImpliesWeaklyReversible",
+  "lean_file": "Crn/Problems/ComplexBalancedImpliesWeaklyReversible.lean",
+  "challenge_module": "Challenges.ComplexBalancedImpliesWeaklyReversible",
+  "source": {
+    "citation": "F. Horn, \"Necessary and sufficient conditions for complex balancing in chemical kinetics\", Archive for Rational Mechanics and Analysis 49 (1972), 172–186.",
+    "url": "https://doi.org/10.1007/BF00255664"
+  },
+  "citation_check": "paper found by web search; statement not re-read",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Weak reversibility here is `IsWeaklyReversible`: every reaction lies on a directed cycle of the reaction graph."
+  ]
+}

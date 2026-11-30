@@ -1,0 +1,23 @@
+{
+  "id": "boundedness-two-species",
+  "name": "Boundedness for two-species weakly reversible systems",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "The Boundedness Conjecture holds when there are two species.",
+  "informal_statement": "Let the network have exactly two species, be weakly reversible, and have $k_r > 0$. Every solution with $x(0) \\in \\mathbb{R}^2_{>0}$ is bounded on $[0,\\infty)$.",
+  "lean_name": "Crn.Problems.BoundednessTwoSpecies",
+  "lean_file": "Crn/Problems/BoundednessTwoSpecies.lean",
+  "challenge_module": "Challenges.BoundednessTwoSpecies",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Theorem 6.2 with Lemma 4.4.",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "statement of Thm 6.2 and Lemma 4.4 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Same form as `BoundednessConjecture`, restricted to `Fintype.card S = 2`."
+  ]
+}

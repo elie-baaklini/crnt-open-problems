@@ -1,0 +1,24 @@
+{
+  "id": "two-reaction-multistationarity",
+  "name": "Which two-reaction networks are multistationary",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A network with two reactions is multistationary iff the reaction vectors point in opposite directions and a sign vector β is zero or has mixed signs.",
+  "informal_statement": "Let a network have exactly two reactions $y \\to y'$ and $\\tilde y \\to \\tilde y'$, each changing its complex. It is multistationary if and only if (1) $y' - y = -\\lambda(\\tilde y' - \\tilde y)$ for some $\\lambda > 0$, and (2) the vector $\\beta = (y' - y) * (\\tilde y - y)$ (coordinatewise product) is zero or has a positive and a negative coordinate.",
+  "lean_name": "Crn.Problems.TwoReactionMultistationarity",
+  "lean_file": "Crn/Problems/TwoReactionMultistationarity.lean",
+  "challenge_module": "Challenges.TwoReactionMultistationarity",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Theorem 5.1.",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "Reactions are indexed by `Fin 2`: reaction 0 is y → y', reaction 1 is ỹ → ỹ'."
+  ]
+}

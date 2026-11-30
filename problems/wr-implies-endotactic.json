@@ -1,0 +1,23 @@
+{
+  "id": "wr-implies-endotactic",
+  "name": "Weakly reversible networks are endotactic",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Craciun–Nazarov–Pantea 2013, Lemma 4.4. No Lean proof yet.",
+  "summary": "Every weakly reversible reaction network is endotactic.",
+  "informal_statement": "If every reaction of the network lies on a directed cycle of the reaction graph, then the network is endotactic.",
+  "lean_name": "Crn.Problems.WeaklyReversibleImpliesEndotactic",
+  "lean_file": "Crn/Problems/WeaklyReversibleImpliesEndotactic.lean",
+  "challenge_module": "Challenges.WeaklyReversibleImpliesEndotactic",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Lemma 4.4.",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "Lemma 4.4 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Endotactic.lean; see the sanity checks in Crn/SanityEndotactic.lean."
+  ]
+}

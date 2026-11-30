@@ -1,0 +1,24 @@
+{
+  "id": "persistence-dim-three",
+  "name": "Persistence Conjecture for three-dimensional stoichiometric subspace",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open as far as we know: Yu and Craciun (2018) say the persistence conjecture has only been proved for two-dimensional systems. Expert check wanted.",
+  "summary": "The first open case of the Persistence Conjecture by dimension.",
+  "informal_statement": "Let the network be weakly reversible with $\\dim \\mathcal{S} = 3$ and $k_r > 0$. Then along every solution with $x(0) \\in \\mathbb{R}^S_{>0}$, $\\liminf_{t\\to\\infty} x_s(t) > 0$ for every species.",
+  "lean_name": "Crn.Problems.PersistenceDimThree",
+  "lean_file": "Crn/Problems/PersistenceDimThree.lean",
+  "challenge_module": "Challenges.PersistenceDimThree",
+  "source": {
+    "citation": "Persistence Conjecture: G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Status: P. Y. Yu and G. Craciun, \"Mathematical Analysis of Chemical Reaction Systems\", arXiv:1805.10371 (2018), Section 4. Dimension-two case with bounded trajectories: C. Pantea, SIAM J. Math. Anal. 44 (2012), arXiv:1103.0603.",
+    "url": "https://arxiv.org/abs/1805.10371"
+  },
+  "citation_check": "status sentence read in Yu–Craciun (arXiv text); no paper states the dimension-3 case as a separate problem",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "A restriction of `PersistenceConjecture`, not a separate conjecture from the literature. See REVIEW.md.",
+    "Even with bounded trajectories assumed, dimension 3 does not seem to be covered by Pantea (2012), which needs dimension 2."
+  ]
+}

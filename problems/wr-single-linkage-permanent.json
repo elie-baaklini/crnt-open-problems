@@ -1,0 +1,24 @@
+{
+  "id": "wr-single-linkage-permanent",
+  "name": "Permanence for weakly reversible networks with one linkage class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Boros and Hofbauer: weakly reversible single-linkage-class systems are permanent.",
+  "informal_statement": "If the network is weakly reversible with one linkage class and $k_r > 0$, the system is permanent (see `permanence-conjecture`).",
+  "lean_name": "Crn.Problems.PermanenceSingleLinkage",
+  "lean_file": "Crn/Problems/PermanenceSingleLinkage.lean",
+  "challenge_module": "Challenges.PermanenceSingleLinkage",
+  "source": {
+    "citation": "B. Boros and J. Hofbauer, \"Permanence of weakly reversible mass-action systems with a single linkage class\", SIAM J. Appl. Dyn. Syst. 19(1) (2020), 352–365; arXiv:1903.03071.",
+    "url": "https://doi.org/10.1137/19M1248431"
+  },
+  "citation_check": "paper found by web search (SIAM DOI and arXiv); statement from the title and abstract",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "The Permanence Conjecture with one linkage class."
+  ]
+}

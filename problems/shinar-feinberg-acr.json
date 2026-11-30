@@ -1,0 +1,25 @@
+{
+  "id": "shinar-feinberg-acr",
+  "name": "Shinar–Feinberg absolute concentration robustness",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Deficiency one plus two non-terminal complexes differing only in species s gives absolute concentration robustness in s.",
+  "informal_statement": "Suppose the network has deficiency one and two non-terminal complexes $y, y'$ that differ only in species $s$. Then for every choice of $k_r > 0$, all positive equilibria have the same value of $x_s$.",
+  "lean_name": "Crn.Problems.ShinarFeinbergACR",
+  "lean_file": "Crn/Problems/ShinarFeinbergACR.lean",
+  "challenge_module": "Challenges.ShinarFeinbergACR",
+  "source": {
+    "citation": "G. Shinar and M. Feinberg, \"Structural sources of robustness in biochemical reaction networks\", Science 327 (2010), 1389–1391. Network-level form as in N. Meshkat, A. Shiu, A. Torres, arXiv:2105.00109, Proposition 2.34.",
+    "url": "https://doi.org/10.1126/science.1183372"
+  },
+  "citation_check": "statement read in Meshkat–Shiu–Torres Prop. 2.33–2.34 (arXiv text); Science paper found by web search",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "If no positive equilibrium exists for some k, the conclusion holds vacuously (as in the source).",
+    "Reviewer: confirm the Science DOI; it was not verified directly."
+  ]
+}

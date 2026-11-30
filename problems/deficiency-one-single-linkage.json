@@ -1,0 +1,24 @@
+{
+  "id": "deficiency-one-single-linkage",
+  "name": "Deficiency one, one linkage class: a unique equilibrium per class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A weakly reversible deficiency-one network with one linkage class has exactly one positive equilibrium in each positive class, for all rates.",
+  "informal_statement": "If the network is weakly reversible, has deficiency one and has exactly one linkage class, then for every choice of $k_r > 0$ and every $x_0 \\in \\mathbb{R}^S_{>0}$ there is exactly one positive $c$ with $c - x_0 \\in \\mathcal{S}$ and $f(c) = 0$.",
+  "lean_name": "Crn.Problems.DeficiencyOneSingleLinkage",
+  "lean_file": "Crn/Problems/DeficiencyOneSingleLinkage.lean",
+  "challenge_module": "Challenges.DeficiencyOneSingleLinkage",
+  "source": {
+    "citation": "A consequence of Feinberg's Deficiency One Theorem: M. Feinberg, \"The existence and uniqueness of steady states for a class of chemical reaction networks\", ARMA 132 (1995), 311–370. Stated in this form in B. Boros, \"On the dependence of the existence of the positive steady states on the rate coefficients for deficiency-one mass action systems: single linkage class\", J. Math. Chem. (2013), arXiv:1305.3447.",
+    "url": "https://arxiv.org/abs/1305.3447"
+  },
+  "citation_check": "statement read in the abstract of Boros (arXiv); Feinberg 1995 found by web search",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "This is the single-linkage-class case of the Deficiency One Theorem. The general theorem (several linkage classes, each of deficiency ≤ 1, summing to δ) was not formalized because we could not check its exact statement against a source."
+  ]
+}

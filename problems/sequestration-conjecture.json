@@ -1,0 +1,25 @@
+{
+  "id": "sequestration-conjecture",
+  "name": "Sequestration networks are multistationary (odd n)",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open in general. Proved for n = 3 and all m ≥ 2, and for n = 5, 7, 9, 11 with m ≤ 5 (Félix, Shiu, Woodstock 2016).",
+  "summary": "The fully open sequestration network X₁ → mXₙ, Xᵢ + Xᵢ₊₁ → 0 admits multiple nondegenerate steady states for odd n.",
+  "informal_statement": "For integers $m \\ge 2$ and odd $n \\ge 3$, the fully open extension of $K_{m,n}$: $X_1 \\to m X_n$, $X_i + X_{i+1} \\to 0$ ($1 \\le i \\le n-1$), plus $0 \\rightleftharpoons X_i$ for all $i$, has, for some positive rate constants, two distinct nondegenerate positive steady states.",
+  "lean_name": "Crn.Problems.SequestrationConjecture",
+  "lean_file": "Crn/Problems/SequestrationConjecture.lean",
+  "challenge_module": "Challenges.SequestrationConjecture",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"A survey of methods for deciding whether a reaction network is multistationary\", arXiv:1412.5257, Conjecture 6.10. Partial results: B. Félix, A. Shiu, Z. Woodstock, \"Analyzing multistationarity in chemical reaction networks using the determinant optimization method\", Appl. Math. Comput. 287–288 (2016), arXiv:1508.07522.",
+    "url": "https://arxiv.org/abs/1508.07522"
+  },
+  "citation_check": "conjecture and status read in Félix–Shiu–Woodstock (Conjecture 2.10, arXiv text) and the Joshi–Shiu survey",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Families.lean and Crn/Dynamics.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "In a fully open network the stoichiometric subspace is everything, so 'in one class' is automatic.",
+    "The case n = 3 is the separate known problem `sequestration-n3`."
+  ]
+}

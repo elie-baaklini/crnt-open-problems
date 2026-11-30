@@ -1,0 +1,25 @@
+{
+  "id": "dual-futile-cycle-bistability",
+  "name": "Bistability of the dual futile cycle",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Hell–Rendall 2015, Theorem 2. No Lean proof yet.",
+  "summary": "The double phosphorylation network has, for suitable parameters, three positive steady states in one class, two of them stable.",
+  "informal_statement": "There are positive rate constants and a positive stoichiometric compatibility class in which the dual futile cycle (the 2-site phosphorylation network) has three distinct positive steady states, two of which are Lyapunov stable relative to the class.",
+  "lean_name": "Crn.Problems.DualFutileCycleBistability",
+  "lean_file": "Crn/Problems/DualFutileCycleBistability.lean",
+  "challenge_module": "Challenges.DualFutileCycleBistability",
+  "source": {
+    "citation": "J. Hell and A. D. Rendall, \"A proof of bistability for the dual futile cycle\", Nonlinear Anal. Real World Appl. (2015); arXiv:1404.0394, Theorem 2.",
+    "url": "https://arxiv.org/abs/1404.0394"
+  },
+  "citation_check": "Theorem 2 read in the arXiv text; journal volume and pages not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Hell and Rendall also show that the third steady state is a saddle of Morse index one and that heteroclinic orbits join it to the other two; those parts are not stated here, so this is weaker than their theorem.",
+    "Stability is Lyapunov stability relative to the stoichiometric compatibility class, in the form used in `hj-local-stability`. Hell and Rendall's stable states are hyperbolic, so they are in fact asymptotically stable relative to the class."
+  ]
+}

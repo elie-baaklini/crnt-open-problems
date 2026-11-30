@@ -1,0 +1,22 @@
+{
+  "id": "weak-reversibility-existence",
+  "name": "Weakly reversible systems have a positive equilibrium in every class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved by B. Boros (2019), confirming a conjecture of Deng, Feinberg, Jones and Nachman (arXiv:1105.2359). No Lean proof yet.",
+  "summary": "Boros's theorem (conjectured by Deng, Feinberg, Jones and Nachman): every positive compatibility class of a weakly reversible system contains a positive equilibrium.",
+  "informal_statement": "Let the network be weakly reversible and $k_r > 0$. For every $x_0 \\in \\mathbb{R}^S_{>0}$ there is a positive $c$ with $c - x_0 \\in \\mathcal{S}$ and $f(c) = 0$.",
+  "lean_name": "Crn.Problems.WeaklyReversibleExistence",
+  "lean_file": "Crn/Problems/WeaklyReversibleExistence.lean",
+  "challenge_module": "Challenges.WeaklyReversibleExistence",
+  "source": {
+    "citation": "B. Boros, \"Existence of positive steady states for weakly reversible mass-action systems\", SIAM J. Math. Anal. 51(1) (2019), 435–449; arXiv:1710.04732.",
+    "url": "https://doi.org/10.1137/17M115534X"
+  },
+  "citation_check": "paper found by web search (SIAM DOI and arXiv); statement from the title and abstract",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem."
+  ]
+}

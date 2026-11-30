@@ -1,0 +1,23 @@
+{
+  "id": "cb-bounded",
+  "name": "Trajectories of complex-balanced systems are bounded",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Every positive trajectory of a complex-balanced system is bounded.",
+  "informal_statement": "Let $k_r > 0$ and suppose the system has a positive complex-balanced equilibrium. Every solution with $x(0) \\in \\mathbb{R}^S_{>0}$ is bounded on $[0,\\infty)$.",
+  "lean_name": "Crn.Problems.ComplexBalancedBounded",
+  "lean_file": "Crn/Problems/ComplexBalancedBounded.lean",
+  "challenge_module": "Challenges.ComplexBalancedBounded",
+  "source": {
+    "citation": "F. Horn and R. Jackson, \"General mass action kinetics\", Archive for Rational Mechanics and Analysis 47 (1972), 81–116. Stated as Theorem 2.3 in P. Y. Yu and G. Craciun, \"Mathematical Analysis of Chemical Reaction Systems\", arXiv:1805.10371 (2018).",
+    "url": "https://doi.org/10.1007/BF00251225"
+  },
+  "citation_check": "paper found by web search; follows from the Lyapunov function (Thm 2.3(3) in Yu–Craciun), which has bounded sublevel sets in each class",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "The Boundedness Conjecture restricted to complex-balanced systems; known via the Horn–Jackson Lyapunov function."
+  ]
+}

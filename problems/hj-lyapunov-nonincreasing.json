@@ -1,0 +1,23 @@
+{
+  "id": "hj-lyapunov-nonincreasing",
+  "name": "Horn–Jackson Lyapunov function is nonincreasing",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "For a complex-balanced system, the pseudo-Helmholtz free energy decreases along trajectories.",
+  "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. For every positive $x$, $\\sum_s (\\ln x_s - \\ln c_s)\\, f_s(x) \\le 0$. This is the derivative of $L(x) = \\sum_s x_s(\\ln x_s - \\ln c_s - 1)$ along the flow.",
+  "lean_name": "Crn.Problems.HornJacksonLyapunov",
+  "lean_file": "Crn/Problems/HornJacksonLyapunov.lean",
+  "challenge_module": "Challenges.HornJacksonLyapunov",
+  "source": {
+    "citation": "F. Horn and R. Jackson, \"General mass action kinetics\", Archive for Rational Mechanics and Analysis 47 (1972), 81–116. Stated as Theorem 2.3 in P. Y. Yu and G. Craciun, \"Mathematical Analysis of Chemical Reaction Systems\", arXiv:1805.10371 (2018).",
+    "url": "https://doi.org/10.1007/BF00251225"
+  },
+  "citation_check": "statement read in Yu–Craciun Thm 2.3(3) (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Stated as the inequality ⟨∇L(x), f(x)⟩ ≤ 0, which is what 'L is a Lyapunov function' means for the flow. No trajectory is needed."
+  ]
+}

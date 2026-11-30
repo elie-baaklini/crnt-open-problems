@@ -1,0 +1,23 @@
+{
+  "id": "persistence-dim-two-bounded",
+  "name": "Bounded trajectories are persistent when the stoichiometric subspace is two-dimensional",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Pantea's theorem: in weakly reversible systems with two-dimensional stoichiometric subspace, bounded positive trajectories are persistent.",
+  "informal_statement": "Let the network be weakly reversible with $\\dim \\mathcal{S} = 2$ and $k_r > 0$. Every bounded solution with $x(0) \\in \\mathbb{R}^S_{>0}$ satisfies $\\liminf_{t\\to\\infty} x_s(t) > 0$ for every species $s$.",
+  "lean_name": "Crn.Problems.PersistenceDimTwoBounded",
+  "lean_file": "Crn/Problems/PersistenceDimTwoBounded.lean",
+  "challenge_module": "Challenges.PersistenceDimTwoBounded",
+  "source": {
+    "citation": "C. Pantea, \"On the persistence and global stability of mass-action systems\", SIAM J. Math. Anal. 44(3) (2012), 1636–1673; arXiv:1103.0603. Corollary of Theorem 5.1.",
+    "url": "https://arxiv.org/abs/1103.0603"
+  },
+  "citation_check": "statement read in the arXiv abstract and introduction",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Pantea assumes every trajectory is bounded; here boundedness is assumed for the trajectory in question. Pantea's proof works trajectory by trajectory, but a reviewer should confirm this per-trajectory reading."
+  ]
+}

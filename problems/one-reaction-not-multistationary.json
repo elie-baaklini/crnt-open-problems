@@ -1,0 +1,23 @@
+{
+  "id": "one-reaction-not-multistationary",
+  "name": "One reaction or one reversible pair is never multistationary",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A network with a single reaction, or a single reversible pair, has at most one positive equilibrium in each class.",
+  "informal_statement": "If the network has a single reaction, or exactly two reactions that are the reverse of each other, then for all positive rates each stoichiometric compatibility class contains at most one positive equilibrium.",
+  "lean_name": "Crn.Problems.OneReactionNotMultistationary",
+  "lean_file": "Crn/Problems/OneReactionNotMultistationary.lean",
+  "challenge_module": "Challenges.OneReactionNotMultistationary",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Theorem 3.6(1).",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "'Multistationary' (Joshi–Shiu): two distinct positive equilibria in one compatibility class, for some positive rates."
+  ]
+}

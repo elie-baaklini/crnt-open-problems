@@ -1,0 +1,22 @@
+{
+  "id": "nonnegative-orthant-invariant",
+  "name": "The nonnegative orthant is forward invariant",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A solution that starts with nonnegative concentrations keeps them nonnegative.",
+  "informal_statement": "For a mass-action system with positive rate constants, every solution with $x(0) \\in \\mathbb{R}^S_{\\ge 0}$ satisfies $x(t) \\in \\mathbb{R}^S_{\\ge 0}$ for all $t \\ge 0$.",
+  "lean_name": "Crn.Problems.NonnegativeOrthantInvariant",
+  "lean_file": "Crn/Problems/NonnegativeOrthantInvariant.lean",
+  "challenge_module": "Challenges.NonnegativeOrthantInvariant",
+  "source": {
+    "citation": "M. Feinberg, Foundations of Chemical Reaction Network Theory, Applied Mathematical Sciences 202, Springer (2019).",
+    "url": "https://doi.org/10.1007/978-3-030-03858-8"
+  },
+  "citation_check": "paper found by web search; statement is a basic fact from the book, not re-read",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem."
+  ]
+}

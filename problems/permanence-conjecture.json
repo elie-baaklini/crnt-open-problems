@@ -1,0 +1,24 @@
+{
+  "id": "permanence-conjecture",
+  "name": "Permanence Conjecture",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Proved for two-species systems (Craciun–Nazarov–Pantea 2013) and for a single linkage class (Boros–Hofbauer 2020).",
+  "summary": "Every weakly reversible mass-action system is permanent: each compatibility class has a compact attracting set inside the positive orthant.",
+  "informal_statement": "Let the network be weakly reversible and $k_r > 0$. For every positive stoichiometric compatibility class there is $\\varepsilon > 0$ such that every solution starting in that class with $x(0) \\in \\mathbb{R}^S_{>0}$ eventually satisfies $\\varepsilon \\le x_s(t) \\le 1/\\varepsilon$ for every species $s$.",
+  "lean_name": "Crn.Problems.PermanenceConjecture",
+  "lean_file": "Crn/Problems/PermanenceConjecture.lean",
+  "challenge_module": "Challenges.PermanenceConjecture",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Stated as the Permanence Conjecture in P. Y. Yu and G. Craciun, arXiv:1805.10371 (2018), Section 4.",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "statement read in Yu–Craciun (arXiv text); permanence definition read in CNP Definitions 2.9–2.10 (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "Permanence implies persistence (proved in Crn/SanityDynamics.lean), so this implies `PersistenceConjecture` and `BoundednessConjecture`."
+  ]
+}

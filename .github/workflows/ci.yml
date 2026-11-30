@@ -21,6 +21,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Free disk space (the Mathlib cache nearly fills the runner)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - name: Install bubblewrap (sandbox for lake comparator)
         run: |
           sudo apt-get update -qq

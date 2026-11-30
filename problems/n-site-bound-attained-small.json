@@ -1,0 +1,25 @@
+{
+  "id": "n-site-bound-attained-small",
+  "name": "2n − 1 steady states for 3 and 4 sites",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Numerical examples with explicit parameters (Flockerzi–Holstein–Conradi 2014, Section 5), found by numerical continuation and not certified. A Lean proof would certify them.",
+  "summary": "The 3-site and 4-site phosphorylation networks admit 5 and 7 positive steady states in one class, attaining the Wang–Sontag bound.",
+  "informal_statement": "There are positive rate constants and a positive stoichiometric compatibility class in which the sequential distributive 3-site phosphorylation network has at least 5 positive steady states; and likewise at least 7 for 4 sites.",
+  "lean_name": "Crn.Problems.MultisiteBoundAttainedSmall",
+  "lean_file": "Crn/Problems/MultisiteBoundAttainedSmall.lean",
+  "challenge_module": "Challenges.MultisiteBoundAttainedSmall",
+  "source": {
+    "citation": "D. Flockerzi, K. Holstein and C. Conradi, Bull. Math. Biol. 76(8) (2014), 1892–1916, doi:10.1007/s11538-014-9984-0; arXiv:1312.4774, Section 5.",
+    "url": "https://arxiv.org/abs/1312.4774"
+  },
+  "citation_check": "Section 5 examples read in the arXiv text; journal and DOI confirmed on the publisher's page",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Together with `n-site-upper-bound` this says the maximum is exactly 2n − 1 for n = 3, 4.",
+    "Whether 2n − 1 is attained for every n is not stated here; the catalog found no source settling it."
+  ]
+}

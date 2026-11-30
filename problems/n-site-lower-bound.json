@@ -1,0 +1,25 @@
+{
+  "id": "n-site-lower-bound",
+  "name": "Many steady states in the n-site phosphorylation network",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Wang–Sontag 2008, Theorem 1. No Lean proof yet.",
+  "summary": "For suitable rate constants the n-site phosphorylation network has at least n + 1 (n even) or n (n odd) positive steady states in one class.",
+  "informal_statement": "For $n \\ge 2$ there are positive rate constants and a positive stoichiometric compatibility class in which the sequential distributive $n$-site phosphorylation network has at least $n + 1$ positive steady states if $n$ is even, and at least $n$ if $n$ is odd.",
+  "lean_name": "Crn.Problems.MultisiteLowerBound",
+  "lean_file": "Crn/Problems/MultisiteLowerBound.lean",
+  "challenge_module": "Challenges.MultisiteLowerBound",
+  "source": {
+    "citation": "L. Wang and E. D. Sontag, J. Math. Biol. 57 (2008); arXiv:0704.0036, \"A remark on the number of steady states in a multiple futile cycle\". Theorem 1.",
+    "url": "https://arxiv.org/abs/0704.0036"
+  },
+  "citation_check": "Theorem 1 read in the arXiv text; journal volume from the citing literature, not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Wang–Sontag prove more (explicit regimes of total amounts); only the existence is stated here. Stated for n ≥ 2 to stay within the source; the case n = 1 asks only for one steady state.",
+    "`encard` is used so that infinitely many steady states would also count."
+  ]
+}
