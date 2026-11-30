@@ -105,9 +105,10 @@ python3 site/test_site.py      # builds, checks every link, checks briefs quote 
 python3 -m http.server -d _site 8000   # preview at http://localhost:8000
 ```
 
-Site name, repository URL and licence are placeholders in `site/config.json` until decided.
-`.github/workflows/pages.yml` publishes the site with GitHub Pages once the repository is
-on GitHub and Pages is enabled.
+Site settings are in `site/config.json`. `.github/workflows/pages.yml` publishes the site
+with GitHub Pages, but only after you enable Pages (Settings > Pages > Source: GitHub
+Actions) and set the repository variable `ENABLE_PAGES` to `true`. On a free GitHub plan,
+Pages requires a public repository.
 
 ## Repository layout
 
@@ -134,3 +135,8 @@ python3 tests/run_checker_tests.py  # checker self-tests (a few minutes)
 ```
 
 Pinned versions: Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1`.
+
+## Licence
+
+Code and Lean files are released under the [Apache License 2.0](LICENSE). Each accepted
+solution stays credited to the GitHub account that submitted it.
