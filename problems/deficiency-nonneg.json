@@ -1,0 +1,23 @@
+{
+  "id": "deficiency-nonneg",
+  "name": "The deficiency is nonnegative",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "δ = n − ℓ − s ≥ 0 for every network.",
+  "informal_statement": "For every reaction network, the deficiency $\\delta = n - \\ell - s$ (complexes minus linkage classes minus the dimension of the stoichiometric subspace) is nonnegative.",
+  "lean_name": "Crn.Problems.DeficiencyNonneg",
+  "lean_file": "Crn/Problems/DeficiencyNonneg.lean",
+  "challenge_module": "Challenges.DeficiencyNonneg",
+  "source": {
+    "citation": "M. Feinberg, Foundations of Chemical Reaction Network Theory, Applied Mathematical Sciences 202, Springer (2019).",
+    "url": "https://doi.org/10.1007/978-3-030-03858-8"
+  },
+  "citation_check": "paper found by web search; basic fact, not re-read",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean."
+  ]
+}

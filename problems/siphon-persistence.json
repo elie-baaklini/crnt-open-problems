@@ -1,0 +1,25 @@
+{
+  "id": "siphon-persistence",
+  "name": "Persistence from siphons (Angeli–De Leenheer–Sontag)",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A conservative network in which every siphon contains the support of a P-semiflow is persistent.",
+  "informal_statement": "Suppose the network is conservative (has a strictly positive linear conservation law) and every siphon contains the support of some P-semiflow (a nonnegative, nonzero conservation law). Then for all $k_r > 0$, no solution with $x(0) \\in \\mathbb{R}^S_{>0}$ has an $\\omega$-limit point on the boundary of the orthant.",
+  "lean_name": "Crn.Problems.SiphonPersistence",
+  "lean_file": "Crn/Problems/SiphonPersistence.lean",
+  "challenge_module": "Challenges.SiphonPersistence",
+  "source": {
+    "citation": "D. Angeli, P. De Leenheer and E. D. Sontag, \"A Petri net approach to the study of persistence in chemical reaction networks\", Mathematical Biosciences 210 (2007), 598–618; arXiv:q-bio/0608019. Theorem 2.",
+    "url": "https://arxiv.org/abs/q-bio/0608019"
+  },
+  "citation_check": "definitions and Theorem 2 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "Persistence is in the ω-limit form used by Angeli et al. (Definition 2.1): ω(x₀) ∩ ∂ℝ^S_{≥0} = ∅.",
+    "Angeli et al. allow more general kinetics; this is the mass-action case."
+  ]
+}

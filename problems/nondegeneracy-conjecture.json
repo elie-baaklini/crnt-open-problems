@@ -1,0 +1,24 @@
+{
+  "id": "nondegeneracy-conjecture",
+  "name": "Nondegeneracy Conjecture",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Proved for networks with at most two species and two (possibly reversible) reactions, for one-dimensional stoichiometric subspace, and (Feliu–Henriksson–Pascual-Escudero, preprint) the case of two steady states for nondegenerate networks.",
+  "summary": "If a network never has infinitely many positive steady states in a class, its maximum number of steady states is achieved with nondegenerate ones.",
+  "informal_statement": "Suppose there is $M$ such that, for all positive rate constants, every stoichiometric compatibility class contains at most $M$ (finitely many) positive steady states. Then for all positive $k$ and every class, there are positive $k'$ and a class containing at least as many nondegenerate positive steady states. Equivalently, $\\mathrm{cap}_{pos}(G) < \\infty \\Rightarrow \\mathrm{cap}_{pos}(G) = \\mathrm{cap}_{nondeg}(G)$.",
+  "lean_name": "Crn.Problems.NondegeneracyConjecture",
+  "lean_file": "Crn/Problems/NondegeneracyConjecture.lean",
+  "challenge_module": "Challenges.NondegeneracyConjecture",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Conjecture 2.3. Status: E. Feliu, O. Henriksson, B. Pascual-Escudero, \"The generic geometry of steady state varieties\", arXiv:2412.17798.",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "conjecture read in Joshi–Shiu (arXiv text); status read in Feliu et al. (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "Follows Joshi–Shiu's form: the hypothesis cap_pos(G) < ∞ is a uniform bound M. Feliu et al. state a variant with only 'finite for every choice of parameters'; that variant implies this one. See REVIEW.md."
+  ]
+}

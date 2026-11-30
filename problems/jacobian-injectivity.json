@@ -1,0 +1,23 @@
+{
+  "id": "jacobian-injectivity",
+  "name": "Jacobian criterion for injectivity of fully open networks",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A fully open network is injective for all rates iff its Jacobian determinant never vanishes on the positive orthant.",
+  "informal_statement": "Let $G$ be the fully open extension of a network (inflow and outflow for every species). The vector field of $G$ is injective on $\\mathbb{R}^S_{>0}$ for every choice of positive rate constants if and only if its Jacobian determinant is nonzero at every positive $x$, for every choice of positive rate constants.",
+  "lean_name": "Crn.Problems.JacobianInjectivity",
+  "lean_file": "Crn/Problems/JacobianInjectivity.lean",
+  "challenge_module": "Challenges.JacobianInjectivity",
+  "source": {
+    "citation": "G. Craciun and M. Feinberg, \"Multiple equilibria in complex chemical reaction networks: I. The injectivity property\", SIAM J. Appl. Math. 65(5) (2005), 1526–1546. Stated as Theorem 3.5(1) in Yu and Craciun, arXiv:1805.10371.",
+    "url": "https://doi.org/10.1137/S0036139904440278"
+  },
+  "citation_check": "statement read in Yu–Craciun Theorem 3.5 (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean."
+  ]
+}

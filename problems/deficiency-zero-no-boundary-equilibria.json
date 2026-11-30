@@ -1,0 +1,25 @@
+{
+  "id": "deficiency-zero-no-boundary-equilibria",
+  "name": "Deficiency zero, no boundary equilibria: global stability",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "For weakly reversible deficiency-zero systems, a class with no boundary equilibria has a globally asymptotically stable positive equilibrium.",
+  "informal_statement": "Let the network be weakly reversible with deficiency zero and $k_r > 0$, and let $x_0 \\in \\mathbb{R}^S_{>0}$. Suppose the compatibility class of $x_0$ contains no equilibrium on the boundary of the orthant. Then the positive equilibrium $c$ of that class is globally asymptotically stable relative to the class: it is Lyapunov stable, and every positive solution in the class converges to it.",
+  "lean_name": "Crn.Problems.DeficiencyZeroNoBoundaryEquilibria",
+  "lean_file": "Crn/Problems/DeficiencyZeroNoBoundaryEquilibria.lean",
+  "challenge_module": "Challenges.DeficiencyZeroNoBoundaryEquilibria",
+  "source": {
+    "citation": "D. F. Anderson, \"Global asymptotic stability for a class of nonlinear chemical equations\", SIAM J. Appl. Math. 68(5) (2008), 1464–1476; arXiv:0708.0319. Corollary 2.10 (a known result; Anderson cites E. D. Sontag, IEEE TAC 46 (2001), and D. Siegel and D. MacLean, J. Math. Chem. 27 (2000)).",
+    "url": "https://doi.org/10.1137/070698282"
+  },
+  "citation_check": "Corollary 2.10 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "A boundary equilibrium of the class is a c ≥ 0, not strictly positive, with c − x₀ ∈ 𝒮 and f(c) = 0.",
+    "Stability and attraction are both stated, for solutions starting in the class (positive for attraction; any for stability, as in `hj-local-stability`)."
+  ]
+}

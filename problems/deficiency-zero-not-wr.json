@@ -1,0 +1,23 @@
+{
+  "id": "deficiency-zero-not-wr",
+  "name": "Deficiency zero without weak reversibility: no positive equilibria",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A deficiency-zero network that is not weakly reversible has no positive equilibrium for any rates.",
+  "informal_statement": "If the network has deficiency zero and is not weakly reversible, then for every choice of $k_r > 0$ there is no positive $x$ with $f(x) = 0$.",
+  "lean_name": "Crn.Problems.DeficiencyZeroNotWeaklyReversible",
+  "lean_file": "Crn/Problems/DeficiencyZeroNotWeaklyReversible.lean",
+  "challenge_module": "Challenges.DeficiencyZeroNotWeaklyReversible",
+  "source": {
+    "citation": "M. Feinberg, \"Complex balancing in general kinetic systems\", Archive for Rational Mechanics and Analysis 49 (1972), 187–194; F. Horn, \"Necessary and sufficient conditions for complex balancing in chemical kinetics\", ARMA 49 (1972), 172–186; M. Feinberg, \"Chemical reaction network structure and the stability of complex isothermal reactors I. The deficiency zero and deficiency one theorems\", Chem. Eng. Sci. 42 (1987), 2229–2268. Stated as Theorem 2.8 and Remark 2.11 in Yu and Craciun, arXiv:1805.10371.",
+    "url": "https://arxiv.org/abs/1805.10371"
+  },
+  "citation_check": "statement read in Yu–Craciun Remark 2.11 (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean."
+  ]
+}

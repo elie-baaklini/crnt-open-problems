@@ -1,0 +1,24 @@
+{
+  "id": "gac-single-linkage",
+  "name": "Global Attractor Conjecture, single linkage class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Anderson's theorem: the GAC holds when the network has one linkage class.",
+  "informal_statement": "For a complex-balanced mass-action system with one linkage class and $k_r > 0$, every solution with $x(0) \\in \\mathbb{R}^S_{>0}$ converges to a positive equilibrium in the same stoichiometric compatibility class.",
+  "lean_name": "Crn.Problems.GlobalAttractorSingleLinkage",
+  "lean_file": "Crn/Problems/GlobalAttractorSingleLinkage.lean",
+  "challenge_module": "Challenges.GlobalAttractorSingleLinkage",
+  "source": {
+    "citation": "D. F. Anderson, \"A proof of the global attractor conjecture in the single linkage class case\", SIAM J. Appl. Math. 71(4) (2011), 1487–1508; arXiv:1101.0761.",
+    "url": "https://doi.org/10.1137/11082631X"
+  },
+  "citation_check": "paper found by web search; statement from the title and Yu–Craciun's summary (arXiv text)",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "Same conclusion as `GlobalAttractorConjecture`, with the extra hypothesis of one linkage class."
+  ]
+}

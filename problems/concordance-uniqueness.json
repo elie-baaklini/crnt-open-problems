@@ -1,0 +1,23 @@
+{
+  "id": "concordance-uniqueness",
+  "name": "Concordant networks have at most one equilibrium per class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "With mass-action kinetics, a concordant network never has two distinct compatible equilibria at least one of which is positive.",
+  "informal_statement": "If the network is concordant, then for every choice of $k_r > 0$ there are no two distinct equilibria $c_1 \\ge 0$, $c_2 > 0$ with $c_1 - c_2 \\in \\mathcal{S}$. In particular each class has at most one positive equilibrium.",
+  "lean_name": "Crn.Problems.ConcordanceUniqueness",
+  "lean_file": "Crn/Problems/ConcordanceUniqueness.lean",
+  "challenge_module": "Challenges.ConcordanceUniqueness",
+  "source": {
+    "citation": "G. Shinar and M. Feinberg, \"Concordant chemical reaction networks\", Mathematical Biosciences 240 (2012), 92–113; arXiv:1109.2923. Proposition 4.8 (mass action is weakly monotonic, Remark 4.7).",
+    "url": "https://arxiv.org/abs/1109.2923"
+  },
+  "citation_check": "Definition 4.1 and Proposition 4.8 read in the arXiv text; journal details not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean."
+  ]
+}

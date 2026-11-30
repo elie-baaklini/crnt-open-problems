@@ -1,0 +1,24 @@
+{
+  "id": "one-species-T-alternating",
+  "name": "Number of nondegenerate steady states of one-species networks",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A one-species network can have T ≥ 2 nondegenerate positive steady states iff it has a T-alternating subnetwork.",
+  "informal_statement": "Let a network have one species and every reaction change its complex, and let $T \\ge 2$. For some positive rate constants there are at least $T$ nondegenerate positive steady states if and only if there are $T+1$ reactions $a_iX \\to b_iX$ ($i = 0, \\dots, T$) with $a_0 < a_1 < \\dots < a_T$ whose directions alternate.",
+  "lean_name": "Crn.Problems.OneSpeciesNondegenerateCount",
+  "lean_file": "Crn/Problems/OneSpeciesNondegenerateCount.lean",
+  "challenge_module": "Challenges.OneSpeciesNondegenerateCount",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Theorem 3.6(2b).",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement and Definition 3.4 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "With one species and some reaction changing its complex, the stoichiometric subspace is everything, so all steady states are in one class."
+  ]
+}

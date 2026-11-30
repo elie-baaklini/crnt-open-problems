@@ -1,0 +1,24 @@
+{
+  "id": "wr-single-linkage-bounded",
+  "name": "Boundedness for weakly reversible networks with one linkage class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Anderson's theorem: trajectories of weakly reversible single-linkage-class systems are bounded.",
+  "informal_statement": "If the network is weakly reversible with one linkage class and $k_r > 0$, every solution with $x(0) \\in \\mathbb{R}^S_{>0}$ is bounded on $[0,\\infty)$.",
+  "lean_name": "Crn.Problems.BoundednessSingleLinkage",
+  "lean_file": "Crn/Problems/BoundednessSingleLinkage.lean",
+  "challenge_module": "Challenges.BoundednessSingleLinkage",
+  "source": {
+    "citation": "D. F. Anderson, \"Boundedness of trajectories for weakly reversible, single linkage class reaction systems\", J. Math. Chem. 49 (2011), 2275–2290; arXiv:1104.4992.",
+    "url": "https://arxiv.org/abs/1104.4992"
+  },
+  "citation_check": "statement read in the arXiv abstract; journal details not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Structure.lean; see the sanity checks in Crn/SanityStructure.lean.",
+    "Same form as `BoundednessConjecture`, with one linkage class."
+  ]
+}

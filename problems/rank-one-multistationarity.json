@@ -1,0 +1,25 @@
+{
+  "id": "rank-one-multistationarity",
+  "name": "Multistationarity of networks with one-dimensional stoichiometric subspace",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Answers Question 6.1 of Joshi–Shiu (2017). Proof proposed by Pantea and Voitiuk in a preprint (arXiv:2208.06310); not yet formally verified.",
+  "summary": "A rank-one network with two or more source complexes is multistationary iff it has both a (→,←) and a (←,→) pattern in one-species projections.",
+  "informal_statement": "Let $\\dim \\mathcal{S} = 1$, let every reaction change its complex, and suppose there are at least two distinct source complexes. Then the network is multistationary if and only if there are a species $i$ and reactions $y \\to y'$, $z \\to z'$ with $y_i < y'_i$, $z'_i < z_i$, $y_i < z_i$ (pattern $(\\to,\\leftarrow)$), and a species $j$ and reactions $u \\to u'$, $w \\to w'$ with $u'_j < u_j$, $w_j < w'_j$, $u_j < w_j$ (pattern $(\\leftarrow,\\to)$).",
+  "lean_name": "Crn.Problems.RankOneMultistationarity",
+  "lean_file": "Crn/Problems/RankOneMultistationarity.lean",
+  "challenge_module": "Challenges.RankOneMultistationarity",
+  "source": {
+    "citation": "C. Pantea and G. Voitiuk, \"Classification of multistationarity for mass action networks with one-dimensional stoichiometric subspace\", arXiv:2208.06310 (2022), Conjecture 1.1 and Theorem 4.1. Question: B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Question 6.1.",
+    "url": "https://arxiv.org/abs/2208.06310"
+  },
+  "citation_check": "statement read in the arXiv abstract, Conjecture 1.1 and Definition 3.6",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "The hypothesis 'every reaction changes its complex' (src ≠ tgt) matches the convention of the source, where reactions have distinct source and target.",
+    "Multistationary here allows degenerate equilibria (Pantea–Voitiuk's 'capacity for MPE')."
+  ]
+}

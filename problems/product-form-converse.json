@@ -1,0 +1,26 @@
+{
+  "id": "product-form-converse",
+  "name": "Product-form stationary distributions imply complex balance",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Cappelletti–Wiuf: for almost essential networks, Poisson product-form stationarity on every irreducible component forces complex balance.",
+  "informal_statement": "Let the network be almost essential (all but finitely many states lie in irreducible components), $k_r > 0$ and $c > 0$. Then $\\prod_s c_s^{n_s}/n_s!$, restricted to $\\Gamma$, satisfies the stationary master equation on $\\Gamma$ for every irreducible component $\\Gamma$ if and only if $c$ is a complex-balanced equilibrium.",
+  "lean_name": "Crn.Problems.ProductFormConverse",
+  "lean_file": "Crn/Problems/ProductFormConverse.lean",
+  "challenge_module": "Challenges.ProductFormConverse",
+  "source": {
+    "citation": "D. Cappelletti and C. Wiuf, \"Product-form Poisson-like distributions and complex balanced reaction systems\", SIAM J. Appl. Math. 76(1) (2016), 411–432; arXiv:1507.02195. Theorem 5.1.",
+    "url": "https://doi.org/10.1137/15M1029916"
+  },
+  "citation_check": "Theorem 5.1 and Definitions 5–6 read in the arXiv text; volume and pages not verified",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Stochastic.lean; see the sanity checks in Crn/SanityStochastic.lean.",
+    "Normalizing constants on each component are dropped; the master equation is linear in π.",
+    "The restriction of π to Γ is `Γ.indicator (productPoisson c)`; states outside Γ carry zero mass.",
+    "The paper's Example 2 shows that stationarity on a single component is not enough, which is why all components are required."
+  ]
+}

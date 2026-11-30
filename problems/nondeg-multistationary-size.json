@@ -1,0 +1,23 @@
+{
+  "id": "nondeg-multistationary-size",
+  "name": "Nondegenerately multistationary networks need r + s ≥ 4",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A nondegenerately multistationary network has at least four reactions plus species.",
+  "informal_statement": "If a network admits two distinct nondegenerate positive steady states in one compatibility class, then (number of reactions) + (number of species) $\\ge 4$.",
+  "lean_name": "Crn.Problems.NondegenerateMultistationarySize",
+  "lean_file": "Crn/Problems/NondegenerateMultistationarySize.lean",
+  "challenge_module": "Challenges.NondegenerateMultistationarySize",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Corollary 3.8.",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean."
+  ]
+}

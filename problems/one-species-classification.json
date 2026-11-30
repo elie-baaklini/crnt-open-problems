@@ -1,0 +1,24 @@
+{
+  "id": "one-species-classification",
+  "name": "Which one-species networks are multistationary",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A one-species network is multistationary iff it has a 2-alternating subnetwork or every reactant level has both an up and a down reaction.",
+  "informal_statement": "Let a network have one species, at least one reaction, and every reaction change its complex. It is multistationary if and only if (a) there are reactions $a_1X \\to b_1X$, $a_2X \\to b_2X$, $a_3X \\to b_3X$ with $a_1 < a_2 < a_3$ whose directions alternate ($\\to,\\leftarrow,\\to$ or $\\leftarrow,\\to,\\leftarrow$), or (b) every reactant coefficient that occurs has both a reaction going up and one going down.",
+  "lean_name": "Crn.Problems.OneSpeciesMultistationarity",
+  "lean_file": "Crn/Problems/OneSpeciesMultistationarity.lean",
+  "challenge_module": "Challenges.OneSpeciesMultistationarity",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Theorem 3.6(2).",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement and Definitions 3.3–3.4 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Dynamics.lean; see the sanity checks in Crn/SanityDynamics.lean.",
+    "The species type is `Unit`. Hypotheses 'at least one reaction' and 'src ≠ tgt' are the conventions of the source (reactions have distinct source and target); without them the empty network would be a counterexample to (b)."
+  ]
+}
