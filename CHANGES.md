@@ -64,3 +64,14 @@ instead of the old theorem name. No proof changed.
 
 `Crn.Problems.TestProblem` (`∀ a b : ℕ, a + b = b + a`) was added for testing the checker.
 It is not a real problem.
+
+## November 2026 expansion: 64 new problems
+
+No existing statement or definition was changed. `Crn/ReactionNetworks.lean` is unchanged.
+New definition files: `Crn/Structure.lean`, `Crn/Dynamics.lean`, `Crn/Stochastic.lean`,
+`Crn/Families.lean`, `Crn/Endotactic.lean`, each with a fully proved `Crn/Sanity*.lean`
+file. The site and the agent briefs now quote all definition and sanity files; the
+definitions page explains every new definition.
+
+One statement was reworded before it was first committed, without changing its meaning:
+in `two-reaction-multistationarity` the bound variable `λ` (a Lean keyword) is named `l`.
