@@ -5,8 +5,8 @@ Nothing here has been changed in the statements; these are open questions for a 
 
 ## 1. Boundedness and persistence only talk about solutions that exist for all time
 
-`IsSolution k x` asks `x` to solve the ODE on all of `[0, ∞)`. So `boundedness_conjecture`
-and `persistence_conjecture` say "every *global* positive solution is bounded / persistent".
+`IsSolution k x` asks `x` to solve the ODE on all of `[0, ∞)`. So `Crn.Problems.BoundednessConjecture`
+and `Crn.Problems.PersistenceConjecture` say "every *global* positive solution is bounded / persistent".
 
 The Boundedness Conjecture is usually read as "every trajectory is bounded", which also rules
 out blow-up in finite time. A trajectory that blows up at time `T < ∞` has no extension to
@@ -18,12 +18,12 @@ This matches modeling choice 3 in the file header ("global existence and uniquen
 treated as separate facts"), so it may be intended. If not, one option is to add a separate
 problem stating global existence for weakly reversible systems.
 
-(For complex-balanced systems, i.e. `horn_jackson`, `gac_finrank_le_three` and
-`global_attractor_conjecture`, global existence is known, so the same issue is harmless there.)
+(For complex-balanced systems, i.e. `HornJackson`, `GlobalAttractorConjectureFinrankLeThree`
+and `GlobalAttractorConjecture`, global existence is known, so the same issue is harmless there.)
 
 ## 2. Smaller points to confirm
 
-- **Citations for `gac_finrank_le_three`.** The docstring credits Anderson & Shiu (2010) for
+- **Citations for `GlobalAttractorConjectureFinrankLeThree`.** The docstring credits Anderson & Shiu (2010) for
   dimension 2 and Pantea (2012) for dimension 3. A reviewer should confirm these are the
   right attributions (Craciun–Nazarov–Pantea 2013 is also often cited for dimension ≤ 3).
 - **Persistence Conjecture hypotheses.** Stated for all weakly reversible mass-action systems

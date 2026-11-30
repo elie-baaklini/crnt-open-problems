@@ -91,6 +91,24 @@ challenge after export, checks axioms, and replays the proof in the kernel. The 
 refuses to run if the problem statements, challenges or build files have uncommitted
 changes.
 
+## Website
+
+`site/` turns this repository into a static website: a page per problem (informal statement,
+the Lean statement verbatim, how to prove it), a definitions page written for chemists,
+how to submit and how review works, the solved list, and plain-text briefs for AI agents
+(`join.txt`, `p/<id>/agent.txt`) plus `api/problems.json`. Everything is generated from
+the files in this repository, so the site cannot drift from the statements.
+
+```sh
+python3 site/build.py          # writes _site/
+python3 site/test_site.py      # builds, checks every link, checks briefs quote the Lean files verbatim
+python3 -m http.server -d _site 8000   # preview at http://localhost:8000
+```
+
+Site name, repository URL and licence are placeholders in `site/config.json` until decided.
+`.github/workflows/pages.yml` publishes the site with GitHub Pages once the repository is
+on GitHub and Pages is enabled.
+
 ## Repository layout
 
 ```
@@ -103,6 +121,7 @@ Solutions/<id>/*.lean       submitted solutions
 scripts/check_solution.py   the solution checker
 tests/                      fake submissions that test the checker
 audit/OriginalStatements.lean  checks the Props match the original draft statements
+site/                       static website generator, page content, styles, tests
 ```
 
 ## Development

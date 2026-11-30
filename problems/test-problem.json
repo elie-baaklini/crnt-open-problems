@@ -1,8 +1,11 @@
 {
   "id": "test-problem",
   "name": "Test problem (checker self-test, not a real problem)",
+  "listed": false,
   "status": "known",
   "status_detail": "Trivial on purpose: commutativity of addition on ℕ. Used to test the checker.",
+  "summary": "Commutativity of addition on the natural numbers (checker self-test).",
+  "informal_statement": "For all natural numbers $a, b$: $a + b = b + a$.",
   "lean_name": "Crn.Problems.TestProblem",
   "lean_file": "Crn/Problems/TestProblem.lean",
   "challenge_module": "Challenges.TestProblem",

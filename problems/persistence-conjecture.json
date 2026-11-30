@@ -1,8 +1,11 @@
 {
   "id": "persistence-conjecture",
   "name": "Persistence Conjecture",
+  "listed": true,
   "status": "open",
   "status_detail": "Open in general.",
+  "summary": "In a weakly reversible system, no species dies out along a positive trajectory.",
+  "informal_statement": "For a weakly reversible mass-action system with positive rate constants, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ is persistent: for every species $s$, $\\liminf_{t \\to \\infty} x_s(t) > 0$. In the Lean statement this reads: for every species $s$ there is $\\varepsilon > 0$ with $x_s(t) \\ge \\varepsilon$ for all sufficiently large $t$.",
   "lean_name": "Crn.Problems.PersistenceConjecture",
   "lean_file": "Crn/Problems/PersistenceConjecture.lean",
   "challenge_module": "Challenges.PersistenceConjecture",

@@ -1,0 +1,45 @@
+# Builds the static site from this repository and publishes it with GitHub Pages.
+# Nothing is published until this repository is on GitHub and Pages is enabled
+# (Settings > Pages > Source: GitHub Actions).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: the Solved page credits each solution's author
+          persist-credentials: false
+      - name: Test the site
+        run: python3 site/test_site.py
+      - name: Build the site
+        run: python3 site/build.py --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

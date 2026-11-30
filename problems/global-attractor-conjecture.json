@@ -1,8 +1,11 @@
 {
   "id": "global-attractor-conjecture",
   "name": "Global Attractor Conjecture",
+  "listed": true,
   "status": "proposed proof",
-  "status_detail": "Open in the formal sense: Craciun has proposed a full proof (arXiv:1501.02860, revised 2026 per the draft), not yet formally verified.",
+  "status_detail": "Craciun has proposed a full proof (arXiv:1501.02860). It has not been formally verified, and a Lean proof would settle whether it is correct.",
+  "summary": "Every positive trajectory of a complex-balanced system converges to the equilibrium in its compatibility class.",
+  "informal_statement": "For a mass-action system with positive rate constants that has a positive complex-balanced equilibrium, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ converges, as $t \\to \\infty$, to a positive equilibrium $c$ in the same stoichiometric compatibility class ($c - x(0) \\in \\mathcal{S}$, $f(c) = 0$).",
   "lean_name": "Crn.Problems.GlobalAttractorConjecture",
   "lean_file": "Crn/Problems/GlobalAttractorConjecture.lean",
   "challenge_module": "Challenges.GlobalAttractorConjecture",

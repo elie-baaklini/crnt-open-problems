@@ -1,8 +1,11 @@
 {
   "id": "boundedness-conjecture",
   "name": "Boundedness Conjecture",
+  "listed": true,
   "status": "open",
   "status_detail": "Open in general.",
+  "summary": "Trajectories of weakly reversible systems are bounded.",
+  "informal_statement": "For a weakly reversible mass-action system with positive rate constants, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ is bounded: there is $M$ with $\\lVert x(t) \\rVert \\le M$ for all $t \\ge 0$.",
   "lean_name": "Crn.Problems.BoundednessConjecture",
   "lean_file": "Crn/Problems/BoundednessConjecture.lean",
   "challenge_module": "Challenges.BoundednessConjecture",

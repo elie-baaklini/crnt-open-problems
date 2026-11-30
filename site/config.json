@@ -1,0 +1,9 @@
+{
+  "_comment": "Placeholders until decided: site_name, tagline, repo_url and license. Hosting: GitHub Pages workflow in .github/workflows/pages.yml (not yet enabled). The build prints a warning for every value still marked TODO.",
+  "site_name": "CRNT Open Problems",
+  "site_name_is_placeholder": true,
+  "tagline": "Open problems in chemical reaction network theory, stated in Lean and checked by Lean.",
+  "repo_url": "https://github.com/TODO-OWNER/TODO-REPO",
+  "repo_branch": "main",
+  "license": "TODO: licence not chosen yet"
+}

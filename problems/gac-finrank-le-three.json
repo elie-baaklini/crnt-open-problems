@@ -1,8 +1,11 @@
 {
   "id": "gac-finrank-le-three",
   "name": "Global Attractor Conjecture, stoichiometric dimension ≤ 3",
+  "listed": true,
   "status": "known",
   "status_detail": "Proved in the literature for dimension ≤ 3. No Lean proof yet.",
+  "summary": "The Global Attractor Conjecture when the stoichiometric subspace has dimension at most 3.",
+  "informal_statement": "The Global Attractor Conjecture, under the extra assumption $\\dim \\mathcal{S} \\le 3$: for a mass-action system with positive rate constants that has a positive complex-balanced equilibrium and whose stoichiometric subspace $\\mathcal{S}$ has dimension at most 3, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ converges, as $t \\to \\infty$, to a positive equilibrium $c$ in the same stoichiometric compatibility class ($c - x(0) \\in \\mathcal{S}$).",
   "lean_name": "Crn.Problems.GlobalAttractorConjectureFinrankLeThree",
   "lean_file": "Crn/Problems/GlobalAttractorConjectureFinrankLeThree.lean",
   "challenge_module": "Challenges.GlobalAttractorConjectureFinrankLeThree",

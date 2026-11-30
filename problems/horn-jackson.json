@@ -1,8 +1,11 @@
 {
   "id": "horn-jackson",
   "name": "Horn–Jackson theorem",
+  "listed": true,
   "status": "known",
   "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "A complex-balanced system has exactly one positive equilibrium in each positive stoichiometric compatibility class.",
+  "informal_statement": "Consider a mass-action system with positive rate constants $k_r > 0$ that has at least one positive complex-balanced equilibrium. Then for every positive state $x_0 \\in \\mathbb{R}^S_{>0}$ there is exactly one positive equilibrium $c$ in the stoichiometric compatibility class of $x_0$, that is, exactly one $c \\in \\mathbb{R}^S_{>0}$ with $c - x_0 \\in \\mathcal{S}$ and $f(c) = 0$, where $f$ is the mass-action vector field and $\\mathcal{S}$ the stoichiometric subspace.",
   "lean_name": "Crn.Problems.HornJackson",
   "lean_file": "Crn/Problems/HornJackson.lean",
   "challenge_module": "Challenges.HornJackson",

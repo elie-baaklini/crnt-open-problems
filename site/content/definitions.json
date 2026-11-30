@@ -1,0 +1,65 @@
+{
+  "intro": "Every problem on this site is built from the definitions below, all in [`Crn/ReactionNetworks.lean`](REPO:Crn/ReactionNetworks.lean). If one of them is wrong, every statement that uses it is wrong too, so each definition is shown next to its usual meaning in chemical reaction network theory. [`Crn/Sanity.lean`](REPO:Crn/Sanity.lean) proves small facts the definitions must satisfy.",
+  "definitions": [
+    {
+      "lean": "ReactionNetwork",
+      "title": "Reaction network",
+      "text": "A finite set of species $S$ and a finite set of reactions $R$. Each reaction $r$ turns a *source complex* $y_r$ into a *target complex* $y'_r$; a complex is a vector of non-negative integer stoichiometric coefficients, $y \\in \\mathbb{Z}_{\\ge 0}^S$. For example $\\ce{2A + B -> C}$ has source $(2,1,0)$ and target $(0,0,1)$. In Lean, `src r` is $y_r$ and `tgt r` is $y'_r$. Two reactions may have the same source and target; their rates then add."
+    },
+    {
+      "lean": "monomial",
+      "title": "Monomial",
+      "text": "$x^{y} = \\prod_{s \\in S} x_s^{y_s}$, the mass-action rate factor of a complex $y$ at concentrations $x \\in \\mathbb{R}^S$, with the convention $0^0 = 1$."
+    },
+    {
+      "lean": "IsPos",
+      "title": "Positive state",
+      "text": "$x \\in \\mathbb{R}^S_{>0}$: every concentration is strictly positive."
+    },
+    {
+      "lean": "reactionVec",
+      "title": "Reaction vector",
+      "text": "$y'_r - y_r \\in \\mathbb{R}^S$, the net change in species caused by one occurrence of reaction $r$."
+    },
+    {
+      "lean": "stoichSubspace",
+      "title": "Stoichiometric subspace",
+      "text": "$\\mathcal{S} = \\operatorname{span}\\{\\, y'_r - y_r : r \\in R \\,\\}$. The *stoichiometric compatibility class* of $x_0$ is $(x_0 + \\mathcal{S}) \\cap \\mathbb{R}^S_{\\ge 0}$; trajectories stay in it. Statements say “$c$ is in the class of $x_0$” as $c - x_0 \\in \\mathcal{S}$, together with positivity of $c$."
+    },
+    {
+      "lean": "massAction",
+      "title": "Mass-action vector field",
+      "text": "$f(x) = \\sum_{r \\in R} k_r\\, x^{y_r}\\, (y'_r - y_r)$ for rate constants $k \\in \\mathbb{R}^R$. Every problem assumes $k_r > 0$ for all $r$."
+    },
+    {
+      "lean": "IsSolution",
+      "title": "Solution (trajectory)",
+      "text": "A function $x : \\mathbb{R} \\to \\mathbb{R}^S$ with $\\dot x(t) = f(x(t))$ for every $t \\ge 0$ (a one-sided derivative at $t = 0$). Only solutions defined on all of $[0, \\infty)$ count: existence and uniqueness are treated as separate facts. This matters for the boundedness and persistence problems; see the reviewer notes."
+    },
+    {
+      "lean": "IsComplexBalanced",
+      "title": "Complex-balanced state",
+      "text": "$c$ is complex-balanced if at every complex $y$ the total flux out equals the total flux in: $\\sum_{r : y_r = y} k_r c^{y_r} = \\sum_{r : y'_r = y} k_r c^{y_r}$. A complex-balanced state is an equilibrium, $f(c) = 0$."
+    },
+    {
+      "lean": "IsComplexBalancedSystem",
+      "title": "Complex-balanced system",
+      "text": "The system (network and rate constants) has at least one positive complex-balanced equilibrium. By Horn's theorem every positive equilibrium is then complex-balanced, so this is the usual notion."
+    },
+    {
+      "lean": "Step",
+      "title": "Edge of the reaction graph",
+      "text": "There is a reaction $a \\to b$, i.e. an edge from complex $a$ to complex $b$ in the reaction graph."
+    },
+    {
+      "lean": "IsWeaklyReversible",
+      "title": "Weakly reversible",
+      "text": "Every reaction lies on a directed cycle of the reaction graph: for each reaction $y \\to y'$ there is a directed path of reactions from $y'$ back to $y$. Equivalently, every linkage class is strongly connected."
+    },
+    {
+      "lean": "reversibleAB",
+      "title": "Example: $\\ce{A <=> B}$",
+      "text": "The reversible reaction $\\ce{A <=> B}$, with species $0 = A$ and $1 = B$. `Crn/Sanity.lean` proves it is weakly reversible, that its stoichiometric subspace has dimension 1, and that with all rates $1$ the state $(1, 1)$ is a positive complex-balanced equilibrium. It also proves that the one-way reaction $\\ce{A -> B}$ is *not* weakly reversible."
+    }
+  ]
+}

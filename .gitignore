@@ -1,2 +1,4 @@
 /.lake
 /Submission.lean
+_site/
+__pycache__/
