@@ -1,0 +1,24 @@
+{
+  "id": "persistence-two-species",
+  "name": "Persistence for two-species weakly reversible systems",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "The Persistence Conjecture holds when there are two species.",
+  "informal_statement": "Let the network have exactly two species, be weakly reversible, and have $k_r > 0$. Then along every solution with $x(0) \\in \\mathbb{R}^2_{>0}$, $\\liminf_{t\\to\\infty} x_s(t) > 0$ for both species.",
+  "lean_name": "Crn.Problems.PersistenceTwoSpecies",
+  "lean_file": "Crn/Problems/PersistenceTwoSpecies.lean",
+  "challenge_module": "Challenges.PersistenceTwoSpecies",
+  "source": {
+    "citation": "G. Craciun, F. Nazarov and C. Pantea, \"Persistence and permanence of mass-action and power-law dynamical systems\", SIAM J. Appl. Math. 73(1) (2013), 305–329; arXiv:1010.3050. Theorem 6.2 (two-species endotactic κ-variable systems) with Lemma 4.4 (weakly reversible ⇒ endotactic).",
+    "url": "https://arxiv.org/abs/1010.3050"
+  },
+  "citation_check": "statement of Thm 6.2 and Lemma 4.4 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Same conclusion and form as `PersistenceConjecture`, restricted to `Fintype.card S = 2`.",
+    "CNP prove more (time-dependent rates, endotactic networks); this is the constant-rate, weakly reversible special case."
+  ]
+}

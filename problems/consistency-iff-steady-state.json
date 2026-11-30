@@ -1,0 +1,22 @@
+{
+  "id": "consistency-iff-steady-state",
+  "name": "A positive steady state exists for some rates iff the network is consistent",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Some choice of positive rates gives a positive equilibrium exactly when a positive combination of reaction vectors is zero.",
+  "informal_statement": "There exist $k \\in \\mathbb{R}^R_{>0}$ and $x \\in \\mathbb{R}^S_{>0}$ with $f_k(x) = 0$ if and only if there is $\\alpha \\in \\mathbb{R}^R_{>0}$ with $\\sum_r \\alpha_r (y'_r - y_r) = 0$.",
+  "lean_name": "Crn.Problems.ConsistencyIffSteadyState",
+  "lean_file": "Crn/Problems/ConsistencyIffSteadyState.lean",
+  "challenge_module": "Challenges.ConsistencyIffSteadyState",
+  "source": {
+    "citation": "B. Joshi and A. Shiu, \"Which small reaction networks are multistationary?\", SIAM J. Appl. Dyn. Syst. 16 (2017); arXiv:1603.06441. Lemma 2.7.",
+    "url": "https://arxiv.org/abs/1603.06441"
+  },
+  "citation_check": "statement read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem."
+  ]
+}

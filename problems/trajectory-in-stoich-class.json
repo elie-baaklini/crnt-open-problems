@@ -1,0 +1,23 @@
+{
+  "id": "trajectory-in-stoich-class",
+  "name": "Trajectories stay in their stoichiometric compatibility class",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "Along any solution, x(t) − x(0) lies in the stoichiometric subspace.",
+  "informal_statement": "For any mass-action system and any solution $x$ on $[0,\\infty)$, $x(t) - x(0) \\in \\mathcal{S}$ for all $t \\ge 0$.",
+  "lean_name": "Crn.Problems.TrajectoryInStoichClass",
+  "lean_file": "Crn/Problems/TrajectoryInStoichClass.lean",
+  "challenge_module": "Challenges.TrajectoryInStoichClass",
+  "source": {
+    "citation": "M. Feinberg, Foundations of Chemical Reaction Network Theory, Applied Mathematical Sciences 202, Springer (2019).",
+    "url": "https://doi.org/10.1007/978-3-030-03858-8"
+  },
+  "citation_check": "paper found by web search; statement is a basic fact from the book, not re-read",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Holds for any real rate constants; no positivity is assumed because none is needed."
+  ]
+}

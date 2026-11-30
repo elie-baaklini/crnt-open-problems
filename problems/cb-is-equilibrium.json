@@ -1,0 +1,23 @@
+{
+  "id": "cb-is-equilibrium",
+  "name": "Complex-balanced points are equilibria",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "If the flux into every complex equals the flux out of it, the mass-action vector field vanishes.",
+  "informal_statement": "If $c$ is complex-balanced for rate constants $k$, then $f(c) = 0$, where $f$ is the mass-action vector field.",
+  "lean_name": "Crn.Problems.ComplexBalancedIsEquilibrium",
+  "lean_file": "Crn/Problems/ComplexBalancedIsEquilibrium.lean",
+  "challenge_module": "Challenges.ComplexBalancedIsEquilibrium",
+  "source": {
+    "citation": "F. Horn and R. Jackson, \"General mass action kinetics\", Archive for Rational Mechanics and Analysis 47 (1972), 81–116. Stated as Theorem 2.3 in P. Y. Yu and G. Craciun, \"Mathematical Analysis of Chemical Reaction Systems\", arXiv:1805.10371 (2018).",
+    "url": "https://doi.org/10.1007/BF00251225"
+  },
+  "citation_check": "paper found by web search; standard first observation of the paper",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "A short computation: regroup the sum over reactions by complexes. A warm-up."
+  ]
+}

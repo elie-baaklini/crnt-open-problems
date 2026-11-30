@@ -1,0 +1,24 @@
+{
+  "id": "identifiability",
+  "name": "Identifiability of rate constants",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "summary": "The rate constants are determined by the vector field iff, at each source complex, the outgoing reaction vectors are linearly independent.",
+  "informal_statement": "The map $k \\mapsto f_k$ (from positive rate constants to vector fields on $\\mathbb{R}^S_{>0}$) is injective if and only if, for every complex $y$, the reaction vectors $\\{y'_r - y_r : y_r = y\\}$ are linearly independent.",
+  "lean_name": "Crn.Problems.RateConstantIdentifiability",
+  "lean_file": "Crn/Problems/RateConstantIdentifiability.lean",
+  "challenge_module": "Challenges.RateConstantIdentifiability",
+  "source": {
+    "citation": "G. Craciun and C. Pantea, \"Identifiability of chemical reaction networks\", Journal of Mathematical Chemistry 44 (2008), 244–259.",
+    "url": "https://doi.org/10.1007/s10910-008-9499-8"
+  },
+  "citation_check": "paper found by web search; statement from memory of the paper, to be re-read by a reviewer",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Reactions are indexed by R, so a duplicated reaction gives two equal vectors and hence non-identifiability, as it should.",
+    "Reviewer: confirm Craciun–Pantea's theorem is stated for positive rate constants and vector fields compared on the positive orthant, as here."
+  ]
+}
