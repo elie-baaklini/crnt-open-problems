@@ -3,7 +3,7 @@
   "name": "Horn–Jackson Lyapunov function is nonincreasing",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "For a complex-balanced system, the pseudo-Helmholtz free energy decreases along trajectories.",
   "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. For every positive $x$, $\\sum_s (\\ln x_s - \\ln c_s)\\, f_s(x) \\le 0$. This is the derivative of $L(x) = \\sum_s x_s(\\ln x_s - \\ln c_s - 1)$ along the flow.",
   "lean_name": "Crn.Problems.HornJacksonLyapunov",

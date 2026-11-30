@@ -9,6 +9,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Light or dark. The choice is remembered; without one the system setting applies.
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (_) { /* private mode */ }
+    });
+  }
+
   // Agent prompts: turn the relative file into an absolute URL on whatever host serves the site.
   for (const el of document.querySelectorAll("[data-prompt]")) {
     const url = new URL(el.dataset.prompt, window.location.href).href;
@@ -30,6 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => copy(btn.parentElement.querySelector("code").textContent, btn));
   }
   for (const btn of document.querySelectorAll("[data-copy-target]")) {
-    btn.addEventListener("click", () => copy(btn.parentElement.querySelector("pre").textContent, btn));
+    btn.addEventListener("click", () => copy(btn.closest("figure").querySelector("pre").textContent, btn));
   }
 });

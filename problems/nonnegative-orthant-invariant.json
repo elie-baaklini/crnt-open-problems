@@ -3,7 +3,7 @@
   "name": "The nonnegative orthant is forward invariant",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "A standard fact; see Feinberg, Foundations of Chemical Reaction Network Theory (2019).",
   "summary": "A solution that starts with nonnegative concentrations keeps them nonnegative.",
   "informal_statement": "For a mass-action system with positive rate constants, every solution with $x(0) \\in \\mathbb{R}^S_{\\ge 0}$ satisfies $x(t) \\in \\mathbb{R}^S_{\\ge 0}$ for all $t \\ge 0$.",
   "lean_name": "Crn.Problems.NonnegativeOrthantInvariant",

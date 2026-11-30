@@ -3,7 +3,7 @@
   "name": "Trajectories stay in their stoichiometric compatibility class",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "A standard fact; see Feinberg, Foundations of Chemical Reaction Network Theory (2019).",
   "summary": "Along any solution, x(t) − x(0) lies in the stoichiometric subspace.",
   "informal_statement": "For any mass-action system and any solution $x$ on $[0,\\infty)$, $x(t) - x(0) \\in \\mathcal{S}$ for all $t \\ge 0$.",
   "lean_name": "Crn.Problems.TrajectoryInStoichClass",

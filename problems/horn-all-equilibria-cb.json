@@ -3,7 +3,7 @@
   "name": "All positive equilibria of a complex-balanced system are complex-balanced",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "If one positive equilibrium is complex-balanced, every positive equilibrium is.",
   "informal_statement": "Let $k_r > 0$ and suppose the system has a positive complex-balanced equilibrium. Then every positive $x$ with $f(x) = 0$ is complex-balanced.",
   "lean_name": "Crn.Problems.AllEquilibriaComplexBalanced",

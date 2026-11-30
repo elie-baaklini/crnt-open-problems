@@ -3,7 +3,7 @@
   "name": "Adding a dependent reaction preserves nondegenerate multistationarity",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Banaji and Pantea (2018), Theorem 1.",
   "summary": "If a network is nondegenerately multistationary, so is the network with an extra reaction whose reaction vector lies in the stoichiometric subspace.",
   "informal_statement": "If a network admits two distinct nondegenerate positive steady states in one class, then so does the network obtained by adding a reaction $y \\to y'$ with $y' - y \\in \\mathcal{S}$.",
   "lean_name": "Crn.Problems.InheritanceDependentReaction",

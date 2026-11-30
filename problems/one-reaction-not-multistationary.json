@@ -3,7 +3,7 @@
   "name": "One reaction or one reversible pair is never multistationary",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Joshi and Shiu (2017), Theorem 3.6(1).",
   "summary": "A network with a single reaction, or a single reversible pair, has at most one positive equilibrium in each class.",
   "informal_statement": "If the network has a single reaction, or exactly two reactions that are the reverse of each other, then for all positive rates each stoichiometric compatibility class contains at most one positive equilibrium.",
   "lean_name": "Crn.Problems.OneReactionNotMultistationary",

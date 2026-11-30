@@ -3,7 +3,7 @@
   "name": "Jacobian criterion for injectivity of fully open networks",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Craciun and Feinberg (2005); see Yu and Craciun (2018), Theorem 3.5(1).",
   "summary": "A fully open network is injective for all rates iff its Jacobian determinant never vanishes on the positive orthant.",
   "informal_statement": "Let $G$ be the fully open extension of a network (inflow and outflow for every species). The vector field of $G$ is injective on $\\mathbb{R}^S_{>0}$ for every choice of positive rate constants if and only if its Jacobian determinant is nonzero at every positive $x$, for every choice of positive rate constants.",
   "lean_name": "Crn.Problems.JacobianInjectivity",

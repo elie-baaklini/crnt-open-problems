@@ -3,7 +3,7 @@
   "name": "Complex balance forces weak reversibility",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn (1972).",
   "summary": "A network with a positive complex-balanced equilibrium (for positive rates) is weakly reversible.",
   "informal_statement": "If $k_r > 0$ for every reaction and the system has a positive complex-balanced equilibrium, then the network is weakly reversible.",
   "lean_name": "Crn.Problems.ComplexBalancedImpliesWeaklyReversible",

@@ -3,7 +3,7 @@
   "name": "Under formal balance, detailed balance equals complex balance",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Dickenstein and Pérez Millán (2011), Theorem 1.1.",
   "summary": "For a reversible network whose rate constants satisfy the circuit (Wegscheider) conditions, detailed balance and complex balance coincide.",
   "informal_statement": "Let the network be reversible with no duplicate reactions, let $k_r > 0$, and suppose $k$ is formally balanced: around every closed walk of reactions, the product of rate constants equals the product of the rate constants of the reverse reactions. Then the system has a positive detailed-balanced equilibrium if and only if it has a positive complex-balanced equilibrium.",
   "lean_name": "Crn.Problems.FormalBalanceDetailedIffComplex",

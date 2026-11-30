@@ -1,6 +1,6 @@
 {
   "id": "dual-phosphorylation-oscillations",
-  "name": "Does the dual futile cycle oscillate? (yes)",
+  "name": "The dual futile cycle oscillates",
   "listed": true,
   "status": "open",
   "status_detail": "Open. Conradi–Feliu–Mincheva (2020) and Feliu–Kaihnsa (2024) describe it as open; Feliu–Kaihnsa give evidence against oscillations. A 2026 preprint (Vassena, arXiv:2608.27081, not peer-reviewed) argues that no Hopf bifurcation occurs at a positive steady state under mass action, which does not rule out periodic orbits.",

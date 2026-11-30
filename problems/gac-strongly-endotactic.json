@@ -3,7 +3,7 @@
   "name": "Global Attractor Conjecture for strongly endotactic networks",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Gopalkrishnan–Miller–Shiu 2014, Theorem 1.2. No Lean proof yet.",
+  "status_detail": "Proved by Gopalkrishnan, Miller and Shiu (2014), Theorem 1.2.",
   "summary": "The Global Attractor Conjecture holds for complex-balanced systems whose network is strongly endotactic.",
   "informal_statement": "Let the network be strongly endotactic, $k_r > 0$, and suppose the system is complex balanced. Then every solution with $x(0) \\in \\mathbb{R}^S_{>0}$ converges to the positive equilibrium in its stoichiometric compatibility class.",
   "lean_name": "Crn.Problems.GlobalAttractorStronglyEndotactic",

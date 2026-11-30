@@ -3,7 +3,7 @@
   "name": "Sequestration networks with three species are multistationary",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Félix, Shiu and Woodstock (2016), Theorem 4.5.",
   "summary": "The fully open sequestration network K_{m,3} admits multiple nondegenerate steady states for every m ≥ 2.",
   "informal_statement": "For every $m \\ge 2$, the fully open extension of $X_1 \\to m X_3$, $X_1 + X_2 \\to 0$, $X_2 + X_3 \\to 0$ has, for some positive rate constants, two distinct nondegenerate positive steady states.",
   "lean_name": "Crn.Problems.SequestrationThree",

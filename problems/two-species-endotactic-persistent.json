@@ -3,7 +3,7 @@
   "name": "Two-species endotactic systems are persistent and bounded",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Craciun–Nazarov–Pantea 2013, Theorem 6.2. No Lean proof yet.",
+  "status_detail": "Proved by Craciun, Nazarov and Pantea (2013), Theorem 6.2.",
   "summary": "Two-species endotactic mass-action systems, with rate constants varying in time within fixed bounds, are persistent and have bounded trajectories.",
   "informal_statement": "Let the network have exactly two species and be endotactic, and let $\\eta < \\kappa_r(t) < 1/\\eta$. Then every solution with positive initial condition is bounded and satisfies $\\liminf_{t\\to\\infty} x_s(t) > 0$ for both species.",
   "lean_name": "Crn.Problems.TwoSpeciesEndotacticPersistent",

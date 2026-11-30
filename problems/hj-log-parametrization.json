@@ -3,7 +3,7 @@
   "name": "Positive equilibria of a complex-balanced system are log-linear",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "ln x − ln c is orthogonal to the stoichiometric subspace exactly at the positive equilibria.",
   "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. A positive $x$ satisfies $f(x) = 0$ if and only if $\\ln x - \\ln c \\in \\mathcal{S}^\\perp$.",
   "lean_name": "Crn.Problems.HornJacksonLogParametrization",

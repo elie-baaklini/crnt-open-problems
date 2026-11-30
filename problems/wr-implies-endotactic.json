@@ -3,7 +3,7 @@
   "name": "Weakly reversible networks are endotactic",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Craciun–Nazarov–Pantea 2013, Lemma 4.4. No Lean proof yet.",
+  "status_detail": "Proved by Craciun, Nazarov and Pantea (2013), Lemma 4.4.",
   "summary": "Every weakly reversible reaction network is endotactic.",
   "informal_statement": "If every reaction of the network lies on a directed cycle of the reaction graph, then the network is endotactic.",
   "lean_name": "Crn.Problems.WeaklyReversibleImpliesEndotactic",

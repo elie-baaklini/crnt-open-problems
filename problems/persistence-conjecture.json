@@ -3,7 +3,7 @@
   "name": "Persistence Conjecture",
   "listed": true,
   "status": "open",
-  "status_detail": "Open in general.",
+  "status_detail": "Open. Proved for two species (Craciun, Nazarov and Pantea 2013); bounded trajectories are persistent when the stoichiometric subspace has dimension two (Pantea 2012).",
   "summary": "In a weakly reversible system, no species dies out along a positive trajectory.",
   "informal_statement": "For a weakly reversible mass-action system with positive rate constants, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ is persistent: for every species $s$, $\\liminf_{t \\to \\infty} x_s(t) > 0$. In the Lean statement this reads: for every species $s$ there is $\\varepsilon > 0$ with $x_s(t) \\ge \\varepsilon$ for all sufficiently large $t$.",
   "lean_name": "Crn.Problems.PersistenceConjecture",

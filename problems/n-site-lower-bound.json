@@ -3,7 +3,7 @@
   "name": "Many steady states in the n-site phosphorylation network",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Wang–Sontag 2008, Theorem 1. No Lean proof yet.",
+  "status_detail": "Proved by Wang and Sontag (2008), Theorem 1.",
   "summary": "For suitable rate constants the n-site phosphorylation network has at least n + 1 (n even) or n (n odd) positive steady states in one class.",
   "informal_statement": "For $n \\ge 2$ there are positive rate constants and a positive stoichiometric compatibility class in which the sequential distributive $n$-site phosphorylation network has at least $n + 1$ positive steady states if $n$ is even, and at least $n$ if $n$ is odd.",
   "lean_name": "Crn.Problems.MultisiteLowerBound",

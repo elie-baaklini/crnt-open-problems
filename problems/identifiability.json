@@ -3,7 +3,7 @@
   "name": "Identifiability of rate constants",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Craciun and Pantea (2008).",
   "summary": "The rate constants are determined by the vector field iff, at each source complex, the outgoing reaction vectors are linearly independent.",
   "informal_statement": "The map $k \\mapsto f_k$ (from positive rate constants to vector fields on $\\mathbb{R}^S_{>0}$) is injective if and only if, for every complex $y$, the reaction vectors $\\{y'_r - y_r : y_r = y\\}$ are linearly independent.",
   "lean_name": "Crn.Problems.RateConstantIdentifiability",

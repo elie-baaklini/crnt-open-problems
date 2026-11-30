@@ -3,7 +3,7 @@
   "name": "Which two-reaction networks are multistationary",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Joshi and Shiu (2017), Theorem 5.1.",
   "summary": "A network with two reactions is multistationary iff the reaction vectors point in opposite directions and a sign vector β is zero or has mixed signs.",
   "informal_statement": "Let a network have exactly two reactions $y \\to y'$ and $\\tilde y \\to \\tilde y'$, each changing its complex. It is multistationary if and only if (1) $y' - y = -\\lambda(\\tilde y' - \\tilde y)$ for some $\\lambda > 0$, and (2) the vector $\\beta = (y' - y) * (\\tilde y - y)$ (coordinatewise product) is zero or has a positive and a negative coordinate.",
   "lean_name": "Crn.Problems.TwoReactionMultistationarity",

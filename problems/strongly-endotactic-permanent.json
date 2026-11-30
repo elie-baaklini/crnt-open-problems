@@ -3,7 +3,7 @@
   "name": "Strongly endotactic networks are permanent",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Gopalkrishnan–Miller–Shiu 2014, Theorem 1.1. No Lean proof yet.",
+  "status_detail": "Proved by Gopalkrishnan, Miller and Shiu (2014), Theorem 1.1.",
   "summary": "Every strongly endotactic mass-action system is permanent.",
   "informal_statement": "If the network is strongly endotactic and $k_r > 0$, then for every positive stoichiometric compatibility class there is $\\varepsilon > 0$ such that every positive solution in that class eventually satisfies $\\varepsilon \\le x_s(t) \\le 1/\\varepsilon$.",
   "lean_name": "Crn.Problems.StronglyEndotacticPermanent",

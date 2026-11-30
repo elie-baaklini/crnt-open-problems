@@ -3,7 +3,7 @@
   "name": "Shinar–Feinberg absolute concentration robustness",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Shinar and Feinberg (2010); network form as in Meshkat, Shiu and Torres, Proposition 2.34.",
   "summary": "Deficiency one plus two non-terminal complexes differing only in species s gives absolute concentration robustness in s.",
   "informal_statement": "Suppose the network has deficiency one and two non-terminal complexes $y, y'$ that differ only in species $s$. Then for every choice of $k_r > 0$, all positive equilibria have the same value of $x_s$.",
   "lean_name": "Crn.Problems.ShinarFeinbergACR",
