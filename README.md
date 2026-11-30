@@ -105,6 +105,7 @@ part of this project.
   definition file) proves small facts the definitions must satisfy, for
   example that A ⇌ B is weakly reversible and A → B is not, and that the hypotheses of the
   Global Attractor Conjecture can all hold at once (so it is not vacuous).
+- [`REVIEWING.md`](REVIEWING.md) says what to check and how to send notes.
 - [`REVIEW.md`](REVIEW.md) lists known questions about faithfulness to the literature.
 - [`CHANGES.md`](CHANGES.md) logs every change to a statement and why it keeps the
   mathematical meaning. Statements are never changed to make them easier to prove.
