@@ -3,7 +3,7 @@
   "name": "Boundedness for two-species weakly reversible systems",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Follows from Craciun, Nazarov and Pantea (2013), Theorem 6.2 with Lemma 4.4.",
   "summary": "The Boundedness Conjecture holds when there are two species.",
   "informal_statement": "Let the network have exactly two species, be weakly reversible, and have $k_r > 0$. Every solution with $x(0) \\in \\mathbb{R}^2_{>0}$ is bounded on $[0,\\infty)$.",
   "lean_name": "Crn.Problems.BoundednessTwoSpecies",

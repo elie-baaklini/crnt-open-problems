@@ -3,7 +3,7 @@
   "name": "Nondegenerately multistationary networks need r + s ≥ 4",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Joshi and Shiu (2017), Corollary 3.8.",
   "summary": "A nondegenerately multistationary network has at least four reactions plus species.",
   "informal_statement": "If a network admits two distinct nondegenerate positive steady states in one compatibility class, then (number of reactions) + (number of species) $\\ge 4$.",
   "lean_name": "Crn.Problems.NondegenerateMultistationarySize",

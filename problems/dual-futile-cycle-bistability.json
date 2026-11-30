@@ -3,7 +3,7 @@
   "name": "Bistability of the dual futile cycle",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Hell–Rendall 2015, Theorem 2. No Lean proof yet.",
+  "status_detail": "Proved by Hell and Rendall (2015), Theorem 2.",
   "summary": "The double phosphorylation network has, for suitable parameters, three positive steady states in one class, two of them stable.",
   "informal_statement": "There are positive rate constants and a positive stoichiometric compatibility class in which the dual futile cycle (the 2-site phosphorylation network) has three distinct positive steady states, two of which are Lyapunov stable relative to the class.",
   "lean_name": "Crn.Problems.DualFutileCycleBistability",

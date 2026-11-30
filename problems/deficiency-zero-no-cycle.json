@@ -3,7 +3,7 @@
   "name": "Deficiency zero without weak reversibility: no positive periodic orbits",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Feinberg (1987).",
   "summary": "A deficiency-zero network that is not weakly reversible has no periodic trajectory through a positive point.",
   "informal_statement": "If the network has deficiency zero and is not weakly reversible, then for every choice of $k_r > 0$, no solution with $x(0) \\in \\mathbb{R}^S_{>0}$ returns to its starting point: $x(T) \\ne x(0)$ for all $T > 0$.",
   "lean_name": "Crn.Problems.DeficiencyZeroNoPeriodicOrbit",

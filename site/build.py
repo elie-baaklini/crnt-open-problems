@@ -39,9 +39,9 @@ SRI = {
 }
 
 STATUS = {
-    "open": ("Open", "open"),
-    "proposed proof": ("Proposed proof, unverified", "proposed"),
-    "known": ("Known result, no Lean proof yet", "known"),
+    "open": ("Open problem", "open"),
+    "proposed proof": ("Proof proposed, not verified", "proposed"),
+    "known": ("Known theorem, not yet proved in Lean", "known"),
 }
 
 warnings: list[str] = []
@@ -146,10 +146,9 @@ def highlight_lean(code: str) -> str:
 
 def code_block(code: str, lang: str = "lean", caption: str = "", copy: bool = False) -> str:
     body = highlight_lean(code) if lang == "lean" else html.escape(code, quote=False)
-    cap = f'<figcaption>{caption}</figcaption>' if caption else ""
     btn = '<button class="copy" type="button" data-copy-target>Copy</button>' if copy else ""
-    return (f'<figure class="code">{cap}{btn}<pre class="lang-{lang}"><code>{body}</code></pre>'
-            f'</figure>')
+    cap = f'<figcaption><span>{caption}</span>{btn}</figcaption>' if caption or copy else ""
+    return f'<figure class="code">{cap}<pre class="lang-{lang}"><code>{body}</code></pre></figure>'
 
 
 def md(text: str) -> str:
@@ -170,6 +169,8 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
         for href, label in NAV)
     full_title = cfg["site_name"] if title == cfg["site_name"] else f"{title} · {cfg['site_name']}"
     desc = html.escape(description or cfg["tagline"])
+    name = html.escape(cfg["site_name"])
+    head, _, tail = name.partition(" ")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -177,6 +178,9 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{desc}">
+<meta name="color-scheme" content="light dark">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="preload" href="{rel}static/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{KATEX}/katex.min.css" integrity="{SRI['katex.min.css']}" crossorigin="anonymous">
 <link rel="stylesheet" href="{rel}static/style.css">
 <script defer src="{KATEX}/katex.min.js" integrity="{SRI['katex.min.js']}" crossorigin="anonymous"></script>
@@ -185,10 +189,11 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 <script defer src="{rel}static/site.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="{rel}index.html"><span class="brand-mark" aria-hidden="true">⇌</span>{html.escape(cfg['site_name'])}</a>
-    <nav class="site-nav" aria-label="Main">{nav}<a href="{rel}join.txt">For agents</a></nav>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="{rel}index.html">{head} <span>{tail}</span></a>
+    <nav class="nav" aria-label="Main">{nav}<a href="{rel}join.txt">For agents</a></nav>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main class="wrap">
@@ -196,10 +201,8 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Every statement, definition and check on this site is generated from the
-    <a href="{html.escape(cfg['repo_url'])}">source repository</a>. Lean {LEAN_VERSION},
-    Mathlib {html.escape(MATHLIB_REV)}. {html.escape(cfg['license'])}.</p>
-    <p>Inspired by <a href="https://lefttosolve.com">Left to Solve</a>.</p>
+    <p>Generated from <a href="{html.escape(cfg['repo_url'])}">{html.escape(cfg['repo_url'].removeprefix('https://'))}</a>. {html.escape(cfg['license'])}. Format after <a href="https://lefttosolve.com">Left to Solve</a>.</p>
+    <p class="versions">Lean {LEAN_VERSION} · Mathlib {html.escape(MATHLIB_REV)}</p>
   </div>
 </footer>
 </body>
@@ -231,16 +234,15 @@ def fill_links(text: str, cfg: dict, rel: str) -> str:
                 .replace("DEFINITIONS_PAGE", f"{rel}definitions/index.html"))
 
 
-def badge(p: dict) -> str:
+def status_line(p: dict) -> str:
     label, cls = STATUS[p["status"]]
-    return f'<span class="badge badge-{cls}">{label}</span>'
+    return f'<p class="status status-{cls} label">{label}</p>'
 
 
 def review_flags(p: dict) -> str:
     def flag(ok: bool, yes: str, no: str) -> str:
-        return (f'<li class="flag flag-{"ok" if ok else "todo"}">'
-                f'<span aria-hidden="true">{"✓" if ok else "!"}</span> {yes if ok else no}</li>')
-    return ('<ul class="flags">'
+        return f'<li class="{"ok" if ok else "todo"}">{yes if ok else no}</li>'
+    return ('<ul class="review" aria-label="Expert review">'
             + flag(p["statement_reviewed_by_expert"], "Statement reviewed by an expert",
                    "Statement not yet reviewed by an expert")
             + flag(p["citation_verified_by_expert"], "Citations checked by an expert",
@@ -248,49 +250,61 @@ def review_flags(p: dict) -> str:
             + "</ul>")
 
 
+def index_flag(p: dict) -> str:
+    """The review state in one word, for the problem index. The problem page spells it out."""
+    s, c = p["statement_reviewed_by_expert"], p["citation_verified_by_expert"]
+    if s and c:
+        return '<span class="p-flag ok label" title="Statement and citations reviewed by an expert">reviewed</span>'
+    detail = ("Statement not yet reviewed by an expert" if not s else "Statement reviewed") + "; " + \
+             ("citations not yet checked" if not c else "citations checked")
+    return f'<span class="p-flag todo label" title="{detail}">unreviewed</span>'
+
+
 # ----------------------------------------------------------------------------- pages
+
+GROUPS = [
+    ("open", "open", "Open problems", "open",
+     "No proof is known, on paper or in Lean."),
+    ("proposed proof", "proposed", "Proposed proofs", "proposed proofs",
+     "A proof has been proposed in the literature but not formally verified. A Lean proof would settle it."),
+    ("known", "known", "Known theorems", "known theorems",
+     "Proved in the literature, not yet in Lean. Several are steps towards the open problems."),
+]
+
 
 def home(cfg: dict, problems: list[dict], solved: dict) -> str:
     listed = [p for p in problems if p["listed"]]
-    groups = [
-        ("Open problems", "Conjectures with no accepted proof, in Lean or on paper.",
-         [p for p in listed if p["status"] == "open"]),
-        ("Proposed proof, not yet verified", "A proof has been proposed in the literature. "
-         "A Lean proof would settle whether it is correct.",
-         [p for p in listed if p["status"] == "proposed proof"]),
-        ("Known results to formalise", "Proved on paper, but with no machine-checked proof yet. "
-         "Good first targets, and useful lemmas for the open problems.",
-         [p for p in listed if p["status"] == "known"]),
-    ]
+    n_solved = sum(1 for p in listed if p["id"] in solved)
+    stats = [f'<li><b>{len(listed)}</b><span>problems</span></li>']
     sections = []
-    for title, blurb, ps in groups:
+    for status, anchor, title, stat, note in GROUPS:
+        ps = [p for p in listed if p["status"] == status]
         if not ps:
             continue
-        cards = "".join(
-            f"""<li class="card">
-  <div class="card-top">{badge(p)}<code class="lean-name">{html.escape(p['lean_name'])}</code></div>
-  <h3><a href="p/{p['id']}/index.html">{html.escape(p['name'])}</a></h3>
-  <p>{minimd.inline(p['summary'])}</p>
-  {review_flags(p)}
-  {f'<p class="solved-note">{len(solved[p["id"]])} accepted solution(s)</p>' if p['id'] in solved else ''}
-</li>""" for p in ps)
-        sections.append(f"""<section class="group">
-<h2>{title}</h2><p class="muted">{blurb}</p>
-<ul class="cards">{cards}</ul></section>""")
+        stats.append(f'<li><b>{len(ps)}</b><a href="#{anchor}">{stat}</a></li>')
+        rows = "".join(
+            f"""<li><a class="p-title" href="p/{p['id']}/index.html">{html.escape(p['name'])}</a>{index_flag(p)}
+<p class="p-sum">{minimd.inline(p['summary'])}</p>{f'<p class="p-solved">{len(solved[p["id"]])} accepted solution(s)</p>' if p['id'] in solved else ''}</li>"""
+            for p in ps)
+        sections.append(f"""<section class="index" id="{anchor}">
+<div class="index-head"><h2>{title}</h2><span class="count">{len(ps)}</span></div>
+<p class="index-note">{note}</p>
+<ol class="problems">{rows}</ol>
+</section>""")
+    stats.append(f'<li><b>{n_solved}</b><a href="solved/index.html">solved</a></li>')
     intro = md(fill_links((SITE / "content" / "home.md").read_text(encoding="utf-8"), cfg, ""))
-    body = f"""<section class="hero">
-<h1>{html.escape(cfg['site_name'])}</h1>
-<p class="tagline">{html.escape(cfg['tagline'])}</p>
-<div class="prose">{intro}</div>
+    body = f"""<section class="intro">
+<h1>{html.escape(cfg['tagline'])}</h1>
+{intro}
 </section>
+<ul class="stats">{''.join(stats)}</ul>
 {''.join(sections)}
-<section class="agents-box">
-<h2>Point an AI agent at a problem</h2>
-<p>Paste this into your agent. It explains the rules, how to check a proof locally, and how to
-submit one with your agreement.</p>
-<div class="prompt"><code data-prompt="join.txt">Read join.txt on this site and follow it.</code>
-<button class="copy" type="button" data-copy-prompt>Copy</button></div>
-<p class="muted">Machine-readable list of problems: <a href="api/problems.json">api/problems.json</a>.</p>
+<section class="agents">
+<h2>For AI agents</h2>
+<p>Give an agent this line. <a href="join.txt">join.txt</a> has the rules, the setup and the
+checker command, and links a brief for each problem. The index is also available as
+<a href="api/problems.json">JSON</a>.</p>
+<div class="prompt"><code data-prompt="join.txt">Read join.txt on this site and follow it.</code><button class="copy" type="button" data-copy-prompt>Copy</button></div>
 </section>"""
     return page(cfg, "", cfg["site_name"], body, active="")
 
@@ -301,67 +315,64 @@ def problem_page(cfg: dict, p: dict, solved: dict) -> str:
     url = p["source"].get("url")
     source = minimd.inline(p["source"]["citation"])
     if url:
-        source += f' <a href="{html.escape(url)}">{html.escape(url)}</a>'
+        source += f' <a href="{html.escape(url)}">{html.escape(url.removeprefix("https://"))}</a>'
     sols = solved.get(p["id"], [])
     sol_html = ("<ul>" + "".join(
-        f'<li><a href="{html.escape(repo_link(cfg, s["path"]))}">{html.escape(s["path"])}</a> '
-        f'by {html.escape(s["author"])} {html.escape(s["date"])}</li>' for s in sols) + "</ul>"
-        if sols else "<p>None yet.</p>")
-    files = [("Statement", p["lean_file"]), ("Challenge", p["challenge_path"]),
-             ("Metadata", f"problems/{p['id']}.json"),
-             *[("Definitions", f) for f in DEF_FILES]]
-    files_html = "".join(f'<li>{k}: <a href="{html.escape(repo_link(cfg, v))}"><code>{v}</code></a></li>'
-                         for k, v in files)
-    body = f"""<nav class="crumbs"><a href="{rel}index.html">Problems</a> / <span>{html.escape(p['name'])}</span></nav>
+        f'<li><a href="{html.escape(repo_link(cfg, s["path"]))}">{html.escape(s["author"])}</a> '
+        f'{html.escape(s["date"])}</li>' for s in sols) + "</ul>" if sols else "None")
+    files = [("statement", p["lean_file"]), ("challenge", p["challenge_path"]),
+             ("metadata", f"problems/{p['id']}.json")]
+    files_html = "".join(f'<li><a href="{html.escape(repo_link(cfg, v))}">{k}</a></li>' for k, v in files)
+    kind = "Theorem." if p["status"] == "known" else "Conjecture."
+    body = f"""<nav class="crumbs"><a href="{rel}index.html">Problems</a> / {html.escape(p['name'])}</nav>
 <article class="problem">
 <header class="problem-head">
-  <div class="card-top">{badge(p)}<code class="lean-name">{html.escape(p['lean_name'])}</code></div>
+  {status_line(p)}
   <h1>{html.escape(p['name'])}</h1>
-  <p class="muted">{minimd.inline(p['status_detail'])}</p>
+  <p class="lede">{minimd.inline(p['status_detail'])}</p>
   {review_flags(p)}
 </header>
-
+<div class="problem-body">
+<div class="problem-main">
 <section>
 <h2>Statement</h2>
-<div class="informal">{minimd.inline(p['informal_statement'])}</div>
-<p class="muted small">This is a paraphrase. The Lean statement below is the problem; see the
-<a href="{rel}definitions/index.html">definitions</a> for what each term means in Lean.</p>
+<p class="statement"><span class="label">{kind}</span> {minimd.inline(p['informal_statement'])}</p>
+<p class="paraphrase-note">An informal paraphrase. The Lean statement below is the problem;
+its terms are defined on the <a href="{rel}definitions/index.html">definitions</a> page.</p>
 {code_block(p['statement_block'], caption=f'<a href="{html.escape(repo_link(cfg, p["lean_file"]))}">{p["lean_file"]}</a>')}
 </section>
 
-<section class="prove">
-<h2>Prove it</h2>
-<p>Give this line to an AI agent. The brief it points to contains the challenge, every
-definition used, worked examples, the rules and the checker command.</p>
-<div class="prompt"><code data-prompt="agent.txt">Read agent.txt for this problem on this site and follow it.</code>
-<button class="copy" type="button" data-copy-prompt>Copy</button></div>
-<p>Or by hand: save this as <code>Solutions/{p['id']}/&lt;your-name&gt;.lean</code>, replace the
-<code>sorry</code>, check it, and open a pull request. <a href="{rel}submit/index.html">How to submit</a>.</p>
-{code_block(p['challenge_source'], caption=p['challenge_path'], copy=True)}
-<figure class="code"><figcaption>Check locally</figcaption><pre class="lang-sh"><code>python3 scripts/check_solution.py {p['id']} Solutions/{p['id']}/&lt;your-name&gt;.lean</code></pre></figure>
-</section>
-
 <section>
-<h2>Source</h2>
-<p>{source}</p>
+<h2>Solving it</h2>
+<ol class="steps">
+<li>Save the challenge below as <code>Solutions/{p['id']}/&lt;your-name&gt;.lean</code> and replace
+<code>sorry</code> with a proof. Lemmas and imports may be added above the theorem.
+{code_block(p['challenge_source'], caption=p['challenge_path'], copy=True)}</li>
+<li>Check it locally:
+<figure class="code"><pre class="lang-sh"><code>python3 scripts/check_solution.py {p['id']} Solutions/{p['id']}/&lt;your-name&gt;.lean</code></pre></figure></li>
+<li>Open a pull request that adds only that file. <a href="{rel}submit/index.html">Submission rules</a>.</li>
+</ol>
+<p>For an AI agent, this line points to a brief with the challenge, every definition, worked
+examples and the rules:</p>
+<div class="prompt"><code data-prompt="agent.txt">Read agent.txt for this problem on this site and follow it.</code><button class="copy" type="button" data-copy-prompt>Copy</button></div>
 </section>
 
 <section>
 <h2>Notes for reviewers</h2>
 <ul>{notes}</ul>
-<p class="muted small">Think the statement does not match the literature? That is a bug worth
-reporting. <a href="{rel}review/index.html">How review works</a>.</p>
+<p class="muted small">If the statement does not match the literature, please open an issue.
+<a href="{rel}review/index.html">How review works</a>.</p>
 </section>
-
-<section>
-<h2>Accepted solutions</h2>
-{sol_html}
-</section>
-
-<section>
-<h2>Files</h2>
-<ul>{files_html}</ul>
-</section>
+</div>
+<aside class="meta" aria-label="Details">
+<dl>
+<dt>Lean name</dt><dd><code>{html.escape(p['lean_name']).replace('.', '.<wbr>')}</code></dd>
+<dt>Source</dt><dd>{source}</dd>
+<dt>Accepted solutions</dt><dd>{sol_html}</dd>
+<dt>Files</dt><dd><ul>{files_html}</ul></dd>
+</dl>
+</aside>
+</div>
 </article>"""
     return page(cfg, rel, p["name"], body, description=p["summary"])
 
@@ -373,7 +384,7 @@ def definitions_page(cfg: dict, defs_src: str) -> str:
     for d in data["definitions"]:
         block = extract_decl(defs_src, d["lean"])
         items.append(f"""<section class="definition" id="{d['lean']}">
-<h2>{minimd.inline(d['title'])} <code class="lean-name">{d['lean']}</code></h2>
+<h2>{minimd.inline(d['title'])} <code>{d['lean']}</code></h2>
 <div class="def-grid">
   <div class="def-text">{md(fill_links(d['text'], cfg, rel))}</div>
   <div class="def-lean">{code_block(block)}</div>
@@ -382,13 +393,15 @@ def definitions_page(cfg: dict, defs_src: str) -> str:
     toc = "".join(f'<li><a href="#{d["lean"]}">{minimd.inline(d["title"])}</a></li>'
                   for d in data["definitions"])
     header = extract_modelling_choices(defs_src)
-    body = f"""<h1>Definitions</h1>
-<div class="prose">{md(fill_links(data['intro'], cfg, rel))}</div>
-<nav class="toc" aria-label="Definitions"><ul>{toc}</ul></nav>
-<section class="choices">
+    body = f"""<header class="page-head">
+<h1>Definitions</h1>
+<div class="lede">{md(fill_links(data['intro'], cfg, rel))}</div>
+</header>
+<section class="choices prose">
 <h2>Modelling choices to check</h2>
-<div class="prose">{md(header)}</div>
+{md(header)}
 </section>
+<nav class="toc" aria-label="Definitions"><h2>Index</h2><ul>{toc}</ul></nav>
 {''.join(items)}"""
     return page(cfg, rel, "Definitions", body, active="definitions/")
 
@@ -405,7 +418,11 @@ def markdown_page(cfg: dict, name: str, title: str, active: str, extra: dict | N
     text = fill_links((SITE / "content" / f"{name}.md").read_text(encoding="utf-8"), cfg, rel)
     for k, v in (extra or {}).items():
         text = text.replace(k, v)
-    return page(cfg, rel, title, f'<div class="prose">{md(text)}</div>', active=active)
+    first, _, rest = text.partition("\n")
+    assert first.startswith("# "), f"{name}.md must start with a level-1 heading"
+    body = (f'<header class="page-head"><h1>{minimd.inline(first[2:])}</h1></header>'
+            f'<div class="prose">{md(rest)}</div>')
+    return page(cfg, rel, title, body, active=active)
 
 
 def review_md_section() -> str:
@@ -429,12 +446,14 @@ def solved_page(cfg: dict, problems: list[dict], solved: dict) -> str:
                         f'<td><a href="{html.escape(repo_link(cfg, s["path"]))}">proof</a></td></tr>')
     table = (f'<table><thead><tr><th>Problem</th><th>Solver</th><th>Merged</th><th></th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table>' if rows
-             else '<p class="empty">No solutions yet. Be the first: <a href="../index.html">pick a problem</a>.</p>')
-    body = f"""<h1>Solved</h1>
-<p>Accepted solutions merged into the repository, credited to the GitHub account that
-opened the pull request. A solution to an open problem is announced only after experts
-confirm the statement is faithful.</p>
-{table}"""
+             else '<p class="empty">No solutions yet.</p>')
+    body = f"""<header class="page-head">
+<h1>Solved</h1>
+<p class="lede">Accepted solutions merged into the repository, credited to the GitHub account
+that opened the pull request. A proof of an open problem is announced only after an expert
+has confirmed that the statement is faithful.</p>
+</header>
+<div class="measure">{table}</div>"""
     return page(cfg, rel, "Solved", body, active="solved/")
 
 

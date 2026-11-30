@@ -3,7 +3,7 @@
   "name": "Positive equilibria of complex-balanced systems are locally asymptotically stable",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "Within its compatibility class, each positive equilibrium of a complex-balanced system is Lyapunov stable and locally attracting.",
   "informal_statement": "Let $k_r > 0$, suppose the system is complex-balanced, and let $c$ be a positive equilibrium. (Stability) For every $\\varepsilon > 0$ there is $\\delta > 0$ such that every solution with $x(0) - c \\in \\mathcal{S}$ and $\\|x(0) - c\\| < \\delta$ stays within $\\varepsilon$ of $c$ for all $t \\ge 0$. (Attraction) There is $\\delta > 0$ such that every such solution with $\\|x(0) - c\\| < \\delta$ converges to $c$.",
   "lean_name": "Crn.Problems.HornJacksonLocalStability",

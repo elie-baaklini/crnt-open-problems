@@ -79,7 +79,7 @@ most need an expert:
   check in Boros's paper, rather than Feinberg's full Deficiency One Theorem, whose
   multi-linkage hypotheses we could not verify against the source.
 
-Candidates from the catalog that were **not** added, because the exact statement or its
+Candidates considered but **not** added, because the exact statement or its
 hypotheses could not be verified: the Feinberg–Horn coincidence of kinetic and
 stoichiometric subspaces, the matrix-tree formula for complex-balanced equilibria,
 Feinberg's 1989 detailed-balance characterisation (replaced by Dickenstein–Pérez Millán

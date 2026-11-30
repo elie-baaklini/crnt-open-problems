@@ -3,7 +3,7 @@
   "name": "Concordant networks have at most one equilibrium per class",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Shinar and Feinberg (2012), Proposition 4.8.",
   "summary": "With mass-action kinetics, a concordant network never has two distinct compatible equilibria at least one of which is positive.",
   "informal_statement": "If the network is concordant, then for every choice of $k_r > 0$ there are no two distinct equilibria $c_1 \\ge 0$, $c_2 > 0$ with $c_1 - c_2 \\in \\mathcal{S}$. In particular each class has at most one positive equilibrium.",
   "lean_name": "Crn.Problems.ConcordanceUniqueness",

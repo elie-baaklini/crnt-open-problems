@@ -3,7 +3,7 @@
   "name": "Solutions of complex-balanced systems exist for all time",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "From every positive initial condition, a complex-balanced system has a solution on [0, ∞).",
   "informal_statement": "Let $k_r > 0$ and suppose the system has a positive complex-balanced equilibrium. For every $x_0 \\in \\mathbb{R}^S_{>0}$ there is a solution $x$ on $[0,\\infty)$ with $x(0) = x_0$.",
   "lean_name": "Crn.Problems.ComplexBalancedGlobalExistence",

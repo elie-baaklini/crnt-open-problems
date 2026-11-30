@@ -3,7 +3,7 @@
   "name": "Deficiency zero without weak reversibility: no positive equilibria",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Feinberg (1972), Horn (1972) and Feinberg (1987).",
   "summary": "A deficiency-zero network that is not weakly reversible has no positive equilibrium for any rates.",
   "informal_statement": "If the network has deficiency zero and is not weakly reversible, then for every choice of $k_r > 0$ there is no positive $x$ with $f(x) = 0$.",
   "lean_name": "Crn.Problems.DeficiencyZeroNotWeaklyReversible",

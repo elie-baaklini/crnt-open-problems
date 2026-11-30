@@ -3,7 +3,7 @@
   "name": "Number of nondegenerate steady states of one-species networks",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Joshi and Shiu (2017), Theorem 3.6(2b).",
   "summary": "A one-species network can have T ≥ 2 nondegenerate positive steady states iff it has a T-alternating subnetwork.",
   "informal_statement": "Let a network have one species and every reaction change its complex, and let $T \\ge 2$. For some positive rate constants there are at least $T$ nondegenerate positive steady states if and only if there are $T+1$ reactions $a_iX \\to b_iX$ ($i = 0, \\dots, T$) with $a_0 < a_1 < \\dots < a_T$ whose directions alternate.",
   "lean_name": "Crn.Problems.OneSpeciesNondegenerateCount",

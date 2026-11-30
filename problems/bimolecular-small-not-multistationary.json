@@ -3,7 +3,7 @@
   "name": "Small bimolecular networks are not nondegenerately multistationary",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Joshi and Shiu (2017), Corollaries 3.12 and 5.5.",
   "summary": "An at-most-bimolecular network with one reaction, one species or two reactions is not nondegenerately multistationary.",
   "informal_statement": "If every complex has total stoichiometric coefficient at most 2, and the network has exactly one reaction, exactly one species, or exactly two reactions, then it does not admit two distinct nondegenerate positive steady states in one class.",
   "lean_name": "Crn.Problems.BimolecularSmallNotMultistationary",

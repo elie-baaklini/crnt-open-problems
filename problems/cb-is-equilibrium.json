@@ -3,7 +3,7 @@
   "name": "Complex-balanced points are equilibria",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "If the flux into every complex equals the flux out of it, the mass-action vector field vanishes.",
   "informal_statement": "If $c$ is complex-balanced for rate constants $k$, then $f(c) = 0$, where $f$ is the mass-action vector field.",
   "lean_name": "Crn.Problems.ComplexBalancedIsEquilibrium",

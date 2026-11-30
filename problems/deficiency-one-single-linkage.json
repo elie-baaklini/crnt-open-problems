@@ -3,7 +3,7 @@
   "name": "Deficiency one, one linkage class: a unique equilibrium per class",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Follows from Feinberg's Deficiency One Theorem (1995); stated in this form by Boros (2013).",
   "summary": "A weakly reversible deficiency-one network with one linkage class has exactly one positive equilibrium in each positive class, for all rates.",
   "informal_statement": "If the network is weakly reversible, has deficiency one and has exactly one linkage class, then for every choice of $k_r > 0$ and every $x_0 \\in \\mathbb{R}^S_{>0}$ there is exactly one positive $c$ with $c - x_0 \\in \\mathcal{S}$ and $f(c) = 0$.",
   "lean_name": "Crn.Problems.DeficiencyOneSingleLinkage",

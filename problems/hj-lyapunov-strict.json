@@ -3,7 +3,7 @@
   "name": "Horn–Jackson Lyapunov function decreases strictly off equilibria",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Horn and Jackson (1972); see Yu and Craciun (2018), Theorem 2.3.",
   "summary": "The derivative of the Horn–Jackson function vanishes exactly at equilibria.",
   "informal_statement": "Let $k_r > 0$ and let $c$ be a positive complex-balanced equilibrium. For every positive $x$, $\\sum_s (\\ln x_s - \\ln c_s)\\, f_s(x) = 0$ if and only if $f(x) = 0$.",
   "lean_name": "Crn.Problems.HornJacksonLyapunovStrict",

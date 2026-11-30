@@ -3,7 +3,7 @@
   "name": "Weak reversibility means every linkage class is strongly connected",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "A standard fact; see Feinberg, Foundations of Chemical Reaction Network Theory (2019).",
   "summary": "Every reaction lies on a directed cycle iff complexes linked by an undirected path are linked by a directed one.",
   "informal_statement": "A network is weakly reversible (every reaction lies on a directed cycle) if and only if each linkage class is strongly connected: whenever two complexes are connected in the reaction graph with directions ignored, there is a directed path from the first to the second.",
   "lean_name": "Crn.Problems.WeaklyReversibleIffStronglyConnected",

@@ -3,7 +3,7 @@
   "name": "Deficiency zero, no boundary equilibria: global stability",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Anderson (2008), Corollary 2.10, citing earlier work of Sontag (2001) and of Siegel and MacLean (2000).",
   "summary": "For weakly reversible deficiency-zero systems, a class with no boundary equilibria has a globally asymptotically stable positive equilibrium.",
   "informal_statement": "Let the network be weakly reversible with deficiency zero and $k_r > 0$, and let $x_0 \\in \\mathbb{R}^S_{>0}$. Suppose the compatibility class of $x_0$ contains no equilibrium on the boundary of the orthant. Then the positive equilibrium $c$ of that class is globally asymptotically stable relative to the class: it is Lyapunov stable, and every positive solution in the class converges to it.",
   "lean_name": "Crn.Problems.DeficiencyZeroNoBoundaryEquilibria",

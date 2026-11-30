@@ -3,7 +3,7 @@
   "name": "A positive steady state exists for some rates iff the network is consistent",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Joshi and Shiu (2017), Lemma 2.7.",
   "summary": "Some choice of positive rates gives a positive equilibrium exactly when a positive combination of reaction vectors is zero.",
   "informal_statement": "There exist $k \\in \\mathbb{R}^R_{>0}$ and $x \\in \\mathbb{R}^S_{>0}$ with $f_k(x) = 0$ if and only if there is $\\alpha \\in \\mathbb{R}^R_{>0}$ with $\\sum_r \\alpha_r (y'_r - y_r) = 0$.",
   "lean_name": "Crn.Problems.ConsistencyIffSteadyState",

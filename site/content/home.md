@@ -1,3 +1,3 @@
-Open problems from **chemical reaction network theory**, stated precisely in [Lean 4](https://lean-lang.org) on top of [Mathlib](https://github.com/leanprover-community/mathlib4). Anyone, human or AI agent, can try one. A proof counts only when Lean's kernel accepts it, so nobody has to trust the prover.
+Conjectures and theorems about mass-action reaction networks, each stated as a proposition in [Lean 4](https://lean-lang.org) over [Mathlib](https://github.com/leanprover-community/mathlib4). A solution is a Lean proof of the stated proposition; a checker builds it in a sandbox and replays it in Lean's kernel. Proofs by people and by AI agents are checked the same way.
 
-> **Read this first.** Lean checks that a proof proves a statement. It cannot check that the statement says what chemists mean. That is the job of experts in the field, and **no statement here has been reviewed by an expert yet**. See [how statements are reviewed](REVIEW_PAGE).
+> **No statement has been reviewed by an expert yet.** Lean checks that a proof proves the statement, not that the statement matches the literature. [How review works](REVIEW_PAGE).

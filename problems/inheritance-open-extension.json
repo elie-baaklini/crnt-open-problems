@@ -3,7 +3,7 @@
   "name": "Adding inflows and outflows preserves nondegenerate multistationarity",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Banaji and Pantea (2018), Theorem 2.",
   "summary": "If a network is nondegenerately multistationary, so is its fully open extension.",
   "informal_statement": "If a network admits two distinct nondegenerate positive steady states in one class, then its fully open extension (adding $0 \\rightleftharpoons X$ for every species) admits two distinct nondegenerate positive steady states.",
   "lean_name": "Crn.Problems.InheritanceOpenExtension",

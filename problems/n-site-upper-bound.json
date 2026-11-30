@@ -3,7 +3,7 @@
   "name": "At most 2n − 1 steady states in the n-site phosphorylation network",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved: Wang–Sontag 2008, Theorem 3. No Lean proof yet.",
+  "status_detail": "Proved by Wang and Sontag (2008), Theorem 3.",
   "summary": "The sequential distributive n-site phosphorylation network has at most 2n − 1 positive steady states in each compatibility class.",
   "informal_statement": "For $n \\ge 1$, all positive rate constants and every positive stoichiometric compatibility class, the sequential distributive $n$-site phosphorylation network ($S_i + E \\rightleftharpoons ES_i \\to S_{i+1} + E$, $S_{i+1} + F \\rightleftharpoons FS_i \\to S_i + F$) has finitely many, and at most $2n - 1$, positive steady states in that class.",
   "lean_name": "Crn.Problems.MultisiteUpperBound",

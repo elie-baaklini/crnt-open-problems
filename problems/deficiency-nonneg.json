@@ -3,7 +3,7 @@
   "name": "The deficiency is nonnegative",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "A standard fact; see Feinberg, Foundations of Chemical Reaction Network Theory (2019).",
   "summary": "δ = n − ℓ − s ≥ 0 for every network.",
   "informal_statement": "For every reaction network, the deficiency $\\delta = n - \\ell - s$ (complexes minus linkage classes minus the dimension of the stoichiometric subspace) is nonnegative.",
   "lean_name": "Crn.Problems.DeficiencyNonneg",

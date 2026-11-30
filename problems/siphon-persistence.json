@@ -3,7 +3,7 @@
   "name": "Persistence from siphons (Angeli–De Leenheer–Sontag)",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Proved by Angeli, De Leenheer and Sontag (2007), Theorem 2.",
   "summary": "A conservative network in which every siphon contains the support of a P-semiflow is persistent.",
   "informal_statement": "Suppose the network is conservative (has a strictly positive linear conservation law) and every siphon contains the support of some P-semiflow (a nonnegative, nonzero conservation law). Then for all $k_r > 0$, no solution with $x(0) \\in \\mathbb{R}^S_{>0}$ has an $\\omega$-limit point on the boundary of the orthant.",
   "lean_name": "Crn.Problems.SiphonPersistence",

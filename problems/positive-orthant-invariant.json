@@ -3,7 +3,7 @@
   "name": "The positive orthant is forward invariant",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "A standard fact; see Feinberg, Foundations of Chemical Reaction Network Theory (2019).",
   "summary": "A solution that starts with all concentrations positive keeps them positive.",
   "informal_statement": "For a mass-action system with positive rate constants, every solution with $x(0) \\in \\mathbb{R}^S_{>0}$ satisfies $x(t) \\in \\mathbb{R}^S_{>0}$ for all $t \\ge 0$.",
   "lean_name": "Crn.Problems.PositiveOrthantInvariant",

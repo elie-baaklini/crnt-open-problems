@@ -3,7 +3,7 @@
   "name": "Deficiency Zero Theorem",
   "listed": true,
   "status": "known",
-  "status_detail": "Proved in the literature. No Lean proof yet; a warm-up problem.",
+  "status_detail": "Feinberg (1972), Horn (1972) and Feinberg (1987).",
   "summary": "A weakly reversible network of deficiency zero is complex-balanced for every choice of positive rate constants.",
   "informal_statement": "If the network is weakly reversible and has deficiency zero, then for every choice of rate constants $k_r > 0$ the system has a positive complex-balanced equilibrium.",
   "lean_name": "Crn.Problems.DeficiencyZeroTheorem",
