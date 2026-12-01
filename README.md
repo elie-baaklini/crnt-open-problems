@@ -190,6 +190,10 @@ python3 tests/run_checker_tests.py  # a few minutes
 
 Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1`.
 
+## Contributors
+
+See [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+
 ## Licence
 
 Apache License 2.0 ([`LICENSE`](LICENSE)). Fonts in `site/static/fonts/` keep their own
