@@ -12,8 +12,8 @@ field. See [Review](#review).
 
 ## Problems
 
-69 problems: 11 open, 3 with a proof proposed in the literature but
-not formally verified, and 55 known theorems without a Lean proof.
+69 problems: 10 open, 3 with a proof proposed in the literature but
+not formally verified, and 56 known theorems without a Lean proof.
 
 | Problem | Status | Lean statement |
 |---|---|---|
@@ -25,7 +25,6 @@ not formally verified, and 55 known theorems without a Lean proof.
 | [Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture/) | open | `Crn.Problems.PersistenceConjecture` |
 | [Persistence Conjecture for three-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-dim-three/) | open | `Crn.Problems.PersistenceDimThree` |
 | [Persistence Conjecture, ω-limit form](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture-strong/) | open | `Crn.Problems.StrongPersistenceConjecture` |
-| [Sequestration networks are multistationary (odd n)](https://elie-baaklini.github.io/crnt-open-problems/p/sequestration-conjecture/) | open | `Crn.Problems.SequestrationConjecture` |
 | [The dual futile cycle does not oscillate](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-no-oscillations/) | open | `Crn.Problems.DualPhosphorylationNoOscillations` |
 | [The dual futile cycle oscillates](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-oscillations/) | open | `Crn.Problems.DualPhosphorylationOscillations` |
 | [2n − 1 steady states for 3 and 4 sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained-small/) | proposed proof | `Crn.Problems.MultisiteBoundAttainedSmall` |
