@@ -75,3 +75,9 @@ definitions page explains every new definition.
 
 One statement was reworded before it was first committed, without changing its meaning:
 in `two-reaction-multistationarity` the bound variable `λ` (a Lean keyword) is named `l`.
+
+## December 2026: status corrections
+
+`sequestration-conjecture` is now `known`, not `open`. X. Tang and J. Wang, "Bistability of
+sequestration networks" (DCDS-B, doi:10.3934/dcdsb.2020165; arXiv:1906.00162), prove it.
+The Lean statement is unchanged.
