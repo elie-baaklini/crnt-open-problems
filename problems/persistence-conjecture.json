@@ -2,8 +2,8 @@
   "id": "persistence-conjecture",
   "name": "Persistence Conjecture",
   "listed": true,
-  "status": "open",
-  "status_detail": "Open. Proved for two species (Craciun, Nazarov and Pantea 2013); bounded trajectories are persistent when the stoichiometric subspace has dimension two (Pantea 2012).",
+  "status": "proposed proof",
+  "status_detail": "Proof claimed by OpenAI, \"Boundedness and persistence of weakly reversible mass-action systems\" (25 September 2026, openai/math family 149, with a Lean development, lean/docs/149.md). Not refereed; no independent check known as of 2026-12-22. Earlier results: Proved for two species (Craciun, Nazarov and Pantea 2013); bounded trajectories are persistent when the stoichiometric subspace has dimension two (Pantea 2012).",
   "summary": "In a weakly reversible system, no species dies out along a positive trajectory.",
   "informal_statement": "For a weakly reversible mass-action system with positive rate constants, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ is persistent: for every species $s$, $\\liminf_{t \\to \\infty} x_s(t) > 0$. In the Lean statement this reads: for every species $s$ there is $\\varepsilon > 0$ with $x_s(t) \\ge \\varepsilon$ for all sufficiently large $t$.",
   "lean_name": "Crn.Problems.PersistenceConjecture",
@@ -20,6 +20,7 @@
     "Citation not yet checked by an expert: confirm the original source of the conjecture.",
     "Only covers solutions defined on all of [0, ∞) (see REVIEW.md §1).",
     "No boundedness assumption on trajectories; some sources state the conjecture for bounded trajectories (REVIEW.md §2).",
-    "Persistence is written as: for every species s there is ε > 0 with x t s ≥ ε for all large t (i.e. liminf > 0)."
+    "Persistence is written as: for every species s there is ε > 0 with x t s ≥ ε for all large t (i.e. liminf > 0).",
+    "Status changed from open to proposed proof on 2026-12-22 after a Left to Solve reviewer pointed to the claimed proof. The statement is unchanged. An expert should check that the claim covers this exact statement."
   ]
 }

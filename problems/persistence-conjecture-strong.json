@@ -2,8 +2,8 @@
   "id": "persistence-conjecture-strong",
   "name": "Persistence Conjecture, ω-limit form",
   "listed": true,
-  "status": "open",
-  "status_detail": "Open. Craciun, Nazarov and Pantea conjecture this stronger form in a footnote to the Persistence Conjecture.",
+  "status": "proposed proof",
+  "status_detail": "Would follow from the proof claimed by OpenAI, \"Boundedness and persistence of weakly reversible mass-action systems\" (25 September 2026, openai/math family 149, with a Lean development, lean/docs/149.md), which gives a positive lower bound along each trajectory. Not refereed; no independent check known as of 2026-12-22. Earlier results: Craciun, Nazarov and Pantea conjecture this stronger form in a footnote to the Persistence Conjecture.",
   "summary": "No positive trajectory of a weakly reversible system has an ω-limit point on the boundary of the orthant.",
   "informal_statement": "Let the network be weakly reversible and $k_r > 0$. For every solution with $x(0) \\in \\mathbb{R}^S_{>0}$, every $\\omega$-limit point $p$ of $x$ (a point with $x(t_n) \\to p$ for some $t_n \\to \\infty$) lies in $\\mathbb{R}^S_{>0}$.",
   "lean_name": "Crn.Problems.StrongPersistenceConjecture",
@@ -19,6 +19,7 @@
   "notes_for_reviewers": [
     "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
     "For bounded trajectories this is equivalent to `PersistenceConjecture`. For unbounded ones neither implies the other: a trajectory can have liminf 0 in a coordinate while escaping to infinity, with no ω-limit point at all.",
-    "ω-limit points are expressed with `MapClusterPt p atTop x`."
+    "ω-limit points are expressed with `MapClusterPt p atTop x`.",
+    "Status changed from open to proposed proof on 2026-12-22 after a Left to Solve reviewer pointed to the claimed proof. The statement is unchanged. An expert should check that the claim covers this exact statement."
   ]
 }
