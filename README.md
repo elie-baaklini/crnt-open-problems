@@ -12,24 +12,30 @@ field. See [Review](#review).
 
 ## Problems
 
-69 problems: 3 open, 10 with a proof proposed in the literature but
+75 problems: 5 open, 14 with a proof proposed in the literature but
 not formally verified, and 56 known theorems without a Lean proof.
 
 | Problem | Status | Lean statement |
 |---|---|---|
+| [No endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three-no/) | open | `Crn.Problems.EndotacticExplosiveOrderThreeNo` |
 | [Nondegeneracy Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/nondegeneracy-conjecture/) | open | `Crn.Problems.NondegeneracyConjecture` |
+| [Some endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three/) | open | `Crn.Problems.EndotacticExplosiveOrderThree` |
 | [The dual futile cycle does not oscillate](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-no-oscillations/) | open | `Crn.Problems.DualPhosphorylationNoOscillations` |
 | [The dual futile cycle oscillates](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-oscillations/) | open | `Crn.Problems.DualPhosphorylationOscillations` |
 | [2n − 1 steady states for 3 and 4 sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained-small/) | proposed proof | `Crn.Problems.MultisiteBoundAttainedSmall` |
+| [2n − 1 steady states for every number of sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained/) | proposed proof | `Crn.Problems.MultisiteBoundAttained` |
 | [Boundedness Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/boundedness-conjecture/) | proposed proof | `Crn.Problems.BoundednessConjecture` |
 | [Extended Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-permanence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPermanenceConjecture` |
 | [Extended Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-persistence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPersistenceConjecture` |
 | [Global Attractor Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/global-attractor-conjecture/) | proposed proof | `Crn.Problems.GlobalAttractorConjecture` |
 | [Multistationarity of networks with one-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/rank-one-multistationarity/) | proposed proof | `Crn.Problems.RankOneMultistationarity` |
+| [No periodic orbit in a three-reaction planar network](https://elie-baaklini.github.io/crnt-open-problems/p/bbh-planar-no-periodic-orbit/) | proposed proof | `Crn.Problems.BBHPlanarNoPeriodicOrbit` |
 | [Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/permanence-conjecture/) | proposed proof | `Crn.Problems.PermanenceConjecture` |
 | [Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture/) | proposed proof | `Crn.Problems.PersistenceConjecture` |
 | [Persistence Conjecture for three-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-dim-three/) | proposed proof | `Crn.Problems.PersistenceDimThree` |
 | [Persistence Conjecture, ω-limit form](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture-strong/) | proposed proof | `Crn.Problems.StrongPersistenceConjecture` |
+| [Positive Recurrence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/positive-recurrence-conjecture/) | proposed proof | `Crn.Problems.PositiveRecurrenceConjecture` |
+| [Positive Recurrence Conjecture, two species](https://elie-baaklini.github.io/crnt-open-problems/p/positive-recurrence-two-species/) | proposed proof | `Crn.Problems.PositiveRecurrenceTwoSpecies` |
 | [A positive steady state exists for some rates iff the network is consistent](https://elie-baaklini.github.io/crnt-open-problems/p/consistency-iff-steady-state/) | known | `Crn.Problems.ConsistencyIffSteadyState` |
 | [Adding a dependent reaction preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-dependent-reaction/) | known | `Crn.Problems.InheritanceDependentReaction` |
 | [Adding inflows and outflows preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-open-extension/) | known | `Crn.Problems.InheritanceOpenExtension` |
@@ -67,6 +73,7 @@ not formally verified, and 56 known theorems without a Lean proof.
 | [Positive equilibria of complex-balanced systems are locally asymptotically stable](https://elie-baaklini.github.io/crnt-open-problems/p/hj-local-stability/) | known | `Crn.Problems.HornJacksonLocalStability` |
 | [Product-form stationary distributions for complex-balanced systems](https://elie-baaklini.github.io/crnt-open-problems/p/product-form-stationary/) | known | `Crn.Problems.ProductFormStationary` |
 | [Product-form stationary distributions imply complex balance](https://elie-baaklini.github.io/crnt-open-problems/p/product-form-converse/) | known | `Crn.Problems.ProductFormConverse` |
+| [Sequestration networks are multistationary (odd n)](https://elie-baaklini.github.io/crnt-open-problems/p/sequestration-conjecture/) | known | `Crn.Problems.SequestrationConjecture` |
 | [Sequestration networks with three species are multistationary](https://elie-baaklini.github.io/crnt-open-problems/p/sequestration-n3/) | known | `Crn.Problems.SequestrationThree` |
 | [Shinar–Feinberg absolute concentration robustness](https://elie-baaklini.github.io/crnt-open-problems/p/shinar-feinberg-acr/) | known | `Crn.Problems.ShinarFeinbergACR` |
 | [Small bimolecular networks are not nondegenerately multistationary](https://elie-baaklini.github.io/crnt-open-problems/p/bimolecular-small-not-multistationary/) | known | `Crn.Problems.BimolecularSmallNotMultistationary` |
@@ -86,17 +93,14 @@ not formally verified, and 56 known theorems without a Lean proof.
 | [Which one-species networks are multistationary](https://elie-baaklini.github.io/crnt-open-problems/p/one-species-classification/) | known | `Crn.Problems.OneSpeciesMultistationarity` |
 | [Which two-reaction networks are multistationary](https://elie-baaklini.github.io/crnt-open-problems/p/two-reaction-multistationarity/) | known | `Crn.Problems.TwoReactionMultistationarity` |
 
-Each problem has a metadata file in [`problems/`](problems/) with its source, the location
-of its Lean statement and notes for reviewers. `test-problem` is a trivial statement used
-to test the checker.
-
 ## Review
 
 - Definitions: [`Crn/ReactionNetworks.lean`](Crn/ReactionNetworks.lean) (core: mass-action
   kinetics, stoichiometric subspace, complex balance, weak reversibility),
   [`Structure.lean`](Crn/Structure.lean), [`Dynamics.lean`](Crn/Dynamics.lean),
-  [`Stochastic.lean`](Crn/Stochastic.lean), [`Families.lean`](Crn/Families.lean) and
-  [`Endotactic.lean`](Crn/Endotactic.lean). Each header lists the modelling choices a
+  [`Stochastic.lean`](Crn/Stochastic.lean), [`Families.lean`](Crn/Families.lean),
+  [`Endotactic.lean`](Crn/Endotactic.lean) and
+  [`StochasticDynamics.lean`](Crn/StochasticDynamics.lean). Each header lists the modelling choices a
   reviewer should check.
 - [`Crn/Sanity*.lean`](Crn/Sanity.lean) prove facts the definitions must satisfy, for
   example that A ⇌ B is weakly reversible and A → B is not, and that the hypotheses of the
@@ -165,7 +169,7 @@ python3 -m http.server -d _site 8000
 
 ```
 Crn/ReactionNetworks.lean      core definitions
-Crn/{Structure,Dynamics,Stochastic,Families,Endotactic}.lean
+Crn/{Structure,Dynamics,Stochastic,Families,Endotactic,StochasticDynamics}.lean
                                further definitions
 Crn/Sanity*.lean               proved sanity checks of the definitions
 Crn/Problems/*.lean            one `def … : Prop` per problem

@@ -1,5 +1,5 @@
 {
-  "intro": "Every problem is stated in terms of the definitions below, each shown next to its usual meaning in chemical reaction network theory. An error in a definition is an error in every statement that uses it. The Lean sources are [ReactionNetworks](REPO:Crn/ReactionNetworks.lean) (core), [Structure](REPO:Crn/Structure.lean), [Dynamics](REPO:Crn/Dynamics.lean), [Stochastic](REPO:Crn/Stochastic.lean), [Families](REPO:Crn/Families.lean) and [Endotactic](REPO:Crn/Endotactic.lean) in `Crn/`, each with a `Sanity` file of proved examples.",
+  "intro": "Every problem is stated in terms of the definitions below, each shown next to its usual meaning in chemical reaction network theory. An error in a definition is an error in every statement that uses it. The Lean sources are [ReactionNetworks](REPO:Crn/ReactionNetworks.lean) (core), [Structure](REPO:Crn/Structure.lean), [Dynamics](REPO:Crn/Dynamics.lean), [Stochastic](REPO:Crn/Stochastic.lean), [Families](REPO:Crn/Families.lean), [Endotactic](REPO:Crn/Endotactic.lean) and [StochasticDynamics](REPO:Crn/StochasticDynamics.lean) in `Crn/`, each with a `Sanity` file of proved examples.",
   "definitions": [
     {
       "lean": "ReactionNetwork",
@@ -280,6 +280,31 @@
       "lean": "IsKappaPermanent",
       "title": "Permanent κ-variable system",
       "text": "As for `IsPermanent`: for each positive stoichiometric compatibility class there is $\\varepsilon > 0$ such that every positive trajectory in that class eventually stays in $[\\varepsilon, 1/\\varepsilon]^S$."
+    },
+    {
+      "lean": "generator",
+      "title": "Generator of the stochastic system",
+      "text": "$(Lf)(n) = \\sum_r \\lambda_r(n)\\,(f(n - y_r + y'_r) - f(n))$, with the stochastic mass-action propensities $\\lambda_r$."
+    },
+    {
+      "lean": "IsStochExplosive",
+      "title": "Explosive stochastic system",
+      "text": "By Reuter's criterion: $Lu = u$ has a solution with $0 \\le u \\le 1$, not identically zero. Equivalently, from some initial state the Markov chain makes infinitely many jumps in finite time with positive probability."
+    },
+    {
+      "lean": "IsPositiveRecurrent",
+      "title": "Positive recurrent stochastic system",
+      "text": "The chain does not explode, every state lies in a closed communicating class, and each such class carries a stationary probability distribution, positive on the class. For a non-explosive irreducible chain this is positive recurrence."
+    },
+    {
+      "lean": "HasOrderAtMost",
+      "title": "Order of a network",
+      "text": "Every source complex has molecularity at most $d$ (Xu's order of a mass-action system)."
+    },
+    {
+      "lean": "bbhPlanar",
+      "title": "A three-reaction planar network",
+      "text": "$\\ce{2X -> 3X + 2Y}$, $\\ce{X + Y -> 0}$, $\\ce{Y -> X + Y}$, from Banaji, Boros and Hofbauer (2024, Section 6), with vector field $(\\kappa_1x^2 - \\kappa_2xy + \\kappa_3y,\\ 2\\kappa_1x^2 - \\kappa_2xy)$."
     }
   ]
 }

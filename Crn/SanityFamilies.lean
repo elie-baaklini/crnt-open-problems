@@ -5,7 +5,8 @@ import Crn.Families
 
 Fully proved (no `sorry`). Reaction vectors of `K_{2,3}`: `X₁ → 2X₃`, `X₁ + X₂ → 0`,
 `X₂ + X₃ → 0`. Species and reaction counts of the `n`-site phosphorylation network
-(`3n + 3` and `6n`), and two reaction vectors of the dual futile cycle.
+(`3n + 3` and `6n`), and two reaction vectors of the dual futile cycle. The mass-action
+vector field of the Banaji–Boros–Hofbauer planar network.
 -/
 
 namespace CRN
@@ -89,5 +90,16 @@ theorem phosphorylation_two_phCat_one (s : PhosphoSpecies 2) :
       if s = .S 1 ∨ s = .F then 1 else if s = .FS 1 then -1 else 0 := by
   rcases s with i | _ | _ | i | i <;> (try fin_cases i) <;>
     simp [reactionVec, phosphorylation, unitComplex]
+
+/-! ## The Banaji–Boros–Hofbauer planar network -/
+
+/-- Its mass-action vector field is `(κ₁x² − κ₂xy + κ₃y, 2κ₁x² − κ₂xy)`. -/
+theorem bbhPlanar_massAction (k : Fin 3 → ℝ) (x : Fin 2 → ℝ) :
+    bbhPlanar.massAction k x =
+      ![k 0 * x 0 ^ 2 - k 1 * x 0 * x 1 + k 2 * x 1, 2 * k 0 * x 0 ^ 2 - k 1 * x 0 * x 1] := by
+  ext i
+  fin_cases i <;>
+    simp [ReactionNetwork.massAction, ReactionNetwork.reactionVec, monomial, bbhPlanar,
+      Fin.sum_univ_three, Fin.prod_univ_two] <;> ring
 
 end CRN

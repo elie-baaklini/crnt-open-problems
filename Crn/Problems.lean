@@ -68,3 +68,9 @@ import Crn.Problems.StronglyEndotacticPermanent
 import Crn.Problems.TwoSpeciesEndotacticPermanent
 import Crn.Problems.TwoSpeciesEndotacticPersistent
 import Crn.Problems.WeaklyReversibleImpliesEndotactic
+import Crn.Problems.BBHPlanarNoPeriodicOrbit
+import Crn.Problems.EndotacticExplosiveOrderThree
+import Crn.Problems.EndotacticExplosiveOrderThreeNo
+import Crn.Problems.MultisiteBoundAttained
+import Crn.Problems.PositiveRecurrenceConjecture
+import Crn.Problems.PositiveRecurrenceTwoSpecies

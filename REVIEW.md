@@ -89,3 +89,36 @@ SR-graph criterion, the Tang–Xu count of stable steady states, a Joshi–Shiu 
 that was ambiguous, Shiu–de Wolff and Feliu et al. small-network results, two-reaction
 multistability, mixed-mechanism oscillations, processive phosphorylation convergence and
 cyclic distributive Hopf bifurcations.
+
+## 4. Problems added in December 2026
+
+Six problems, with a new definition file `Crn/StochasticDynamics.lean` (explosion and
+positive recurrence of the stochastic model). Points for an expert:
+
+- **Explosion is defined by Reuter's criterion**, not through sample paths: `L u = u` has a
+  nonzero solution with `0 ≤ u ≤ 1`. We took the criterion from secondary sources (Reuter,
+  Acta Math. 1957, as stated in Y. Zhang, arXiv:1511.05011); the exact theorem in Reuter's
+  paper was not read. `Crn/SanityStochasticDynamics.lean` proves that `2X → 3X` is explosive
+  in this sense.
+- **Positive recurrence** is stated as non-explosion, every state in a closed communicating
+  class, and a stationary distribution on each class. This is equivalent to "every state is
+  positive recurrent" by Norris, *Markov Chains*, Theorem 3.5.3, applied class by class.
+- **`endotactic-explosive-order-three` and `-no`** pose Xu's question (arXiv:2409.05340,
+  Remark 4.8) as a yes/no pair at order 3. They use Gopalkrishnan–Miller–Shiu's endotactic
+  definition from `Crn/Endotactic.lean`. Xu's Definitions 4.2–4.4 are worded with a set
+  `C_+` of complexes; we read them as the same notion but did not check this line by line.
+  Xu's "second-order" in Theorem 4.6 is read as "order at most 2".
+- **`bbh-planar-no-periodic-orbit`** excludes all non-constant periodic orbits, which is
+  stronger than the source's "no limit cycle". The claimed proof (a Dulac function) gives
+  the stronger form.
+- **`positive-recurrence-conjecture`, `positive-recurrence-two-species`,
+  `n-site-bound-attained` and `bbh-planar-no-periodic-orbit` are `proposed proof`**: each
+  has a 2026 claimed proof that has not been refereed. Only the Xu pair is open; we found
+  no claimed resolution in openai/math, Hexagon, basedpolymer/chemistry-open-problems or
+  arXiv up to 2026-12-23.
+
+Candidates checked and not added this round: Conradi–Mincheva–Shiu Conjectures 6.1–6.2
+(need stable periodic orbits), the Tang–Xu question on stable steady states in small
+networks (low confidence in its status), and several Banaji–Boros–Hofbauer, Banaji–Feliu,
+McClure–Shiu, Kaihnsa–Nguyen–Shiu, García Puente et al. and Craciun–Erban questions, which
+all have 2026 claimed resolutions and whose exact wording we could not read in the source.
