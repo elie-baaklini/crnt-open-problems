@@ -12,8 +12,8 @@ field. See [Review](#review).
 
 ## Problems
 
-75 problems: 5 open, 14 with a proof proposed in the literature but
-not formally verified, and 56 known theorems without a Lean proof.
+80 problems: 7 open, 16 with a proof proposed in the literature but
+not formally verified, and 57 known theorems without a Lean proof.
 
 | Problem | Status | Lean statement |
 |---|---|---|
@@ -22,12 +22,16 @@ not formally verified, and 56 known theorems without a Lean proof.
 | [Some endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three/) | open | `Crn.Problems.EndotacticExplosiveOrderThree` |
 | [The dual futile cycle does not oscillate](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-no-oscillations/) | open | `Crn.Problems.DualPhosphorylationNoOscillations` |
 | [The dual futile cycle oscillates](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-oscillations/) | open | `Crn.Problems.DualPhosphorylationOscillations` |
+| [Three steady states without bistability in a small network?](https://elie-baaklini.github.io/crnt-open-problems/p/small-network-three-steady-states-not-bistable/) | open | `Crn.Problems.SmallNetworkThreeNotBistable` |
+| [Unstable steady state implies a stable periodic orbit (mixed mechanism)](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-oscillation-conjecture/) | open | `Crn.Problems.MixedPhosphoOscillationConjecture` |
 | [2n − 1 steady states for 3 and 4 sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained-small/) | proposed proof | `Crn.Problems.MultisiteBoundAttainedSmall` |
 | [2n − 1 steady states for every number of sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained/) | proposed proof | `Crn.Problems.MultisiteBoundAttained` |
 | [Boundedness Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/boundedness-conjecture/) | proposed proof | `Crn.Problems.BoundednessConjecture` |
 | [Extended Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-permanence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPermanenceConjecture` |
 | [Extended Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-persistence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPersistenceConjecture` |
 | [Global Attractor Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/global-attractor-conjecture/) | proposed proof | `Crn.Problems.GlobalAttractorConjecture` |
+| [Instability for large kinase amounts (mixed mechanism)](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-instability-large-kinase/) | proposed proof | `Crn.Problems.MixedPhosphoInstabilityLargeKinase` |
+| [Local stability does not imply global stability (mixed mechanism)](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-local-not-global/) | proposed proof | `Crn.Problems.MixedPhosphoLocalNotGlobal` |
 | [Multistationarity of networks with one-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/rank-one-multistationarity/) | proposed proof | `Crn.Problems.RankOneMultistationarity` |
 | [No periodic orbit in a three-reaction planar network](https://elie-baaklini.github.io/crnt-open-problems/p/bbh-planar-no-periodic-orbit/) | proposed proof | `Crn.Problems.BBHPlanarNoPeriodicOrbit` |
 | [Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/permanence-conjecture/) | proposed proof | `Crn.Problems.PermanenceConjecture` |
@@ -87,6 +91,7 @@ not formally verified, and 56 known theorems without a Lean proof.
 | [Two-species endotactic systems are permanent](https://elie-baaklini.github.io/crnt-open-problems/p/two-species-endotactic-permanent/) | known | `Crn.Problems.TwoSpeciesEndotacticPermanent` |
 | [Two-species endotactic systems are persistent and bounded](https://elie-baaklini.github.io/crnt-open-problems/p/two-species-endotactic-persistent/) | known | `Crn.Problems.TwoSpeciesEndotacticPersistent` |
 | [Under formal balance, detailed balance equals complex balance](https://elie-baaklini.github.io/crnt-open-problems/p/formal-balance-db-iff-cb/) | known | `Crn.Problems.FormalBalanceDetailedIffComplex` |
+| [Unique steady state of the mixed-mechanism network](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-unique-steady-state/) | known | `Crn.Problems.MixedPhosphoUniqueSteadyState` |
 | [Weak reversibility means every linkage class is strongly connected](https://elie-baaklini.github.io/crnt-open-problems/p/wr-iff-linkage-strongly-connected/) | known | `Crn.Problems.WeaklyReversibleIffStronglyConnected` |
 | [Weakly reversible networks are endotactic](https://elie-baaklini.github.io/crnt-open-problems/p/wr-implies-endotactic/) | known | `Crn.Problems.WeaklyReversibleImpliesEndotactic` |
 | [Weakly reversible systems have a positive equilibrium in every class](https://elie-baaklini.github.io/crnt-open-problems/p/weak-reversibility-existence/) | known | `Crn.Problems.WeaklyReversibleExistence` |
@@ -99,8 +104,9 @@ not formally verified, and 56 known theorems without a Lean proof.
   kinetics, stoichiometric subspace, complex balance, weak reversibility),
   [`Structure.lean`](Crn/Structure.lean), [`Dynamics.lean`](Crn/Dynamics.lean),
   [`Stochastic.lean`](Crn/Stochastic.lean), [`Families.lean`](Crn/Families.lean),
-  [`Endotactic.lean`](Crn/Endotactic.lean) and
-  [`StochasticDynamics.lean`](Crn/StochasticDynamics.lean). Each header lists the modelling choices a
+  [`Endotactic.lean`](Crn/Endotactic.lean),
+  [`StochasticDynamics.lean`](Crn/StochasticDynamics.lean) and
+  [`Stability.lean`](Crn/Stability.lean). Each header lists the modelling choices a
   reviewer should check.
 - [`Crn/Sanity*.lean`](Crn/Sanity.lean) prove facts the definitions must satisfy, for
   example that A ⇌ B is weakly reversible and A → B is not, and that the hypotheses of the
@@ -169,7 +175,7 @@ python3 -m http.server -d _site 8000
 
 ```
 Crn/ReactionNetworks.lean      core definitions
-Crn/{Structure,Dynamics,Stochastic,Families,Endotactic,StochasticDynamics}.lean
+Crn/{Structure,Dynamics,Stochastic,Families,Endotactic,StochasticDynamics,Stability}.lean
                                further definitions
 Crn/Sanity*.lean               proved sanity checks of the definitions
 Crn/Problems/*.lean            one `def … : Prop` per problem

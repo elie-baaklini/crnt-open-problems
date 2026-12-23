@@ -214,10 +214,10 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 # modelling choices. Agent briefs quote all of them.
 DEF_FILES = ["Crn/ReactionNetworks.lean", "Crn/Structure.lean", "Crn/Dynamics.lean",
              "Crn/Stochastic.lean", "Crn/Families.lean", "Crn/Endotactic.lean",
-             "Crn/StochasticDynamics.lean"]
+             "Crn/StochasticDynamics.lean", "Crn/Stability.lean"]
 SANITY_FILES = ["Crn/Sanity.lean", "Crn/SanityStructure.lean", "Crn/SanityDynamics.lean",
                 "Crn/SanityStochastic.lean", "Crn/SanityFamilies.lean", "Crn/SanityEndotactic.lean",
-                "Crn/SanityStochasticDynamics.lean"]
+                "Crn/SanityStochasticDynamics.lean", "Crn/SanityStability.lean"]
 
 
 def joined(paths: list[str]) -> str:

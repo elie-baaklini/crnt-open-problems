@@ -1,4 +1,5 @@
 import Crn.Families
+import Crn.Structure
 
 /-!
 # Sanity checks for `Crn.Families`
@@ -6,7 +7,8 @@ import Crn.Families
 Fully proved (no `sorry`). Reaction vectors of `K_{2,3}`: `X₁ → 2X₃`, `X₁ + X₂ → 0`,
 `X₂ + X₃ → 0`. Species and reaction counts of the `n`-site phosphorylation network
 (`3n + 3` and `6n`), and two reaction vectors of the dual futile cycle. The mass-action
-vector field of the Banaji–Boros–Hofbauer planar network.
+vector field of the Banaji–Boros–Hofbauer planar network. The three conservation laws of
+the mixed-mechanism phosphorylation network.
 -/
 
 namespace CRN
@@ -101,5 +103,50 @@ theorem bbhPlanar_massAction (k : Fin 3 → ℝ) (x : Fin 2 → ℝ) :
   fin_cases i <;>
     simp [ReactionNetwork.massAction, ReactionNetwork.reactionVec, monomial, bbhPlanar,
       Fin.sum_univ_three, Fin.prod_univ_two] <;> ring
+
+/-! ## The mixed-mechanism network: the three conservation laws of CMS, eq. (3) -/
+
+theorem mixedPhospho_isConservationLaw_of (w : Fin 9 → ℝ)
+    (h : ∀ r, ∑ s, w s * mixedPhospho.reactionVec r s = 0) :
+    mixedPhospho.IsConservationLaw w := by
+  intro v hv
+  induction hv using Submodule.span_induction with
+  | mem x hx => obtain ⟨r, rfl⟩ := hx; exact h r
+  | zero => simp
+  | add x y _ _ hx hy => simp [mul_add, Finset.sum_add_distrib, hx, hy]
+  | smul a x _ hx =>
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [show (∑ s, w s * (a * x s)) = a * ∑ s, w s * x s by
+      rw [Finset.mul_sum]; congr 1; funext s; ring, hx, mul_zero]
+
+/-- `K_tot = x₂ + x₃ + x₄`. -/
+theorem mixedPhospho_kinase_conserved :
+    mixedPhospho.IsConservationLaw ![0, 1, 1, 1, 0, 0, 0, 0, 0] := by
+  apply mixedPhospho_isConservationLaw_of
+  intro r
+  fin_cases r <;>
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero] <;>
+    simp (config := {decide := true}) [ReactionNetwork.reactionVec, mixedPhospho,
+      unitComplex]
+
+/-- `P_tot = x₆ + x₇ + x₉`. -/
+theorem mixedPhospho_phosphatase_conserved :
+    mixedPhospho.IsConservationLaw ![0, 0, 0, 0, 0, 1, 1, 0, 1] := by
+  apply mixedPhospho_isConservationLaw_of
+  intro r
+  fin_cases r <;>
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero] <;>
+    simp (config := {decide := true}) [ReactionNetwork.reactionVec, mixedPhospho,
+      unitComplex]
+
+/-- `S_tot = x₁ + x₃ + x₄ + x₅ + x₇ + x₈ + x₉`. -/
+theorem mixedPhospho_substrate_conserved :
+    mixedPhospho.IsConservationLaw ![1, 0, 1, 1, 1, 0, 1, 1, 1] := by
+  apply mixedPhospho_isConservationLaw_of
+  intro r
+  fin_cases r <;>
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero] <;>
+    simp (config := {decide := true}) [ReactionNetwork.reactionVec, mixedPhospho,
+      unitComplex]
 
 end CRN

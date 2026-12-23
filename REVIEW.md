@@ -122,3 +122,32 @@ Candidates checked and not added this round: Conradi–Mincheva–Shiu Conjectur
 networks (low confidence in its status), and several Banaji–Boros–Hofbauer, Banaji–Feliu,
 McClure–Shiu, Kaihnsa–Nguyen–Shiu, García Puente et al. and Craciun–Erban questions, which
 all have 2026 claimed resolutions and whose exact wording we could not read in the source.
+
+## 5. Stability and oscillation problems (December 2026)
+
+Five problems, with a new definition file `Crn/Stability.lean`. Points for an expert:
+
+- **"Unstable" and "stable" are linear notions.** An equilibrium is linearly stable if
+  every eigenvalue of the Jacobian on the stoichiometric subspace has negative real part
+  (Conradi–Mincheva–Shiu Section 2.2; Tang–Xu Section 2.2), and linearly unstable if one has
+  positive real part. CMS never define "unstable"; reading it as linear instability makes
+  the hypothesis of `mixed-phospho-oscillation-conjecture` stronger, so the Lean statement
+  may be weaker than another reading (for example "not Lyapunov stable").
+- **"Stable periodic orbit" is orbital asymptotic stability relative to the class.** Neither
+  source defines it. `Crn/SanityStability.lean` does not prove that any mass-action network
+  has a stable periodic orbit; that would itself be a hard result. The definition is checked
+  only for basic consistency, so a reviewer should read it directly.
+- **`mixed-phospho-instability-large-kinase`** states only the first sentence of CMS
+  Conjecture 6.2. The second part, that the periodic orbit "in x₅ … does not depend on the
+  value of K_tot", is left out: it is not precise, and the repository claiming the first part
+  reports a period that depends on K_tot.
+- **`mixed-phospho-local-not-global`** states the answer "no" to CMS's closing question,
+  because that answer has a claimed (computer-assisted, AI-generated, unverified) proof.
+  Global stability is read as "attracts every positive trajectory in the class".
+- **`small-network-three-steady-states-not-bistable`** encodes Tang–Xu's classes 𝒢₀, 𝒢₁, 𝒢₂
+  directly: two reactions; three reactions with the last two mutually reverse; four
+  reactions in two reverse pairs. Each reaction changes its complex and no reaction is
+  repeated. Reading a reversible reaction as such a pair is inferred from their notation.
+- Status: `mixed-phospho-oscillation-conjecture` and the Tang–Xu question are open; we
+  found no claimed resolution up to 2026-12-23. The other two non-known problems have only
+  AI-assisted, unrefereed claims.
