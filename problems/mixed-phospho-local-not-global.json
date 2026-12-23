@@ -1,0 +1,26 @@
+{
+  "id": "mixed-phospho-local-not-global",
+  "name": "Local stability does not imply global stability (mixed mechanism)",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Answer \"no\" claimed in github.com/basedpolymer/chemistry-open-problems, result 35 (November 2026): a subcritical Hopf bifurcation at integer rate constants, with a stable steady state coexisting with a stable periodic orbit, certified by computer (interval arithmetic and CAPD). AI-generated; marked there as not yet verified.",
+  "summary": "For some rate constants, the mixed-mechanism network has a linearly stable steady state that does not attract every trajectory in its class.",
+  "informal_statement": "There are positive rate constants and a positive steady state $x^*$ of the mixed-mechanism phosphorylation network such that $x^*$ is linearly stable but some positive trajectory in its compatibility class does not converge to $x^*$. This answers \"no\" to the closing question of Conradi–Mincheva–Shiu (2019): \"If the unique steady state $x^*$ in $\\mathcal{P}$ is locally stable, does it always follow that $x^*$ is globally stable?\"",
+  "lean_name": "Crn.Problems.MixedPhosphoLocalNotGlobal",
+  "lean_file": "Crn/Problems/MixedPhosphoLocalNotGlobal.lean",
+  "challenge_module": "Challenges.MixedPhosphoLocalNotGlobal",
+  "source": {
+    "citation": "C. Conradi, M. Mincheva and A. Shiu, \"Emergence of oscillations in a mixed-mechanism phosphorylation system\", Bull. Math. Biol. 81 (2019), 1829–1852; arXiv:1809.02886. Section 6, closing question.",
+    "url": "https://arxiv.org/abs/1809.02886"
+  },
+  "citation_check": "question read in the arXiv text (Section 6); the claimed answer read in the basedpolymer README, not checked",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `mixedPhospho` from Crn/Families.lean (species `Fin 9`, index i = x_{i+1} of CMS); its conservation laws are checked in Crn/SanityFamilies.lean.",
+    "Uses definitions from Crn/Stability.lean; see the sanity checks in Crn/SanityStability.lean.",
+    "\"Locally stable\" is linear stability (CMS Section 2.2). \"Globally stable\" is read as attracting every positive trajectory in the class; its failure is what the claimed counterexample shows.",
+    "CMS note that the answer is yes in the Michaelis–Menten limit."
+  ]
+}

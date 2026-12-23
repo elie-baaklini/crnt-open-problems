@@ -80,4 +80,20 @@ def bbhPlanar : ReactionNetwork (Fin 2) (Fin 3) where
   src := ![![2, 0], ![1, 1], ![0, 1]]
   tgt := ![![3, 2], ![0, 0], ![1, 1]]
 
+/-- The *mixed-mechanism phosphorylation network* of Suwanmajo–Krishnan and
+Conradi–Mincheva–Shiu (2019, network (1)): processive phosphorylation and distributive
+dephosphorylation,
+`S₀ + K ⇌ S₀K → S₁K → S₂ + K`, `S₂ + P ⇌ S₂P → S₁ + P ⇌ S₁P → S₀ + P`.
+Species, as `Fin 9` with index `i` for `x_{i+1}` of CMS: `x₁ = S₀`, `x₂ = K`, `x₃ = S₀K`,
+`x₄ = S₁K`, `x₅ = S₂`, `x₆ = P`, `x₇ = S₂P`, `x₈ = S₁`, `x₉ = S₁P`. Reaction `j` has rate
+constant `k_{j+1}` of CMS. -/
+def mixedPhospho : ReactionNetwork (Fin 9) (Fin 10) where
+  src := ![unitComplex 0 + unitComplex 1, unitComplex 2, unitComplex 2, unitComplex 3,
+    unitComplex 4 + unitComplex 5, unitComplex 6, unitComplex 6, unitComplex 7 + unitComplex 5,
+    unitComplex 8, unitComplex 8]
+  tgt := ![unitComplex 2, unitComplex 0 + unitComplex 1, unitComplex 3,
+    unitComplex 4 + unitComplex 1, unitComplex 6, unitComplex 4 + unitComplex 5,
+    unitComplex 7 + unitComplex 5, unitComplex 8, unitComplex 7 + unitComplex 5,
+    unitComplex 0 + unitComplex 5]
+
 end CRN

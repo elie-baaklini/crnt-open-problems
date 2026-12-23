@@ -74,3 +74,8 @@ import Crn.Problems.EndotacticExplosiveOrderThreeNo
 import Crn.Problems.MultisiteBoundAttained
 import Crn.Problems.PositiveRecurrenceConjecture
 import Crn.Problems.PositiveRecurrenceTwoSpecies
+import Crn.Problems.MixedPhosphoInstabilityLargeKinase
+import Crn.Problems.MixedPhosphoLocalNotGlobal
+import Crn.Problems.MixedPhosphoOscillationConjecture
+import Crn.Problems.MixedPhosphoUniqueSteadyState
+import Crn.Problems.SmallNetworkThreeNotBistable

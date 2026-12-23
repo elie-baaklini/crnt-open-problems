@@ -1,0 +1,25 @@
+{
+  "id": "small-network-three-steady-states-not-bistable",
+  "name": "Three steady states without bistability in a small network?",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Tang–Xu (2021), Section 7; every such network they found with 3 positive steady states has 2 stable ones. No answer found up to 2026-12-23 (Tang–Zhang, arXiv:2608.01116, report two non-multistable networks with 3 steady states, but with 6 reactions, outside this class).",
+  "summary": "Is there a network with two reactions, or one irreversible and one reversible reaction, or two reversible pairs, that has at most and at least 3 positive steady states per class but never 2 stable ones?",
+  "informal_statement": "There is a network $G$ with exactly two reactions, or with one irreversible and one reversible reaction, or with two reversible reaction pairs (each reaction changing its complex, no reaction repeated), such that $\\mathrm{cap}_{pos}(G) = 3$ (some rate constants give 3 positive steady states in one compatibility class, and none give more) but $\\mathrm{cap}_{stab}(G) < 2$ (no rate constants give 2 linearly stable positive steady states in one class).",
+  "lean_name": "Crn.Problems.SmallNetworkThreeNotBistable",
+  "lean_file": "Crn/Problems/SmallNetworkThreeNotBistable.lean",
+  "challenge_module": "Challenges.SmallNetworkThreeNotBistable",
+  "source": {
+    "citation": "X. Tang and H. Xu, \"Multistability of small reaction networks\", SIAM J. Appl. Dyn. Syst. 20 (2021); arXiv:2008.03846, Section 7.",
+    "url": "https://arxiv.org/abs/2008.03846"
+  },
+  "citation_check": "question and the definitions of 𝒢, cap_pos, cap_stab and stability read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/Stability.lean; see the sanity checks in Crn/SanityStability.lean.",
+    "Tang–Xu's classes 𝒢₀, 𝒢₁, 𝒢₂ are the three disjuncts. Their networks are sets of reactions with source ≠ target; a reversible reaction is read as a pair y ⇌ y' (notation (2.4)–(2.5)).",
+    "Stable means linearly stable, Tang–Xu's \"exponentially stable (or, simply stable)\". The number of species is arbitrary."
+  ]
+}

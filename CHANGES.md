@@ -94,3 +94,10 @@ New definition file `Crn/StochasticDynamics.lean` with proved sanity checks
 (`Crn/SanityStochasticDynamics.lean`), and a new network `bbhPlanar` in
 `Crn/Families.lean`. No existing statement or definition changed. The reviewer note of
 `n-site-bound-attained-small` now points to the new general problem `n-site-bound-attained`.
+
+## December 2026: stability and oscillation problems
+
+New definition file `Crn/Stability.lean` with proved sanity checks
+(`Crn/SanityStability.lean`), and a new network `mixedPhospho` in `Crn/Families.lean` (its
+sanity file now also imports `Crn/Structure.lean`, for the conservation-law checks). Five new
+problems; no existing statement or definition changed.

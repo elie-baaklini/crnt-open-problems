@@ -1,0 +1,27 @@
+{
+  "id": "mixed-phospho-instability-large-kinase",
+  "name": "Instability for large kinase amounts (mixed mechanism)",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "First part of Conradi–Mincheva–Shiu (2019), Conjecture 6.2. Proof claimed (exact rational arithmetic, AI-assisted) in github.com/ArtificialZeng/AI-Biology-Lab, project mixed-phosphorylation (October 2026), with P_tot = 8, S_tot = 40 and K_tot ≥ 4660166/209569; not refereed.",
+  "summary": "With the rate constants of Conradi–Mincheva–Shiu's Table 1, there are phosphatase and substrate totals for which the steady state is unstable for arbitrarily large kinase totals.",
+  "informal_statement": "Take the rate constants $(k_1, \\dots, k_{10}) = (1, 1, 1, 1, 100, 1, 0.9, 3, 1, 100)$. There are $P_{tot}, S_{tot} > 0$ such that for arbitrarily large $K_{tot}$ the compatibility class with totals $(K_{tot}, P_{tot}, S_{tot})$ contains a positive steady state that is linearly unstable.",
+  "lean_name": "Crn.Problems.MixedPhosphoInstabilityLargeKinase",
+  "lean_file": "Crn/Problems/MixedPhosphoInstabilityLargeKinase.lean",
+  "challenge_module": "Challenges.MixedPhosphoInstabilityLargeKinase",
+  "source": {
+    "citation": "C. Conradi, M. Mincheva and A. Shiu, \"Emergence of oscillations in a mixed-mechanism phosphorylation system\", Bull. Math. Biol. 81 (2019), 1829–1852; arXiv:1809.02886. Conjecture 6.2, first sentence; rate constants from Table 1.",
+    "url": "https://arxiv.org/abs/1809.02886"
+  },
+  "citation_check": "Conjecture 6.2 and Table 1 read in the arXiv text; the claimed proof read in the repository README, not checked",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `mixedPhospho` from Crn/Families.lean (species `Fin 9`, index i = x_{i+1} of CMS); its conservation laws are checked in Crn/SanityFamilies.lean.",
+    "Uses definitions from Crn/Stability.lean; see the sanity checks in Crn/SanityStability.lean.",
+    "CMS do not define \"unstable\"; here it is read as linear instability (an eigenvalue on the stoichiometric subspace with positive real part), matching their Routh–Hurwitz analysis. This makes the hypothesis stronger, so the Lean statement may be weaker than other readings. See REVIEW.md.",
+    "Totals as in CMS eq. (3): K_tot = x₂ + x₃ + x₄, P_tot = x₆ + x₇ + x₉, S_tot = x₁ + x₃ + x₄ + x₅ + x₇ + x₈ + x₉.",
+    "The second part of Conjecture 6.2 (a periodic orbit whose x₅-component does not depend on K_tot) is not stated: its meaning is not precise, and the same repository reports a period that depends on K_tot. See REVIEW.md."
+  ]
+}

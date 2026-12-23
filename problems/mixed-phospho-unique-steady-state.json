@@ -1,0 +1,23 @@
+{
+  "id": "mixed-phospho-unique-steady-state",
+  "name": "Unique steady state of the mixed-mechanism network",
+  "listed": true,
+  "status": "known",
+  "status_detail": "Proved: Conradi–Mincheva–Shiu 2019, Proposition 3.1, from Suwanmajo–Krishnan's computation and a Brouwer fixed-point argument.",
+  "summary": "The mixed-mechanism phosphorylation network has exactly one positive steady state in each positive compatibility class.",
+  "informal_statement": "For all positive rate constants and every positive stoichiometric compatibility class $\\mathcal{P}$, the mixed-mechanism phosphorylation network ($S_0 + K \\rightleftharpoons S_0K \\to S_1K \\to S_2 + K$, $S_2 + P \\rightleftharpoons S_2P \\to S_1 + P \\rightleftharpoons S_1P \\to S_0 + P$) has exactly one positive steady state in $\\mathcal{P}$.",
+  "lean_name": "Crn.Problems.MixedPhosphoUniqueSteadyState",
+  "lean_file": "Crn/Problems/MixedPhosphoUniqueSteadyState.lean",
+  "challenge_module": "Challenges.MixedPhosphoUniqueSteadyState",
+  "source": {
+    "citation": "C. Conradi, M. Mincheva and A. Shiu, \"Emergence of oscillations in a mixed-mechanism phosphorylation system\", Bull. Math. Biol. 81 (2019), 1829–1852; arXiv:1809.02886. Proposition 3.1.",
+    "url": "https://arxiv.org/abs/1809.02886"
+  },
+  "citation_check": "Proposition 3.1, network (1), ODEs (2) and conservation laws (3) read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `mixedPhospho` from Crn/Families.lean (species `Fin 9`, index i = x_{i+1} of CMS); its conservation laws are checked in Crn/SanityFamilies.lean."
+  ]
+}

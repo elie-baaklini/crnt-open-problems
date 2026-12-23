@@ -1,5 +1,5 @@
 {
-  "intro": "Every problem is stated in terms of the definitions below, each shown next to its usual meaning in chemical reaction network theory. An error in a definition is an error in every statement that uses it. The Lean sources are [ReactionNetworks](REPO:Crn/ReactionNetworks.lean) (core), [Structure](REPO:Crn/Structure.lean), [Dynamics](REPO:Crn/Dynamics.lean), [Stochastic](REPO:Crn/Stochastic.lean), [Families](REPO:Crn/Families.lean), [Endotactic](REPO:Crn/Endotactic.lean) and [StochasticDynamics](REPO:Crn/StochasticDynamics.lean) in `Crn/`, each with a `Sanity` file of proved examples.",
+  "intro": "Every problem is stated in terms of the definitions below, each shown next to its usual meaning in chemical reaction network theory. An error in a definition is an error in every statement that uses it. The Lean sources are [ReactionNetworks](REPO:Crn/ReactionNetworks.lean) (core), [Structure](REPO:Crn/Structure.lean), [Dynamics](REPO:Crn/Dynamics.lean), [Stochastic](REPO:Crn/Stochastic.lean), [Families](REPO:Crn/Families.lean), [Endotactic](REPO:Crn/Endotactic.lean), [StochasticDynamics](REPO:Crn/StochasticDynamics.lean) and [Stability](REPO:Crn/Stability.lean) in `Crn/`, each with a `Sanity` file of proved examples.",
   "definitions": [
     {
       "lean": "ReactionNetwork",
@@ -305,6 +305,51 @@
       "lean": "bbhPlanar",
       "title": "A three-reaction planar network",
       "text": "$\\ce{2X -> 3X + 2Y}$, $\\ce{X + Y -> 0}$, $\\ce{Y -> X + Y}$, from Banaji, Boros and Hofbauer (2024, Section 6), with vector field $(\\kappa_1x^2 - \\kappa_2xy + \\kappa_3y,\\ 2\\kappa_1x^2 - \\kappa_2xy)$."
+    },
+    {
+      "lean": "HasEigenvalueOnStoich",
+      "title": "Eigenvalue on the stoichiometric subspace",
+      "text": "$a + ib$ is an eigenvalue of the Jacobian $J$ at $c$ restricted to the stoichiometric subspace $\\mathcal{S}$: there are $u, w \\in \\mathcal{S}$, not both zero, with $Ju = au - bw$ and $Jw = bu + aw$."
+    },
+    {
+      "lean": "IsLinearlyStable",
+      "title": "Linearly stable equilibrium",
+      "text": "Every eigenvalue of the Jacobian on the stoichiometric subspace has negative real part (\"locally asymptotically stable\" in Conradi–Mincheva–Shiu, \"stable\" in Tang–Xu)."
+    },
+    {
+      "lean": "IsLinearlyUnstable",
+      "title": "Linearly unstable equilibrium",
+      "text": "Some eigenvalue of the Jacobian on the stoichiometric subspace has positive real part."
+    },
+    {
+      "lean": "IsPeriodicOrbit",
+      "title": "Periodic orbit",
+      "text": "A non-constant positive solution $\\gamma$ with $\\gamma(T) = \\gamma(0)$ for some $T > 0$."
+    },
+    {
+      "lean": "IsStablePeriodicOrbit",
+      "title": "Stable periodic orbit",
+      "text": "A periodic orbit $O = \\gamma([0, T])$ that is orbitally asymptotically stable relative to its stoichiometric compatibility class: nearby solutions in the class stay near $O$, and those close enough approach $O$."
+    },
+    {
+      "lean": "IsGloballyAttracting",
+      "title": "Globally attracting equilibrium",
+      "text": "Every positive trajectory in the stoichiometric compatibility class of $c$ converges to $c$."
+    },
+    {
+      "lean": "IsPosCapacity",
+      "title": "Positive steady-state capacity",
+      "text": "$\\mathrm{cap}_{pos} = m$: some positive rate constants give $m$ positive equilibria in one stoichiometric compatibility class, and no choice gives more."
+    },
+    {
+      "lean": "stableEquilibriaIn",
+      "title": "Stable equilibria in a class",
+      "text": "The linearly stable positive equilibria for the rate constants $k$ in the class of $x_0$."
+    },
+    {
+      "lean": "mixedPhospho",
+      "title": "Mixed-mechanism phosphorylation network",
+      "text": "Processive phosphorylation and distributive dephosphorylation (Suwanmajo–Krishnan; Conradi–Mincheva–Shiu 2019): $\\ce{S0 + K <=> S0K -> S1K -> S2 + K}$, $\\ce{S2 + P <=> S2P -> S1 + P <=> S1P -> S0 + P}$, with 9 species and 10 reactions."
     }
   ]
 }
