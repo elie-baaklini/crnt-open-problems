@@ -81,3 +81,9 @@ in `two-reaction-multistationarity` the bound variable `λ` (a Lean keyword) is 
 `sequestration-conjecture` is now `known`, not `open`. X. Tang and J. Wang, "Bistability of
 sequestration networks" (DCDS-B, doi:10.3934/dcdsb.2020165; arXiv:1906.00162), prove it.
 The Lean statement is unchanged.
+
+`boundedness-conjecture`, `persistence-conjecture`, `persistence-conjecture-strong`,
+`persistence-dim-three`, `permanence-conjecture`, `extended-persistence-conjecture` and
+`extended-permanence-conjecture` are now `proposed proof`, not `open`: proofs are claimed in
+OpenAI's openai/math family 149 (September and October 2026) and in Mislan's Hexagon preprint
+2610.00321 (October 2026). None is refereed. The Lean statements are unchanged.

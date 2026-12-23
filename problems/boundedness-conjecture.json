@@ -2,8 +2,8 @@
   "id": "boundedness-conjecture",
   "name": "Boundedness Conjecture",
   "listed": true,
-  "status": "open",
-  "status_detail": "Open. Proved for two species (Craciun, Nazarov and Pantea 2013) and for a single linkage class (Anderson 2011).",
+  "status": "proposed proof",
+  "status_detail": "Proof claimed by OpenAI, \"Boundedness and persistence of weakly reversible mass-action systems\" (25 September 2026, openai/math family 149, with a Lean development, lean/docs/149.md). Not refereed; no independent check known as of 2026-12-22. Earlier results: Proved for two species (Craciun, Nazarov and Pantea 2013) and for a single linkage class (Anderson 2011).",
   "summary": "Trajectories of weakly reversible systems are bounded.",
   "informal_statement": "For a weakly reversible mass-action system with positive rate constants, every solution $x(t)$ with $x(0) \\in \\mathbb{R}^S_{>0}$ is bounded: there is $M$ with $\\lVert x(t) \\rVert \\le M$ for all $t \\ge 0$.",
   "lean_name": "Crn.Problems.BoundednessConjecture",
@@ -18,6 +18,7 @@
   "notes_for_reviewers": [
     "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
     "Only covers solutions defined on all of [0, ∞), so it does not rule out finite-time blow-up (REVIEW.md §1). This is weaker than the usual reading of the conjecture.",
-    "‖x t‖ is Mathlib's sup norm on S → ℝ."
+    "‖x t‖ is Mathlib's sup norm on S → ℝ.",
+    "Status changed from open to proposed proof on 2026-12-22 after a Left to Solve reviewer pointed to the claimed proof. The statement is unchanged. An expert should check that the claim covers this exact statement."
   ]
 }

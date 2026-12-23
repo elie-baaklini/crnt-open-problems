@@ -2,8 +2,8 @@
   "id": "persistence-dim-three",
   "name": "Persistence Conjecture for three-dimensional stoichiometric subspace",
   "listed": true,
-  "status": "open",
-  "status_detail": "Open, by inference: Yu and Craciun (2018) state that the Persistence Conjecture has been proved only in dimension two. Needs an expert check.",
+  "status": "proposed proof",
+  "status_detail": "A special case of the Persistence Conjecture, for which a proof is claimed by OpenAI, \"Boundedness and persistence of weakly reversible mass-action systems\" (25 September 2026, openai/math family 149, with a Lean development, lean/docs/149.md). Not refereed; no independent check known as of 2026-12-22. Earlier results: Yu and Craciun (2018) state that the Persistence Conjecture has been proved only in dimension two. Needs an expert check.",
   "summary": "The Persistence Conjecture when the stoichiometric subspace has dimension 3.",
   "informal_statement": "Let the network be weakly reversible with $\\dim \\mathcal{S} = 3$ and $k_r > 0$. Then along every solution with $x(0) \\in \\mathbb{R}^S_{>0}$, $\\liminf_{t\\to\\infty} x_s(t) > 0$ for every species.",
   "lean_name": "Crn.Problems.PersistenceDimThree",
@@ -19,6 +19,7 @@
   "notes_for_reviewers": [
     "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
     "A restriction of `PersistenceConjecture`, not a separate conjecture from the literature. See REVIEW.md.",
-    "Even with bounded trajectories assumed, dimension 3 does not seem to be covered by Pantea (2012), which needs dimension 2."
+    "Even with bounded trajectories assumed, dimension 3 does not seem to be covered by Pantea (2012), which needs dimension 2.",
+    "Status changed from open to proposed proof on 2026-12-22 after a Left to Solve reviewer pointed to the claimed proof. The statement is unchanged. An expert should check that the claim covers this exact statement."
   ]
 }

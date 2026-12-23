@@ -12,24 +12,24 @@ field. See [Review](#review).
 
 ## Problems
 
-69 problems: 10 open, 3 with a proof proposed in the literature but
+69 problems: 3 open, 10 with a proof proposed in the literature but
 not formally verified, and 56 known theorems without a Lean proof.
 
 | Problem | Status | Lean statement |
 |---|---|---|
-| [Boundedness Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/boundedness-conjecture/) | open | `Crn.Problems.BoundednessConjecture` |
-| [Extended Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-permanence-conjecture/) | open | `Crn.Problems.ExtendedPermanenceConjecture` |
-| [Extended Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-persistence-conjecture/) | open | `Crn.Problems.ExtendedPersistenceConjecture` |
 | [Nondegeneracy Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/nondegeneracy-conjecture/) | open | `Crn.Problems.NondegeneracyConjecture` |
-| [Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/permanence-conjecture/) | open | `Crn.Problems.PermanenceConjecture` |
-| [Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture/) | open | `Crn.Problems.PersistenceConjecture` |
-| [Persistence Conjecture for three-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-dim-three/) | open | `Crn.Problems.PersistenceDimThree` |
-| [Persistence Conjecture, ω-limit form](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture-strong/) | open | `Crn.Problems.StrongPersistenceConjecture` |
 | [The dual futile cycle does not oscillate](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-no-oscillations/) | open | `Crn.Problems.DualPhosphorylationNoOscillations` |
 | [The dual futile cycle oscillates](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-oscillations/) | open | `Crn.Problems.DualPhosphorylationOscillations` |
 | [2n − 1 steady states for 3 and 4 sites](https://elie-baaklini.github.io/crnt-open-problems/p/n-site-bound-attained-small/) | proposed proof | `Crn.Problems.MultisiteBoundAttainedSmall` |
+| [Boundedness Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/boundedness-conjecture/) | proposed proof | `Crn.Problems.BoundednessConjecture` |
+| [Extended Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-permanence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPermanenceConjecture` |
+| [Extended Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/extended-persistence-conjecture/) | proposed proof | `Crn.Problems.ExtendedPersistenceConjecture` |
 | [Global Attractor Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/global-attractor-conjecture/) | proposed proof | `Crn.Problems.GlobalAttractorConjecture` |
 | [Multistationarity of networks with one-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/rank-one-multistationarity/) | proposed proof | `Crn.Problems.RankOneMultistationarity` |
+| [Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/permanence-conjecture/) | proposed proof | `Crn.Problems.PermanenceConjecture` |
+| [Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture/) | proposed proof | `Crn.Problems.PersistenceConjecture` |
+| [Persistence Conjecture for three-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-dim-three/) | proposed proof | `Crn.Problems.PersistenceDimThree` |
+| [Persistence Conjecture, ω-limit form](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture-strong/) | proposed proof | `Crn.Problems.StrongPersistenceConjecture` |
 | [A positive steady state exists for some rates iff the network is consistent](https://elie-baaklini.github.io/crnt-open-problems/p/consistency-iff-steady-state/) | known | `Crn.Problems.ConsistencyIffSteadyState` |
 | [Adding a dependent reaction preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-dependent-reaction/) | known | `Crn.Problems.InheritanceDependentReaction` |
 | [Adding inflows and outflows preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-open-extension/) | known | `Crn.Problems.InheritanceOpenExtension` |
