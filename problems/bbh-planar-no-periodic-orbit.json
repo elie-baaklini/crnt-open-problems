@@ -1,0 +1,25 @@
+{
+  "id": "bbh-planar-no-periodic-orbit",
+  "name": "No periodic orbit in a three-reaction planar network",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Left open by Banaji, Boros and Hofbauer (2024), Section 6. A proof by the Dulac function y^(−1−2κ₁/κ₂) is claimed in github.com/basedpolymer/chemistry-open-problems (results 2 and 13, October 2026); not refereed.",
+  "summary": "The network 2X → 3X + 2Y, X + Y → 0, Y → X + Y has no non-constant periodic solution in the positive quadrant, for any rate constants.",
+  "informal_statement": "For all positive rate constants, the system $\\dot x = \\kappa_1 x^2 - \\kappa_2 xy + \\kappa_3 y$, $\\dot y = 2\\kappa_1 x^2 - \\kappa_2 xy$ of the network $2X \\to 3X + 2Y$, $X + Y \\to 0$, $Y \\to X + Y$ has no non-constant periodic solution in $\\mathbb{R}^2_{>0}$. In particular it has no limit cycle.",
+  "lean_name": "Crn.Problems.BBHPlanarNoPeriodicOrbit",
+  "lean_file": "Crn/Problems/BBHPlanarNoPeriodicOrbit.lean",
+  "challenge_module": "Challenges.BBHPlanarNoPeriodicOrbit",
+  "source": {
+    "citation": "M. Banaji, B. Boros and J. Hofbauer, \"Oscillations in three-reaction quadratic mass-action systems\", Stud. Appl. Math. 152 (2024); arXiv:2304.02303, Section 6.",
+    "url": "https://arxiv.org/abs/2304.02303"
+  },
+  "citation_check": "open question and the displayed system read in Section 6 of the arXiv text; claimed proof read in the basedpolymer README only",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `bbhPlanar` from Crn/Families.lean; its vector field is checked in Crn/SanityFamilies.lean.",
+    "Banaji, Boros and Hofbauer ask whether the system has a limit cycle. The Lean statement excludes every non-constant periodic orbit, which is stronger; the claimed Dulac argument gives the stronger form.",
+    "We checked the claimed Dulac computation by hand: with B = y^a, a = −1 − 2κ₁/κ₂, div(B f) = y^(a−1) (2aκ₁x² + 4κ₁xy − κ₂y²), a negative definite form. This is not a review of the claim."
+  ]
+}

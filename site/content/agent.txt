@@ -40,7 +40,8 @@ The statement ($lean_file)
 $problem_source
 
 Every definition it may use (Crn/ReactionNetworks.lean, Crn/Structure.lean,
-Crn/Dynamics.lean, Crn/Stochastic.lean, Crn/Families.lean, Crn/Endotactic.lean)
+Crn/Dynamics.lean, Crn/Stochastic.lean, Crn/Families.lean, Crn/Endotactic.lean,
+Crn/StochasticDynamics.lean)
 ---------------------------------------------------------------------------
 $definitions_source
 

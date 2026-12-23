@@ -87,3 +87,10 @@ The Lean statement is unchanged.
 `extended-permanence-conjecture` are now `proposed proof`, not `open`: proofs are claimed in
 OpenAI's openai/math family 149 (September and October 2026) and in Mislan's Hexagon preprint
 2610.00321 (October 2026). None is refereed. The Lean statements are unchanged.
+
+## December 2026: six new problems
+
+New definition file `Crn/StochasticDynamics.lean` with proved sanity checks
+(`Crn/SanityStochasticDynamics.lean`), and a new network `bbhPlanar` in
+`Crn/Families.lean`. No existing statement or definition changed. The reviewer note of
+`n-site-bound-attained-small` now points to the new general problem `n-site-bound-attained`.

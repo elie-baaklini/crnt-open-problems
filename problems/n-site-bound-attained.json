@@ -1,0 +1,25 @@
+{
+  "id": "n-site-bound-attained",
+  "name": "2n − 1 steady states for every number of sites",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Conjectured by Flockerzi, Holstein and Conradi (2014). Proofs claimed by M. Mislan, Hexagon preprint 2610.00312 (October 2026), and in Zenodo record 10.5281/zenodo.22770847 (September 2026), both AI-assisted. Not refereed as of 2026-12-23.",
+  "summary": "For every n, the n-site phosphorylation network has 2n − 1 positive steady states in some class, so the Wang–Sontag bound is sharp.",
+  "informal_statement": "For every $n \\ge 1$ there are positive rate constants and a positive stoichiometric compatibility class in which the sequential distributive $n$-site phosphorylation network has at least $2n - 1$ positive steady states.",
+  "lean_name": "Crn.Problems.MultisiteBoundAttained",
+  "lean_file": "Crn/Problems/MultisiteBoundAttained.lean",
+  "challenge_module": "Challenges.MultisiteBoundAttained",
+  "source": {
+    "citation": "D. Flockerzi, K. Holstein and C. Conradi, Bull. Math. Biol. 76(8) (2014), 1892–1916, arXiv:1312.4774. Stated as an open conjecture in E. Feliu, A. D. Rendall and C. Wiuf, \"A proof of unlimited multistability for phosphorylation cycles\", arXiv:1904.02983, Section 4.",
+    "url": "https://arxiv.org/abs/1904.02983"
+  },
+  "citation_check": "conjecture sentence read in Feliu–Rendall–Wiuf Section 4 (arXiv text); claimed proofs found by web search, not read",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
+    "Together with `n-site-upper-bound` this says the maximum number of positive steady states per class is exactly 2n − 1.",
+    "The cases n = 3, 4 are `n-site-bound-attained-small`."
+  ]
+}

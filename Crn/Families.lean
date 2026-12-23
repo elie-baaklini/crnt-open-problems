@@ -72,4 +72,12 @@ def phosphorylation (n : ℕ) : ReactionNetwork (PhosphoSpecies n) (PhosphoReact
     | phUnbind i => unitComplex (S i.succ) + unitComplex F
     | phCat i => unitComplex (S i.castSucc) + unitComplex F
 
+/-- A three-reaction planar network of Banaji, Boros and Hofbauer (2024, Section 6):
+`2X → 3X + 2Y` (index `0`), `X + Y → 0` (index `1`), `Y → X + Y` (index `2`), with species
+`X` = index `0` and `Y` = index `1`. Its mass-action system is
+`ẋ = κ₁x² − κ₂xy + κ₃y`, `ẏ = 2κ₁x² − κ₂xy`. -/
+def bbhPlanar : ReactionNetwork (Fin 2) (Fin 3) where
+  src := ![![2, 0], ![1, 1], ![0, 1]]
+  tgt := ![![3, 2], ![0, 0], ![1, 1]]
+
 end CRN

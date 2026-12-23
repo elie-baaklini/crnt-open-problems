@@ -1,0 +1,25 @@
+{
+  "id": "positive-recurrence-two-species",
+  "name": "Positive Recurrence Conjecture, two species",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Proof claimed by Agazzi, Anderson, Cappelletti, Laurence and Mattingly, \"A proof of the chemical recurrence conjecture in two dimensions\", arXiv:2611.31221 (November 2026), Theorem 1.9. Not refereed as of 2026-12-23.",
+  "summary": "Every weakly reversible stochastic mass-action system with two species is positive recurrent.",
+  "informal_statement": "As the Positive Recurrence Conjecture, for networks with exactly two species.",
+  "lean_name": "Crn.Problems.PositiveRecurrenceTwoSpecies",
+  "lean_file": "Crn/Problems/PositiveRecurrenceTwoSpecies.lean",
+  "challenge_module": "Challenges.PositiveRecurrenceTwoSpecies",
+  "source": {
+    "citation": "A. Agazzi, D. F. Anderson, D. Cappelletti, P. Laurence and J. C. Mattingly, arXiv:2611.31221 (2026), Theorem 1.9.",
+    "url": "https://arxiv.org/abs/2611.31221"
+  },
+  "citation_check": "Conjecture 1.1 and Theorem 1.9 read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/StochasticDynamics.lean; see the sanity checks in Crn/SanityStochasticDynamics.lean.",
+    "Explosion is stated through Reuter's criterion and positive recurrence through stationary distributions on closed classes; see the choices listed in Crn/StochasticDynamics.lean and REVIEW.md.",
+    "\"Two dimensions\" in the source means two species (Section 1.1), not a two-dimensional stoichiometric subspace."
+  ]
+}

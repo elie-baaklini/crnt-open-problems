@@ -1,0 +1,26 @@
+{
+  "id": "endotactic-explosive-order-three-no",
+  "name": "No endotactic system of order 3 explodes",
+  "listed": true,
+  "status": "open",
+  "status_detail": "Open. Xu (Theorem 4.6) proves second-order endotactic systems regular and gives an explosive strongly endotactic system of order 10 (Example 3.2); the least order is open (Remark 4.8).",
+  "summary": "Every endotactic network whose source complexes have molecularity at most 3 has a non-explosive stochastic mass-action system.",
+  "informal_statement": "For every endotactic reaction network in which every source complex has molecularity at most 3, and all positive rate constants, the stochastic mass-action Markov chain does not explode. This is the negation of `endotactic-explosive-order-three`.",
+  "lean_name": "Crn.Problems.EndotacticExplosiveOrderThreeNo",
+  "lean_file": "Crn/Problems/EndotacticExplosiveOrderThreeNo.lean",
+  "challenge_module": "Challenges.EndotacticExplosiveOrderThreeNo",
+  "source": {
+    "citation": "C. Xu, \"On the regularity of reaction systems\", arXiv:2409.05340 (v3, October 2026), Remark 4.8 and Theorem 4.6.",
+    "url": "https://arxiv.org/abs/2409.05340"
+  },
+  "citation_check": "Remark 4.8, Theorem 4.6, Example 3.2 and the definitions of order, explosion and endotactic read in the arXiv text",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/StochasticDynamics.lean; see the sanity checks in Crn/SanityStochasticDynamics.lean.",
+    "Uses `IsEndotactic` from Crn/Endotactic.lean (Gopalkrishnan–Miller–Shiu's definition). Xu's Definitions 4.2–4.4 are taken to agree with it; see REVIEW.md.",
+    "Order ≤ 3 is the same as order 3 here, since Xu proves every endotactic system of order ≤ 2 regular.",
+    "Posed as a yes/no pair with the companion problem; exactly one of the two is true. The least order lies between 3 and 10."
+  ]
+}

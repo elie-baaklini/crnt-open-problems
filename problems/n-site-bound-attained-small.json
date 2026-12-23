@@ -20,6 +20,6 @@
     "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
     "Uses `phosphorylation` from Crn/Families.lean; see the sanity checks in Crn/SanityFamilies.lean.",
     "Together with `n-site-upper-bound` this says the maximum is exactly 2n − 1 for n = 3, 4.",
-    "Whether 2n − 1 is attained for every n is not stated here; the catalog found no source settling it."
+    "The general case, 2n − 1 for every n, is `n-site-bound-attained` (claimed proofs from 2026)."
   ]
 }

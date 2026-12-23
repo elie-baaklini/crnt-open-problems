@@ -213,9 +213,11 @@ def page(cfg: dict, rel: str, title: str, body: str, active: str = "",
 # Definition files, in dependency order, and their sanity-check files. The first holds the
 # modelling choices. Agent briefs quote all of them.
 DEF_FILES = ["Crn/ReactionNetworks.lean", "Crn/Structure.lean", "Crn/Dynamics.lean",
-             "Crn/Stochastic.lean", "Crn/Families.lean", "Crn/Endotactic.lean"]
+             "Crn/Stochastic.lean", "Crn/Families.lean", "Crn/Endotactic.lean",
+             "Crn/StochasticDynamics.lean"]
 SANITY_FILES = ["Crn/Sanity.lean", "Crn/SanityStructure.lean", "Crn/SanityDynamics.lean",
-                "Crn/SanityStochastic.lean", "Crn/SanityFamilies.lean", "Crn/SanityEndotactic.lean"]
+                "Crn/SanityStochastic.lean", "Crn/SanityFamilies.lean", "Crn/SanityEndotactic.lean",
+                "Crn/SanityStochasticDynamics.lean"]
 
 
 def joined(paths: list[str]) -> str:

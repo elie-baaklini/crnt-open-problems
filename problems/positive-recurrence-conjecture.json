@@ -1,0 +1,25 @@
+{
+  "id": "positive-recurrence-conjecture",
+  "name": "Positive Recurrence Conjecture",
+  "listed": true,
+  "status": "proposed proof",
+  "status_detail": "Proof claimed by D. Cappelletti and G. Cuniberti, arXiv:2611.32819 (November 2026), and by Peng, Deng, Zou and Li, arXiv:2611.36789 (November 2026). Not refereed; no independent check known as of 2026-12-23.",
+  "summary": "Every weakly reversible stochastic mass-action system is non-explosive and positive recurrent.",
+  "informal_statement": "Let the network be weakly reversible and $k_r > 0$. Then the continuous-time Markov chain of the stochastic mass-action system on $\\mathbb{Z}^S_{\\ge 0}$ does not explode, every state lies in a closed communicating class, and every such class carries a stationary probability distribution (so every state is positive recurrent).",
+  "lean_name": "Crn.Problems.PositiveRecurrenceConjecture",
+  "lean_file": "Crn/Problems/PositiveRecurrenceConjecture.lean",
+  "challenge_module": "Challenges.PositiveRecurrenceConjecture",
+  "source": {
+    "citation": "D. F. Anderson and J. Kim, \"Some network conditions for positive recurrence of stochastically modeled reaction networks\", SIAM J. Appl. Math. 78(5) (2018), Section 6. Restated as Conjecture 1.1 in Agazzi, Anderson, Cappelletti, Laurence and Mattingly, arXiv:2611.31221.",
+    "url": "https://people.math.wisc.edu/~dfanderson/papers/AndersonKimSIAP2018.pdf"
+  },
+  "citation_check": "conjecture read in Anderson–Kim Section 6 (journal PDF on the author's page); claims read in the arXiv abstract of 2611.32819 and found by web search for 2611.36789",
+  "citation_verified_by_expert": false,
+  "statement_reviewed_by_expert": false,
+  "notes_for_reviewers": [
+    "Read the modeling choices in the header of Crn/ReactionNetworks.lean; they apply to every CRNT problem.",
+    "Uses definitions from Crn/StochasticDynamics.lean; see the sanity checks in Crn/SanityStochasticDynamics.lean.",
+    "Explosion is stated through Reuter's criterion and positive recurrence through stationary distributions on closed classes; see the choices listed in Crn/StochasticDynamics.lean and REVIEW.md.",
+    "Anderson and Kim state that every state is positive recurrent; that every state lies in a closed class is part of this (a positive recurrent state lies in a closed class)."
+  ]
+}
