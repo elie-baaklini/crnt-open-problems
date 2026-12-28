@@ -2,8 +2,8 @@
   "id": "endotactic-explosive-order-three-no",
   "name": "No endotactic system of order 3 explodes",
   "listed": true,
-  "status": "open",
-  "status_detail": "Open. Xu (Theorem 4.6) proves second-order endotactic systems regular and gives an explosive strongly endotactic system of order 10 (Example 3.2); the least order is open (Remark 4.8).",
+  "status": "proposed proof",
+  "status_detail": "Claimed on Left to Solve: a Lean proof by Cameron-Lyons, written with an AI agent (lefttosolve2/open-math-agents PR 375781, 26 December 2026, https://github.com/lefttosolve2/open-math-agents/blob/50a82c68de6440d4fe124678d645eb2b8b2e4961/proofs/crnt-endotactic-explosion-order-three.lean), that no endotactic stochastic mass-action system of order at most 3 is explosive. Lean accepted it against Left to Solve's statement, which uses Reuter's criterion as ours does; their reviewers are still checking that statement, and nobody has checked the proof against this repository's statement. Not refereed as of 2026-12-28. Earlier results: Xu (Theorem 4.6) proves second-order endotactic systems regular and gives an explosive strongly endotactic system of order 10 (Example 3.2).",
   "summary": "Every endotactic network whose source complexes have molecularity at most 3 has a non-explosive stochastic mass-action system.",
   "informal_statement": "For every endotactic reaction network in which every source complex has molecularity at most 3, and all positive rate constants, the stochastic mass-action Markov chain does not explode. This is the negation of `endotactic-explosive-order-three`.",
   "lean_name": "Crn.Problems.EndotacticExplosiveOrderThreeNo",
@@ -21,6 +21,7 @@
     "Uses definitions from Crn/StochasticDynamics.lean; see the sanity checks in Crn/SanityStochasticDynamics.lean.",
     "Uses `IsEndotactic` from Crn/Endotactic.lean (Gopalkrishnan–Miller–Shiu's definition). Xu's Definitions 4.2–4.4 are taken to agree with it; see REVIEW.md.",
     "Order ≤ 3 is the same as order 3 here, since Xu proves every endotactic system of order ≤ 2 regular.",
-    "Posed as a yes/no pair with the companion problem; exactly one of the two is true. The least order lies between 3 and 10."
+    "Posed as a yes/no pair with the companion problem; exactly one of the two is true. The least order lies between 3 and 10.",
+    "Status changed from open to proposed proof on 2026-12-28 after a Lean proof of the 'no' answer was accepted on Left to Solve. The statement is unchanged. An expert should check that Left to Solve's statement (statements/crnt-endotactic-explosion-order-three.lean there) matches this one."
   ]
 }
