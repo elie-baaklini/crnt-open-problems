@@ -12,14 +12,12 @@ field. See [Review](#review).
 
 ## Problems
 
-80 problems: 7 open, 16 with a proof proposed in the literature but
+80 problems: 5 open, 18 with a proof proposed in the literature but
 not formally verified, and 57 known theorems without a Lean proof.
 
 | Problem | Status | Lean statement |
 |---|---|---|
-| [No endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three-no/) | open | `Crn.Problems.EndotacticExplosiveOrderThreeNo` |
 | [Nondegeneracy Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/nondegeneracy-conjecture/) | open | `Crn.Problems.NondegeneracyConjecture` |
-| [Some endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three/) | open | `Crn.Problems.EndotacticExplosiveOrderThree` |
 | [The dual futile cycle does not oscillate](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-no-oscillations/) | open | `Crn.Problems.DualPhosphorylationNoOscillations` |
 | [The dual futile cycle oscillates](https://elie-baaklini.github.io/crnt-open-problems/p/dual-phosphorylation-oscillations/) | open | `Crn.Problems.DualPhosphorylationOscillations` |
 | [Three steady states without bistability in a small network?](https://elie-baaklini.github.io/crnt-open-problems/p/small-network-three-steady-states-not-bistable/) | open | `Crn.Problems.SmallNetworkThreeNotBistable` |
@@ -33,6 +31,7 @@ not formally verified, and 57 known theorems without a Lean proof.
 | [Instability for large kinase amounts (mixed mechanism)](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-instability-large-kinase/) | proposed proof | `Crn.Problems.MixedPhosphoInstabilityLargeKinase` |
 | [Local stability does not imply global stability (mixed mechanism)](https://elie-baaklini.github.io/crnt-open-problems/p/mixed-phospho-local-not-global/) | proposed proof | `Crn.Problems.MixedPhosphoLocalNotGlobal` |
 | [Multistationarity of networks with one-dimensional stoichiometric subspace](https://elie-baaklini.github.io/crnt-open-problems/p/rank-one-multistationarity/) | proposed proof | `Crn.Problems.RankOneMultistationarity` |
+| [No endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three-no/) | proposed proof | `Crn.Problems.EndotacticExplosiveOrderThreeNo` |
 | [No periodic orbit in a three-reaction planar network](https://elie-baaklini.github.io/crnt-open-problems/p/bbh-planar-no-periodic-orbit/) | proposed proof | `Crn.Problems.BBHPlanarNoPeriodicOrbit` |
 | [Permanence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/permanence-conjecture/) | proposed proof | `Crn.Problems.PermanenceConjecture` |
 | [Persistence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture/) | proposed proof | `Crn.Problems.PersistenceConjecture` |
@@ -40,6 +39,7 @@ not formally verified, and 57 known theorems without a Lean proof.
 | [Persistence Conjecture, ω-limit form](https://elie-baaklini.github.io/crnt-open-problems/p/persistence-conjecture-strong/) | proposed proof | `Crn.Problems.StrongPersistenceConjecture` |
 | [Positive Recurrence Conjecture](https://elie-baaklini.github.io/crnt-open-problems/p/positive-recurrence-conjecture/) | proposed proof | `Crn.Problems.PositiveRecurrenceConjecture` |
 | [Positive Recurrence Conjecture, two species](https://elie-baaklini.github.io/crnt-open-problems/p/positive-recurrence-two-species/) | proposed proof | `Crn.Problems.PositiveRecurrenceTwoSpecies` |
+| [Some endotactic system of order 3 explodes](https://elie-baaklini.github.io/crnt-open-problems/p/endotactic-explosive-order-three/) | proposed proof | `Crn.Problems.EndotacticExplosiveOrderThree` |
 | [A positive steady state exists for some rates iff the network is consistent](https://elie-baaklini.github.io/crnt-open-problems/p/consistency-iff-steady-state/) | known | `Crn.Problems.ConsistencyIffSteadyState` |
 | [Adding a dependent reaction preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-dependent-reaction/) | known | `Crn.Problems.InheritanceDependentReaction` |
 | [Adding inflows and outflows preserves nondegenerate multistationarity](https://elie-baaklini.github.io/crnt-open-problems/p/inheritance-open-extension/) | known | `Crn.Problems.InheritanceOpenExtension` |

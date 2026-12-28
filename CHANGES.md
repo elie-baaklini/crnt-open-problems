@@ -101,3 +101,11 @@ New definition file `Crn/Stability.lean` with proved sanity checks
 (`Crn/SanityStability.lean`), and a new network `mixedPhospho` in `Crn/Families.lean` (its
 sanity file now also imports `Crn/Structure.lean`, for the conservation-law checks). Five new
 problems; no existing statement or definition changed.
+
+## December 2026: Left to Solve proof of the order-3 explosion question
+
+`endotactic-explosive-order-three-no` and `endotactic-explosive-order-three` are now
+`proposed proof`, not `open`. On 26 December 2026 Left to Solve accepted a Lean proof, written
+with an AI agent, that no endotactic stochastic mass-action system of order at most 3 explodes
+(lefttosolve2/open-math-agents PR 375781). It is checked against Left to Solve's statement, not
+ours, and is not refereed. The Lean statements are unchanged.
